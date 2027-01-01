@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Engineering BP Digest · 2026-W53</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121930;
+      --surface-2: #192342;
+      --border: #26335c;
+      --text: #e7ecf7;
+      --muted: #98a6c9;
+      --accent: #60a5fa;
+      --adopt: #10b981;
+      --watch: #f59e0b;
+      --drop: #ef4444;
+      --grade-a: #34d399;
+      --grade-b: #60a5fa;
+      --grade-c: #fbbf24;
+      --grade-d: #94a3b8;
+      --code-bg: #090e1c;
+    }
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2fa;
+      --border: #d8e1f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --code-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat-box {
+      background: rgba(96, 165, 250, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .issues-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .issue-pill {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .issue-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    article.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    article.card:hover {
+      border-color: var(--accent);
+    }
+    article.card.hidden {
+      display: none;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .badge-adopt { background: rgba(16, 185, 129, 0.16); color: var(--adopt); }
+    .badge-watch { background: rgba(245, 158, 11, 0.16); color: var(--watch); }
+    .badge-drop { background: rgba(239, 68, 68, 0.16); color: var(--drop); }
+    .badge-grade-a { background: rgba(52, 211, 153, 0.16); color: var(--grade-a); }
+    .badge-grade-b { background: rgba(96, 165, 250, 0.16); color: var(--grade-b); }
+    .badge-grade-c { background: rgba(251, 191, 36, 0.16); color: var(--grade-c); }
+    .badge-grade-d { background: rgba(148, 163, 184, 0.16); color: var(--grade-d); }
+    .badge-topic { background: var(--surface-2); color: var(--muted); }
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .scores {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .attribution-box {
+      background: rgba(96, 165, 250, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      word-break: break-all;
+    }
+    .attribution-box a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .attribution-box a:hover {
+      text-decoration: underline;
+    }
+    .rule-callout {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .tab-panel {
+      display: none;
+      font-size: 14px;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .sub-block {
+      margin-bottom: 12px;
+    }
+    .sub-block h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    pre.code-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .copy-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--adopt);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="eyebrow">AI Engineering Best-Practice R&amp;D Lab · 2026-W53</span>
+        <button class="theme-btn" id="themeToggle" type="button">🌓 테마 전환</button>
+      </div>
+      <h1>마지막 20% 제품 완성도를 위한 실전 뉴스레터</h1>
+      <p class="subtitle">0토큰 자동발굴(HN · RSS · GitHub) → 심층 해부 → 즉시 사용 스킬 초안까지 자동 증류된 주간 통합 리포트</p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">이번 호 해부 사례</div></div>
+        <div class="stat-box"><div class="stat-val" style="color: var(--adopt)">4</div><div class="stat-lbl">ADOPT 채택 후보</div></div>
+        <div class="stat-box"><div class="stat-val" style="color: var(--grade-b)">4</div><div class="stat-lbl">Grade A/B 검증 후보</div></div>
+        <div class="stat-box"><div class="stat-val" style="color: var(--muted)">0 / 1</div><div class="stat-lbl">WATCH / DROP</div></div>
+      </div>
+      <div class="issues-bar">
+        <span>아카이브:</span>
+        <a class="issue-pill active" href="issues/2026-W53.html">2026-W53</a>
+      </div>
+    </header>
+
+    <section class="controls">
+      <input class="search-input" id="searchInput" type="search" placeholder="키워드·스킬명·규칙 검색 (예: contract, ratchet, QA, ExecPlan)..." />
+      <div class="chip-row" id="verdictChips">
+        <button class="chip active" data-filter-verdict="ALL">전체 (5)</button>
+        <button class="chip" data-filter-verdict="ADOPT">ADOPT (4)</button>
+        <button class="chip" data-filter-verdict="WATCH">WATCH (0)</button>
+        <button class="chip" data-filter-verdict="DROP">DROP (1)</button>
+      </div>
+      <div class="chip-row" id="topicChips">
+        <button class="chip active" data-filter-topic="ALL">모든 토픽</button>
+        <button class="chip" data-filter-topic="automated-qa-eval">Automated QA &amp; Eval</button><button class="chip" data-filter-topic="general-ai-engineering">General AI Engineering</button><button class="chip" data-filter-topic="harness-engineering">Harness Engineering</button>
+      </div>
+    </section>
+
+    <main id="cardsRoot">
+          <article class="card" data-verdict="ADOPT" data-topic="automated-qa-eval" data-search="Tests as Data: AI 코드와 계약 데이터를 분리하는 블랙박스 고객 테스트 및 이중 프로젝션 automated-qa-eval ADOPT tests-as-data-contract ### 고객 계약 테스트 데이터화 및 잠금 규칙 (Tests-as-Data)
+- 핵심 비즈니스 규칙·권한·상태 영속성 기능은 Mock 기반 AI 단위 테스트를 1차 진실 공급원(SoT)으로 삼지 않고, `tests/contracts/` 아래 블랙박스 **테스트 데이터**(무상태 CSV/YAML 테이블 또는 `GIVEN model / WHEN user / THEN page / THEN model` 시나리오)를 선행 계약으로 작성한다.
+- UI가 있는 상태 변경 시나리오는 화면 프로젝션(`THEN page`)과 **영속 상태(`THEN model`)**를 함께 검증해 &#x27;화면만 바뀌고 저장이 누락되는&#x27; 마지막 20% 결함을 차단한다.
+- `tests/contracts/**`는 구현 단계에서 AI가 임의 수정할 수 없는 **보호 영역**으로 취급한다(Ratchet/CI 변경 감사 훅으로 차단; 변경이 필요하면 실패 원인과 변경 diff를 보고하고 사람 승인 후 `ALLOW_CONTRACT_EDIT=1`로 갱신).
+- 계약 통과 보고 전 최소 3개 이상의 고의 결함(조건 반전·영속 저장 생략·경계값) 주입으로 테스트가 실제로 FAIL하는지(뮤테이션 스팟 체크) 실측한다. AI 에이전트가 프로덕션 코드와 테스트 코드를 동시에 작성·리팩터링하면서 테스트 신뢰가 붕괴하고 결함이 증가한다. 원문(Thoughtworks 26명 인터뷰)에서 개발자들은 &quot;AI가 새 기능마다 기존 코드와 테스트를 함께 고쳐 동작을 보장하는지 확신할 수 없다&quot;고 답했으며, 2026년 초 산업 보고서에서도 PR당 버그 +28.7%·개발자당 +54%(Faros AI), 결함 최대 +50%(DX), 기업 리더 81% 프로덕션 장애 증가·70% 테스트 유지보수 부담 &gt; 코드 작성(CloudBees, n=213)이 보고됐다. 원인: (1) Mock/Stub 과다 결합으로 &quot;입력 X→출력 Y&quot; 대신 &quot;A가 B 호출&quot;만 검증하며 리팩터링 시 거짓 양성 다발, (2) 방대한 테스트·Markdown 산문 스펙으로 검토 피로(&#x27;인지 항복&#x27;) 발생, (3) 실행 불가 산문 스펙 일부를 AI가 누락하고 완료 선언.">
+      <div class="card-meta">
+        <span class="badge badge-adopt">ADOPT</span>
+        <span class="badge badge-grade-b">Grade B</span>
+        <span class="badge badge-topic">Automated QA &amp; Eval</span>
+        
+      </div>
+      <h2 class="card-title"><a href="https://martinfowler.com/articles/tests-as-data.html" target="_blank" rel="noopener noreferrer">1. Tests as Data: AI 코드와 계약 데이터를 분리하는 블랙박스 고객 테스트 및 이중 프로젝션</a></h2>
+      <div class="scores">
+        <span><strong>Impact:</strong> 5/5</span>
+        <span><strong>Effort:</strong> 3/5</span>
+        <span><strong>ID:</strong> <code>bp-c84536febb2f</code></span>
+      </div>
+      <div class="attribution-box" data-source-attribution="true">
+        <strong>출처 (Source):</strong> <a href="https://martinfowler.com/articles/tests-as-data.html" target="_blank" rel="noopener noreferrer">https://martinfowler.com/articles/tests-as-data.html</a><br />
+        <span>수집 채널: <code>auto:rss:Martin Fowler</code> · <span>원제: Tests as data</span></span>
+      </div>
+      <div class="rule-callout">
+        <strong>핵심 플레이북 규칙:</strong><br />
+        ### 고객 계약 테스트 데이터화 및 잠금 규칙 (Tests-as-Data)<br>- 핵심 비즈니스 규칙·권한·상태 영속성 기능은 Mock 기반 AI 단위 테스트를 1차 진실 공급원(SoT)으로 삼지 않고, `tests/contracts/` 아래 블랙박스 **테스트 데이터**(무상태 CSV/YAML 테이블 또는 `GIVEN model / WHEN user / THEN page / THEN model` 시나리오)를 선행 계약으로 작성한다.<br>- UI가 있는 상태 변경 시나리오는 화면 프로젝션(`THEN page`)과 **영속 상태(`THEN model`)**를 함께 검증해 &#x27;화면만 바뀌고 저장이 누락되는&#x27; 마지막 20% 결함을 차단한다.<br>- `tests/contracts/**`는 구현 단계에서 AI가 임의 수정할 수 없는 **보호 영역**으로 취급한다(Ratchet/CI 변경 감사 훅으로 차단; 변경이 필요하면 실패 원인과 변경 diff를 보고하고 사람 승인 후 `ALLOW_CONTRACT_EDIT=1`로 갱신).<br>- 계약 통과 보고 전 최소 3개 이상의 고의 결함(조건 반전·영속 저장 생략·경계값) 주입으로 테스트가 실제로 FAIL하는지(뮤테이션 스팟 체크) 실측한다.
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dissect">📋 4축 심층 해부</button>
+        <button class="tab-btn" data-tab="skill">⚡ 즉시 사용 스킬 (tests-as-data-contract)</button>
+        <button class="tab-btn" data-tab="ab">🧪 Layer 3 A/B 실증 설계</button>
+      </div>
+      <div class="tab-panel active" data-panel="dissect">
+        <div class="sub-block"><h4>1) 문제 상황 (마지막 20% 병목)</h4><div>AI 에이전트가 프로덕션 코드와 테스트 코드를 동시에 작성·리팩터링하면서 테스트 신뢰가 붕괴하고 결함이 증가한다. 원문(Thoughtworks 26명 인터뷰)에서 개발자들은 &quot;AI가 새 기능마다 기존 코드와 테스트를 함께 고쳐 동작을 보장하는지 확신할 수 없다&quot;고 답했으며, 2026년 초 산업 보고서에서도 PR당 버그 +28.7%·개발자당 +54%(Faros AI), 결함 최대 +50%(DX), 기업 리더 81% 프로덕션 장애 증가·70% 테스트 유지보수 부담 &gt; 코드 작성(CloudBees, n=213)이 보고됐다. 원인: (1) Mock/Stub 과다 결합으로 &quot;입력 X→출력 Y&quot; 대신 &quot;A가 B 호출&quot;만 검증하며 리팩터링 시 거짓 양성 다발, (2) 방대한 테스트·Markdown 산문 스펙으로 검토 피로(&#x27;인지 항복&#x27;) 발생, (3) 실행 불가 산문 스펙 일부를 AI가 누락하고 완료 선언.</div></div>
+        <div class="sub-block"><h4>2) 실제 해법 (Pattern / Harness)</h4><div>**Tests-as-Data 계약 분리 + 이중 프로젝션(UI+영속 상태) + 하네스 잠금** 패턴(Matteo Vaccari, Thoughtworks, 2026-11-11). 3대 전제: (1) AI가 코드를 쓰면 개발자는 &#x27;고객(Customer)&#x27;이다. (2) 따라서 개발자 단위 테스트가 아닌 블랙박스 **고객(인수) 테스트**가 인간-AI 간 1차 진실 공급원(SoT)이다. (3) 테스트 계약을 코드가 아닌 읽기 쉬운 **데이터(YAML/CSV 테이블·경량 텍스트 DSL)**로 옮기면 리팩터링에 강하고 AI의 무단 수정을 차단하기 쉽다(과거엔 DSL 파서·러너 비용이 컸으나 AI가 이를 저렴하게 만듦). 핵심 구성 4요소: ① **무상태 테스트 테이블(YAML/CSV)**: 행마다 독립 입력·기대 출력·에러를 담아 누락/중복 케이스를 노출(예: 권한×세션×리소스 매트릭스). ② **구조화 시나리오의 2 파서 + 2 프린터**: 상태 시퀀스가 필요할 때 `GIVEN model`(상태 파서)·`WHEN user`(명령 파서)·`THEN page`(HTML/DOM→텍스트 프로젝션 프린터)·`THEN model`(영속 내부 상태 프린터)로 UI와 **영속 상태**를 동시에 검증. ③ **Approved Scenarios &amp; 하네스 보호**: DSL 파서가 단언을 구조적으로 강제해 빈/약한 테스트 &#x27;치팅&#x27;을 막고, 계약 파일은 read-only·CI 변경 감사·코딩 하네스 훅으로 잠금. ④ **테스트 자체 검증**: 뮤테이션 테스트(고의 결함 주입 시 FAIL 확인) + 도메인 오라클 검토. 기존 BP Lab 3건(`Ratchet`, `AgentRules Architect`, `Verification-First`, 모두 `harness-engineering`)과 중복되지 않는 **최초의 `automated-qa-eval` 사례**로, Ratchet 훅(계약 변경 차단)·Verification-First(테이블/시나리오 diff 증거)와 직결되는 상호 보완 관계다.</div></div>
+        <div class="sub-block"><h4>3) 한계 및 반례</h4><div>1. **러너/프린터 자체 버그(감시자 문제):** AI가 프로덕션 코드와 계약 러너·파서·프로젝션을 함께 작성하면 러너의 버그가 결함을 은폐할 수 있다. 러너는 최대한 작고 단순하게 유지하고 고의 결함 주입(뮤테이션)으로 검증해야 한다. 2. **정적 분석 및 일반 테스트 트레이드오프:** 원문 내 Max Kanat-Alexander 지적처럼 모든 테스트를 데이터화하면 타입체크·린트 등 정적 분석 도구의 혜택을 놓칠 수 있으므로, 조합 폭발(권한·쿼리·경계값)이나 핵심 고객 계약에만 선별 적용해야 한다. 3. **무상태 테이블 오남용:** 순차 상태 전이를 억지로 CSV 테이블 행에 우겨넣으면 가독성과 독립성이 무너지므로 구조화 시나리오(`GIVEN/WHEN/THEN`)로 전환해야 한다. 4. **오라클·인지 항복 위험:** 대용량 YAML·승인 스냅샷을 AI가 생성하고 인간이 대충 승인하면 동일한 인지 항복이 재발한다. 5. **적용 불가 영역:** 탐색적 QA, 유동적 UI/애니메이션·시각 완성도, 비결정적 출력, 기대값 구조화 비용이 구현보다 큰 영역에는 부적합하다. (참고: 원문 캡처는 전반부 24k에서 절단되어 후반 절인 Approved Scenarios·하네스 보호·뮤테이션 검증·적용 한계는 동일 원문 URL의 웹 검색 요약으로 교차 확인함.)</div></div>
+        <div class="sub-block"><h4>4) 도입 전/후 변화 (Before vs After)</h4><div>- **Before:** AI에게 구현과 테스트 작성을 동시에 위임하면 과도한 Mock·Stub 기반 단위 테스트가 대량 생성되고, 코드 진화 시 AI가 테스트 단언까지 함께 수정해 개발자가 테스트를 불신한다(Thoughtworks 26명 인터뷰). 또한 장문의 Markdown 산문 스펙을 검토하다 &#x27;인지 항복(cognitive surrender)&#x27;이 발생하고, 실행 불가능한 스펙 일부가 누락된 채 완료 처리되거나 UI 렌더링만 통과하고 영속 상태 저장 버그가 프로덕션으로 유출된다.<br>- **After:** 인간(고객)이 1페이지 내외의 CSV/YAML 테이블(무상태 규칙·에러 매트릭스)과 `GIVEN model / WHEN user / THEN page / THEN model` 구조화 시나리오(영속 상태 포함)만 검토·승인하고 `tests/contracts/**`로 잠근다. AI는 비교적 작은 전용 러너·파서·프로젝션(프린터)을 구현하고, 잠긴 계약을 통과할 때까지 프로덕션 코드를 작성·리팩터링한다. 계약 파일 변경은 하네스 훅/CI로 즉시 차단·감사되며, 뮤테이션 테스트로 테스트의 결함 탐지력을 실측 검증한다.</div></div>
+      </div>
+      
+      <div class="tab-panel" data-panel="skill">
+        <div class="sub-block">
+          <h4>Antigravity SKILL.md 초안</h4>
+          <pre class="code-box" id="skill-md-1">---
+name: &quot;tests-as-data-contract&quot;
+description: &quot;Design, lock, and verify black-box customer test contracts as human-readable data (CSV/YAML tables and GIVEN/WHEN/THEN dual-projection scenarios checking both UI and persistent state) when closing the last 20% quality gap in AI-written code. / AI 작성 코드의 계약 이탈·테스트 무단 리팩터링·영속 상태 누락을 막기 위해 테스트 데이터 계약 분리, 잠금 훅, 뮤테이션 검증을 수행할 때 활성화.&quot;
+---
+
+# Tests as Data: AI 코드와 계약 데이터를 분리하는 블랙박스 고객 테스트 및 이중 프로젝션
+
+&gt; Auto-staged from BP Research Lab (`bp-c84536febb2f`) · Source: https://martinfowler.com/articles/tests-as-data.html
+
+## When to Use
+
+AI 에이전트가 프로덕션 코드와 테스트 코드를 동시에 작성·리팩터링하면서 테스트 신뢰가 붕괴하고 결함이 증가한다. 원문(Thoughtworks 26명 인터뷰)에서 개발자들은 &quot;AI가 새 기능마다 기존 코드와 테스트를 함께 고쳐 동작을 보장하는지 확신할 수 없다&quot;고 답했으며, 2026년 초 산업 보고서에서도 PR당 버그 +28.7%·개발자당 +54%(Faros AI), 결함 최대 +50%(DX), 기업 리더 81% 프로덕션 장애 증가·70% 테스트 유지보수 부담 &gt; 코드 작성(CloudBees, n=213)이 보고됐다. 원인: (1) Mock/Stub 과다 결합으로 &quot;입력 X→출력 Y&quot; 대신 &quot;A가 B 호출&quot;만 검증하며 리팩터링 시 거짓 양성 다발, (2) 방대한 테스트·Markdown 산문 스펙으로 검토 피로(&#x27;인지 항복&#x27;) 발생, (3) 실행 불가 산문 스펙 일부를 AI가 누락하고 완료 선언.
+
+## Core Pattern / Harness
+
+**Tests-as-Data 계약 분리 + 이중 프로젝션(UI+영속 상태) + 하네스 잠금** 패턴(Matteo Vaccari, Thoughtworks, 2026-11-11). 3대 전제: (1) AI가 코드를 쓰면 개발자는 &#x27;고객(Customer)&#x27;이다. (2) 따라서 개발자 단위 테스트가 아닌 블랙박스 **고객(인수) 테스트**가 인간-AI 간 1차 진실 공급원(SoT)이다. (3) 테스트 계약을 코드가 아닌 읽기 쉬운 **데이터(YAML/CSV 테이블·경량 텍스트 DSL)**로 옮기면 리팩터링에 강하고 AI의 무단 수정을 차단하기 쉽다(과거엔 DSL 파서·러너 비용이 컸으나 AI가 이를 저렴하게 만듦). 핵심 구성 4요소: ① **무상태 테스트 테이블(YAML/CSV)**: 행마다 독립 입력·기대 출력·에러를 담아 누락/중복 케이스를 노출(예: 권한×세션×리소스 매트릭스). ② **구조화 시나리오의 2 파서 + 2 프린터**: 상태 시퀀스가 필요할 때 `GIVEN model`(상태 파서)·`WHEN user`(명령 파서)·`THEN page`(HTML/DOM→텍스트 프로젝션 프린터)·`THEN model`(영속 내부 상태 프린터)로 UI와 **영속 상태**를 동시에 검증. ③ **Approved Scenarios &amp; 하네스 보호**: DSL 파서가 단언을 구조적으로 강제해 빈/약한 테스트 &#x27;치팅&#x27;을 막고, 계약 파일은 read-only·CI 변경 감사·코딩 하네스 훅으로 잠금. ④ **테스트 자체 검증**: 뮤테이션 테스트(고의 결함 주입 시 FAIL 확인) + 도메인 오라클 검토. 기존 BP Lab 3건(`Ratchet`, `AgentRules Architect`, `Verification-First`, 모두 `harness-engineering`)과 중복되지 않는 **최초의 `automated-qa-eval` 사례**로, Ratchet 훅(계약 변경 차단)·Verification-First(테이블/시나리오 diff 증거)와 직결되는 상호 보완 관계다.
+
+## Execution Procedure
+
+1. **적용 경계 판정:** 대상 요구사항이 규칙/권한/계산/상태 영속성처럼 결정론적 입출력 계약이 명확한지 확인한다. 탐색적 UX, 애니메이션/시각 완성도, 비결정적 출력은 데이터 계약에서 제외하고 별도 시각/탐색적 QA 항목으로 분리한다.
+2. **형식 선택 (테이블 vs 시나리오):**
+   - 단일 스칼라 입력→기대 출력/에러 조합(예: 권한 매트릭스, 유효성 검증, 쿼리 연산자)은 `tests/contracts/&lt;feature&gt;.csv` 또는 `.yaml` **무상태 테이블**로 작성한다. 절대 순차 상태 전이를 테이블 행에 넣지 않는다.
+   - 복합 상태·UI 상호작용·영속성 검증은 `tests/contracts/&lt;feature&gt;.scenario.md` (또는 `.yaml`) **구조화 시나리오**로 작성하고 `GIVEN model`, `WHEN user`, `THEN page`, `THEN model` 4개 블록을 포함한다.
+3. **도메인 오라클 승인(잠금 전):** 작성한 테스트 데이터 초안(예상 결과값과 경계값/에러 행 포함)을 사용자에게 1분 내 스캔 가능한 표/시나리오 diff로 제시하고 기대값(Oracle) 승인을 받는다. AI가 현재 구현 결과를 베껴 기대값으로 확정하는 것을 금지한다.
+4. **최소 러너·이중 프로젝션 구현:** `tests/contracts/` 데이터를 읽어 실행하는 경량 파라미터화 러너와 필요한 파서/프린터만 구현한다:
+   - `model` 파서: `GIVEN model` 텍스트로 테스트 전용 임시 저장소(격리 샌드박스) 초기 상태를 적재.
+   - `user` 파서: `WHEN user` 명령 어휘를 서비스 계층 또는 UI(Playwright 등 비즈니스 로직이 UI에 있는 경우)로 실행.
+   - `page` 프린터: DOM/HTML을 CSS·스타일 변경에 둔감하고 diff가 선명한 텍스트 프로젝션으로 변환.
+   - `model` 프린터: 실행 직후 영속 저장소/DB 실제 상태를 텍스트로 직렬화해 UI 결과와 교차 검증.
+5. **테스트 하네스 및 계약 잠금:** 러너가 단언(Assertion) 누락을 구조적으로 에러 처리하도록 강제하고, `tool_script_draft`의 변경 감사 스크립트를 Pre-commit/Ratchet 훅 또는 CI 게이트에 연결해 구현 턴 동안 `tests/contracts/**` 및 러너의 무단 수정을 차단한다.
+6. **프로덕션 구현 및 리팩터링(계약 불변):** `tests/contracts/**`를 건드리지 않은 상태로 모든 계약이 PASS할 때까지 프로덕션 코드를 구현한다. 실패 시 계약 수정이 아니라 프로덕션 수정으로 해결하며, 계약 자체가 비즈니스 변경으로 틀린 경우 즉시 중단하고 diff와 함께 승인을 요청한다.
+7. **뮤테이션 스팟 체크(테스트 검증):** 프로덕션 코드에 임시로 고의 결함 최소 3~5건(예: 조건문 반전, 영속 저장 호출 제거, 공백/경계값 분기 삭제, 권한 체크 우회)을 주입해 계약 러너가 실제로 FAIL하고 읽기 쉬운 diff를 출력하는지 확인한 뒤 임시 변경을 원복한다.
+8. **검증 아티팩트 보고:** 최종 PR/응답에 (a) `tests/contracts/` 변경 여부 감사 결과, (b) 계약 통과 건수, (c) 주입한 뮤턴트 및 탐지 결과(Kill Rate)를 기록한다.
+
+## Release Gate Checklist
+
+- [ ] [계약 분리] 핵심 비즈니스 규칙·권한 매트릭스는 Mock 단위 테스트 대신 `tests/contracts/*.csv|*.yaml` 블랙박스 고객 테스트 데이터로 분리되었는가?
+- [ ] [테이블 무상태 원칙] CSV/YAML 테이블의 각 행이 순차 상태 시퀀스가 아닌 독립적(무상태) 입력→기대 출력/에러로 구성되어 누락·중복 케이스를 한눈에 식별할 수 있는가?
+- [ ] [이중 프로젝션] 상태 변경 시나리오가 UI 출력(`THEN page` DOM→텍스트 프로젝션)뿐 아니라 **영속 저장 상태(`THEN model`)**까지 함께 단언하는가?
+- [ ] [계약 잠금] `tests/contracts/**` 및 러너 코드는 AI 에이전트가 무단 수정할 수 없도록 read-only 권한·하네스 훅(Ratchet 등)·CI 파일 변경 감사로 보호되는가? (수정 시 `git diff`에서 사람 승인 기록 필수)
+- [ ] [러너·오라클 검증] 계약 기대값(Oracle)은 AI가 현재 구현을 베껴 적은 값이 아니라 요구사항/도메인 전문가가 승인했고, 고의 결함(뮤턴트 최소 3~5건: 조건 반전·상태 저장 생략·경계값)을 주입했을 때 실제로 FAIL이 나는지 확인했는가?
+- [ ] [적용 경계 준수] 탐색적 UX 폴리시, 애니메이션·시각 레이아웃, 비결정적 출력은 무리하게 데이터 테이블에 넣지 않고 별도 시각/탐색적 QA 절차로 분리했는가?
+- [ ] [리팩터링 내성] 내부 함수 시그니처나 모듈 구조를 변경해도 `tests/contracts/**` 파일 수정 없이 통과하며, 실패 시 사람이 읽기 쉬운 텍스트 diff를 출력하는가?
+
+## Guardrails &amp; Trade-offs
+
+1. **러너/프린터 자체 버그(감시자 문제):** AI가 프로덕션 코드와 계약 러너·파서·프로젝션을 함께 작성하면 러너의 버그가 결함을 은폐할 수 있다. 러너는 최대한 작고 단순하게 유지하고 고의 결함 주입(뮤테이션)으로 검증해야 한다. 2. **정적 분석 및 일반 테스트 트레이드오프:** 원문 내 Max Kanat-Alexander 지적처럼 모든 테스트를 데이터화하면 타입체크·린트 등 정적 분석 도구의 혜택을 놓칠 수 있으므로, 조합 폭발(권한·쿼리·경계값)이나 핵심 고객 계약에만 선별 적용해야 한다. 3. **무상태 테이블 오남용:** 순차 상태 전이를 억지로 CSV 테이블 행에 우겨넣으면 가독성과 독립성이 무너지므로 구조화 시나리오(`GIVEN/WHEN/THEN`)로 전환해야 한다. 4. **오라클·인지 항복 위험:** 대용량 YAML·승인 스냅샷을 AI가 생성하고 인간이 대충 승인하면 동일한 인지 항복이 재발한다. 5. **적용 불가 영역:** 탐색적 QA, 유동적 UI/애니메이션·시각 완성도, 비결정적 출력, 기대값 구조화 비용이 구현보다 큰 영역에는 부적합하다. (참고: 원문 캡처는 전반부 24k에서 절단되어 후반 절인 Approved Scenarios·하네스 보호·뮤테이션 검증·적용 한계는 동일 원문 URL의 웹 검색 요약으로 교차 확인함.)</pre>
+        </div>
+        <div class="sub-block"><h4>도구 / 스크립트 청사진 (tool_blueprint.md)</h4><pre class="code-box"># Tool / Script Blueprint (tests-as-data-contract)
+
+```text
+#!/usr/bin/env python3
+&quot;&quot;&quot;Release Gate: Guard tests/contracts/ against unauthorized AI edits.&quot;&quot;&quot;
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+
+CONTRACT_DIR_PREFIX = &quot;tests/contracts/&quot;
+RUNNER_FILE_MARKERS = (&quot;tests/contract_runner&quot;, &quot;tests/contracts_runner&quot;)
+BASE_REF_ENV = &quot;CONTRACT_BASE_REF&quot;
+ALLOW_EDIT_ENV = &quot;ALLOW_CONTRACT_EDIT&quot;
+DEFAULT_BASE_REF = &quot;HEAD&quot;
+ALLOW_TOKEN = &quot;1&quot;
+
+
+def list_changed_files(base_ref: str) -&gt; list[str]:
+    completed = subprocess.run(
+        [&quot;git&quot;, &quot;diff&quot;, &quot;--name-only&quot;, base_ref],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    untracked = subprocess.run(
+        [&quot;git&quot;, &quot;ls-files&quot;, &quot;--others&quot;, &quot;--exclude-standard&quot;],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    paths = [
+        line.strip().replace(&quot;\\&quot;, &quot;/&quot;)
+        for line in (completed.stdout + &quot;\n&quot; + untracked.stdout).splitlines()
+        if line.strip()
+    ]
+    return sorted(set(paths))
+
+
+def is_protected_contract_path(path: str) -&gt; bool:
+    return path.startswith(CONTRACT_DIR_PREFIX) or path.startswith(RUNNER_FILE_MARKERS)
+
+
+def main() -&gt; int:
+    base_ref = os.environ.get(BASE_REF_ENV, DEFAULT_BASE_REF)
+    changed_protected = [
+        path for path in list_changed_files(base_ref) if is_protected_contract_path(path)
+    ]
+    if not changed_protected:
+        print(f&quot;[PASS] No protected contract changes relative to {base_ref}.&quot;)
+        return 0
+
+    allow_edit = os.environ.get(ALLOW_EDIT_ENV) == ALLOW_TOKEN
+    print(f&quot;[NOTICE] Protected contract files modified (base={base_ref}):&quot;)
+    for path in changed_protected:
+        print(f&quot;  - {path}&quot;)
+
+    if allow_edit:
+        print(f&quot;[WARN] {ALLOW_EDIT_ENV}={ALLOW_TOKEN} set; printing diff for human oracle review:&quot;)
+        subprocess.run([&quot;git&quot;, &quot;diff&quot;, base_ref, &quot;--&quot;, *changed_protected], check=False)
+        return 0
+
+    print(
+        f&quot;[BLOCK] Unauthorized modification to locked test contracts. &quot;
+        f&quot;Fix production code instead, or obtain human approval and re-run with {ALLOW_EDIT_ENV}={ALLOW_TOKEN}.&quot;,
+        file=sys.stderr,
+    )
+    return 1
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+```</pre></div>
+      </div>
+      <div class="tab-panel" data-panel="ab">
+        <div class="sub-block"><h4>Orchestrator A/B 검증 프로토콜</h4><div>동일한 상태 저장 기능(예: Todo 필터·토글·삭제 + 새로고침 영속성, 또는 권한별 접근 제어 매트릭스) 2개 과제를 대상으로 A/B 실험을 수행한다. [A군: 대조군] 기존처럼 AI에게 &quot;모듈과 테스트를 함께 작성하라&quot;고 지시하고 Markdown 스펙만 제공. [B군: 실험군] 사람이 검토·잠금한 CSV/YAML 테이블 + `GIVEN model / WHEN user / THEN page / THEN model` 이중 프로젝션 계약 파일을 선행 제공하고 `tests/contracts/` 수정 차단 훅을 활성화한 뒤 구현하게 함. 평가 지표(3종): (1) 요구사항 추가·리팩터링 2라운드 후 **계약 파일 무단 변경 건수 및 False Positive(무해한 리팩터링으로 인한 테스트 깨짐) 횟수**, (2) 프로덕션 코드에 **고의 결함(뮤턴트 10개: 조건 반전·영속 저장 누락·공백 입력 미검증) 주입 시 탐지율(Mutation Kill Rate)**, (3) **인간 리뷰 소요 시간(분) 및 결함 발견 수**. 성공 기준: B군이 Mutation Kill Rate +20%p 이상 높고, 리팩터링 시 불필요한 테스트 수정 0건, 리뷰 시간이 A군 대비 절반 이하일 것.</div></div>
+      </div>
+      
+      <div class="action-bar">
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-c84536febb2f">📋 승격 명령 복사 (bp-c84536febb2f)</button>
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-c84536febb2f --verified-ab">🧪 A/B 검증 후 Grade A 승격 복사</button>
+        <button class="copy-btn" type="button" data-copy-target="skill-md-1">📄 SKILL.md 전문 복사</button>
+      </div>
+    </article>
+    <article class="card" data-verdict="ADOPT" data-topic="harness-engineering" data-search="Ratchet: AI 에이전트 지침(AGENTS.md/SKILL.md)의 정적 타입체크 및 ~1.8ms 결정론적 훅 강제 harness-engineering ADOPT ratchet-guardrail-enforcer `AGENTS.md`/`CLAUDE.md`/`SKILL.md`에 적은 규칙 중 기계 검증이 가능한 금지·전제 조건(명령, 보호 파일 읽기/쓰기, 콘텐츠 패턴, 불변 diff, 커밋 전 테스트)은 평문으로만 두지 않고 `.ratchet/checks.yaml` 또는 인라인 rule 블록으로 승격해 하네스 `PreToolUse` 훅과 CI(`ratchet lint --strict` + `.ratchet/lint-baseline.json`)에서 결정론적으로 강제한다. 신규 규칙은 `shadow → warn → enforce` 순으로 롤아웃하고, 에이전트가 지침·`.ratchet/`·훅 파일을 수정해 규칙을 약화하지 못하도록 `ratchet add guard`와 `ratchet check --ci`를 필수 게이트로 유지한다. 예외 승인(`ratchet approve`)·로컬 무음(`ratchet wrong`)·훅 비활성화(`RATCHET=0`)는 사람만 실행한다. AI 코딩 에이전트 지침(`CLAUDE.md`, `AGENTS.md`, `SKILL.md`)에 금지 규칙을 자연어로만 적어두면 컨텍스트 희석과 추론 실수로 인해 패키지 매니저 혼용, 보호 파일 수정·열람, 커밋 전 테스트 스킵이 반복된다. 또한 리팩터링 이후 깨진 링크, 죽은 글롭, 낡은 경로·심볼·환경변수, 상충 규칙이 지침 문서에 방치되어 문서-실행 드리프트가 누적되고, 차단된 명령의 재시도 루프나 에이전트에 의한 규칙 약화가 발생한다.">
+      <div class="card-meta">
+        <span class="badge badge-adopt">ADOPT</span>
+        <span class="badge badge-grade-b">Grade B</span>
+        <span class="badge badge-topic">Harness Engineering</span>
+        
+      </div>
+      <h2 class="card-title"><a href="https://github.com/itsthecsguy/ratchet/blob/main/README.md" target="_blank" rel="noopener noreferrer">2. Ratchet: AI 에이전트 지침(AGENTS.md/SKILL.md)의 정적 타입체크 및 ~1.8ms 결정론적 훅 강제</a></h2>
+      <div class="scores">
+        <span><strong>Impact:</strong> 4/5</span>
+        <span><strong>Effort:</strong> 2/5</span>
+        <span><strong>ID:</strong> <code>bp-537f3ecd9f43</code></span>
+      </div>
+      <div class="attribution-box" data-source-attribution="true">
+        <strong>출처 (Source):</strong> <a href="https://github.com/itsthecsguy/ratchet/blob/main/README.md" target="_blank" rel="noopener noreferrer">https://github.com/itsthecsguy/ratchet/blob/main/README.md</a><br />
+        <span>수집 채널: <code>auto:github:AGENTS.md harness</code> · <span>원제: Ratchet</span></span>
+      </div>
+      <div class="rule-callout">
+        <strong>핵심 플레이북 규칙:</strong><br />
+        `AGENTS.md`/`CLAUDE.md`/`SKILL.md`에 적은 규칙 중 기계 검증이 가능한 금지·전제 조건(명령, 보호 파일 읽기/쓰기, 콘텐츠 패턴, 불변 diff, 커밋 전 테스트)은 평문으로만 두지 않고 `.ratchet/checks.yaml` 또는 인라인 rule 블록으로 승격해 하네스 `PreToolUse` 훅과 CI(`ratchet lint --strict` + `.ratchet/lint-baseline.json`)에서 결정론적으로 강제한다. 신규 규칙은 `shadow → warn → enforce` 순으로 롤아웃하고, 에이전트가 지침·`.ratchet/`·훅 파일을 수정해 규칙을 약화하지 못하도록 `ratchet add guard`와 `ratchet check --ci`를 필수 게이트로 유지한다. 예외 승인(`ratchet approve`)·로컬 무음(`ratchet wrong`)·훅 비활성화(`RATCHET=0`)는 사람만 실행한다.
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dissect">📋 4축 심층 해부</button>
+        <button class="tab-btn" data-tab="skill">⚡ 즉시 사용 스킬 (ratchet-guardrail-enforcer)</button>
+        <button class="tab-btn" data-tab="ab">🧪 Layer 3 A/B 실증 설계</button>
+      </div>
+      <div class="tab-panel active" data-panel="dissect">
+        <div class="sub-block"><h4>1) 문제 상황 (마지막 20% 병목)</h4><div>AI 코딩 에이전트 지침(`CLAUDE.md`, `AGENTS.md`, `SKILL.md`)에 금지 규칙을 자연어로만 적어두면 컨텍스트 희석과 추론 실수로 인해 패키지 매니저 혼용, 보호 파일 수정·열람, 커밋 전 테스트 스킵이 반복된다. 또한 리팩터링 이후 깨진 링크, 죽은 글롭, 낡은 경로·심볼·환경변수, 상충 규칙이 지침 문서에 방치되어 문서-실행 드리프트가 누적되고, 차단된 명령의 재시도 루프나 에이전트에 의한 규칙 약화가 발생한다.</div></div>
+        <div class="sub-block"><h4>2) 실제 해법 (Pattern / Harness)</h4><div>결정론적 지침 타입체크 + 비-LLM 생명주기 훅 강제(Deterministic Skill Typechecking &amp; Pre-Execution Hook Enforcement). 기존 BP Lab 인덱스(해부 0건) 대비 신규 패턴이다. 단일 오프라인 Rust 바이너리(~8MB, API 키·LLM 호출 없음)로 (1) 정적 린트(`ratchet lint`: E001–E006, W101–W113 — 프런트매터, 이름 불일치, 죽은 글롭, 미검증 금지문구, 낡은 경로/심볼/환경변수, 깨진 링크, 규칙·락파일·교차 파일 모순, 자기 규칙 충돌, 데드 룰, 권한 충돌, 중복 스킬)와 줄번호 비의존 베이스라인(`ratchet baseline` + `--strict`), (2) Antigravity(`agy` -&gt; `.agents/hooks.json`)·Claude Code·Codex·Cursor·Gemini CLI·Amp·Copilot CLI·OpenCode·Windsurf 9개 하네스 네이티브 `PreToolUse`/`PostToolUse`/`Stop` 훅의 결정론적 차단(셸 렉싱, `when: run/write/read/tool/commit/finish`, `pattern:` 내용 스캔, `check: { diff | command }`, `before: git commit`, `on_branch: main`), (3) `shadow &lt; warn &lt; ask &lt; enforce` 4단계 배포와 `.ratchet/checks.yaml` 무토큰(Zero-token) 규칙 분리, (4) `ratchet add guard`·`ratchet check --ci` 규칙 약화 차단 및 ≤600B 자가 수정 힌트·반복 재시도 에스컬레이션을 통합 제공한다.</div></div>
+        <div class="sub-block"><h4>3) 한계 및 반례</h4><div>1) 불투명 셸·인터프리터 우회 한계: README 명시대로 `when: read`와 셸 파싱은 명령 텍스트 기반이라 와일드카드, `python -c` 같은 인터프리터 실행, 재귀 검색은 추적되지 않는다. 고위험 규칙은 `on_opaque: ask|deny` 또는 `fail_closed: true`가 필요하며 오탐 증가와 트레이드오프가 있다. 2) Windows/PowerShell 및 하네스 패리티 검증 필요: Windows 설치 스크립트와 `pwsh -Command` 렉싱을 지원하나, PowerShell 5.1 고유 파이프라인·별칭·인코딩 및 Antigravity(`.agents/hooks.json`) 연동 동작은 실측 전까지 `enforce` 직행이 위험하다. `ask` 대화형 확인은 Claude Code·Cursor만 지원하며 나머지 하네스는 deny + 수동 `ratchet approve`로 폴백된다. 3) 정성적 품질 미해결: 명령·파일·패턴·diff·테스트 신선도 같은 결정론적 규칙만 강제한다. UX 완성도, 상태 영속성, 모듈 설계·비즈니스 로직 같은 주관적 판단은 여전히 평문 지침 + 사람 리뷰 + `ratchet test --models` 및 QA 게이트가 필요하다. 4) 초기 오탐·도입 마찰: 기본값이 `enforce`여서 레거시 레포에 즉시 켜면 개발 속도가 꺾이고 `RATCHET=0` 우회 습관이 생길 수 있으므로 `baseline` + `shadow → warn → enforce` 단계와 `.ratchet/ignore` 거버넌스가 필수다. 5) 미지원 하네스 및 공급망 리스크: 9개 지원 하네스 외 CLI 에이전트는 Git pre-commit/CI/`ratchet check`로만 보호된다. `PreToolUse`에 외부 바이너리를 걸므로 자동 업데이트보다 버전 고정, `gh` attestation 검증 또는 소스 빌드(`cargo install`) 검토가 바람직하다. 6) 벤치마크 미실측: `~1.8ms` 훅 지연, 35k 파일 레포 `~22ms` 린트, `~8MB` 바이너리, 597 e2e 체크는 README 보고 수치이며 로컬 환경에서 독립 검증하지 않았다.</div></div>
+        <div class="sub-block"><h4>4) 도입 전/후 변화 (Before vs After)</h4><div>- **Before:** 핵심 가드레일(패키지 매니저 단일화, `.env`/보호 파일 접근 차단, 마이그레이션·벤치마크 파일 불변, 커밋 전 테스트 필수)이 `AGENTS.md`/`CLAUDE.md`/`SKILL.md`에 자연어로만 존재해 모델이 확률적으로 무시하거나 매 턴 프롬프트 토큰을 소모한다. 리팩터링 후 죽은 글롭·깨진 링크·상충 규칙이 방치되어도 CI가 탐지하지 못하고, 동일 금지 명령을 반복 재시도하거나 에이전트가 지침·훅 파일을 직접 수정해 가드레일을 약화시킬 수 있다.<br>- **After:** 기계적으로 판별 가능한 규칙은 `.ratchet/checks.yaml`(무토큰 분리) 또는 인라인 rule 블록으로 승격되어 `agy`·Claude Code·Codex 등 지원 하네스 실행 전(`PreToolUse`)에 LLM 개입 없이 차단되고, ≤600B 구조화 사유와 `fix:` 명령으로 즉시 자가 수정된다. `ratchet lint --strict`와 `.ratchet/lint-baseline.json`이 PR마다 신규 지침 드리프트(깨진 링크, 낡은 경로/심볼, 교차 파일·락파일 모순, 데드 룰)만 fail 시키고, `guard` 팩과 `ratchet check --ci`가 에이전트의 규칙 약화 및 무근거 baseline 증가를 막는다. (단, 훅 지연·Windows/PowerShell 오탐률·우회 경로 한계는 파일럿 실측을 전제로 함.)</div></div>
+      </div>
+      
+      <div class="tab-panel" data-panel="skill">
+        <div class="sub-block">
+          <h4>Antigravity SKILL.md 초안</h4>
+          <pre class="code-box" id="skill-md-2">---
+name: &quot;ratchet-guardrail-enforcer&quot;
+description: &quot;Typecheck AGENTS.md/CLAUDE.md/SKILL.md and enforce deterministic PreToolUse/PostToolUse/Stop guardrails with Ratchet across Antigravity (agy) and other agent harnesses. Use when setting up agent guardrails, auditing stale/contradicting skill docs, preventing rule weakening, or wiring CI lint baselines. / 지침 린트·결정론적 훅 가드레일·baseline·guard 팩 적용 시 활성화.&quot;
+---
+
+# Ratchet: AI 에이전트 지침(AGENTS.md/SKILL.md)의 정적 타입체크 및 ~1.8ms 결정론적 훅 강제
+
+&gt; Auto-staged from BP Research Lab (`bp-537f3ecd9f43`) · Source: https://github.com/itsthecsguy/ratchet/blob/main/README.md
+
+## When to Use
+
+AI 코딩 에이전트 지침(`CLAUDE.md`, `AGENTS.md`, `SKILL.md`)에 금지 규칙을 자연어로만 적어두면 컨텍스트 희석과 추론 실수로 인해 패키지 매니저 혼용, 보호 파일 수정·열람, 커밋 전 테스트 스킵이 반복된다. 또한 리팩터링 이후 깨진 링크, 죽은 글롭, 낡은 경로·심볼·환경변수, 상충 규칙이 지침 문서에 방치되어 문서-실행 드리프트가 누적되고, 차단된 명령의 재시도 루프나 에이전트에 의한 규칙 약화가 발생한다.
+
+## Core Pattern / Harness
+
+결정론적 지침 타입체크 + 비-LLM 생명주기 훅 강제(Deterministic Skill Typechecking &amp; Pre-Execution Hook Enforcement). 기존 BP Lab 인덱스(해부 0건) 대비 신규 패턴이다. 단일 오프라인 Rust 바이너리(~8MB, API 키·LLM 호출 없음)로 (1) 정적 린트(`ratchet lint`: E001–E006, W101–W113 — 프런트매터, 이름 불일치, 죽은 글롭, 미검증 금지문구, 낡은 경로/심볼/환경변수, 깨진 링크, 규칙·락파일·교차 파일 모순, 자기 규칙 충돌, 데드 룰, 권한 충돌, 중복 스킬)와 줄번호 비의존 베이스라인(`ratchet baseline` + `--strict`), (2) Antigravity(`agy` -&gt; `.agents/hooks.json`)·Claude Code·Codex·Cursor·Gemini CLI·Amp·Copilot CLI·OpenCode·Windsurf 9개 하네스 네이티브 `PreToolUse`/`PostToolUse`/`Stop` 훅의 결정론적 차단(셸 렉싱, `when: run/write/read/tool/commit/finish`, `pattern:` 내용 스캔, `check: { diff | command }`, `before: git commit`, `on_branch: main`), (3) `shadow &lt; warn &lt; ask &lt; enforce` 4단계 배포와 `.ratchet/checks.yaml` 무토큰(Zero-token) 규칙 분리, (4) `ratchet add guard`·`ratchet check --ci` 규칙 약화 차단 및 ≤600B 자가 수정 힌트·반복 재시도 에스컬레이션을 통합 제공한다.
+
+## Execution Procedure
+
+1. [설치 및 무결성 확인] `ratchet --version`으로 설치 여부를 먼저 확인한다. 미설치 시 자동 실행하지 말고 사용자에게 설치 방식을 확인받는다(버전 고정·`cargo install ratchet-cli` 소스 빌드 또는 공식 SHA-256 검증 인스톨러; 업데이트는 `ratchet update --check`로 먼저 확인하고 `gh` 서명 환경에서는 attestation 검증을 유지한다).
+2. [현황 진단 — 읽기 전용] 대상 저장소에서 `ratchet lint --format text`와 `ratchet doctor`를 실행해 기존 경고(E001–E006, W101–W113), 결정론적 규칙 vs 정성적 평문 분리 결과, 하네스 훅 상태를 파악한다.
+3. [베이스라인 격리] 기존 경고가 있는 레거시 저장소에서는 `.ratchet/ignore`에 예제·벤더 경로만 제한적으로 등록한 뒤 `ratchet baseline --reason &quot;initial adoption baseline&quot;`으로 현 상태를 기록해 `ratchet lint --strict`가 신규 경고만 실패하게 만든다.
+4. [규칙 초안 미리보기 및 분리 저장] `ratchet lint --fix --rules --dry-run`으로 추출 후보를 먼저 검토한다. 컨텍스트 절약이 필요하거나 불변 diff(`check: { diff: { modified_or_deleted: true } }`)·커밋 전 테스트(`before: git commit`) 규칙은 `.ratchet/checks.yaml`로 분리해 항상 로드되는 프롬프트 토큰을 줄인다. 저장소 고유 산문 규칙은 필요 시 `ratchet propose --prompt` 파이프라인으로 제안받고 결정론적 픽스처 검증을 거친다.
+5. [단계적 롤아웃] 처음에는 `ratchet setup --level shadow`(또는 `warn`)와 `--harness &lt;target&gt;`(예: `antigravity`, `claude`, 필요 시 `--shared` 커밋 안전 모드)으로 연동하고, `ratchet add guard`를 설치해 에이전트의 지침·`.ratchet/`·훅 파일 수정을 차단한다.
+6. [드라이런 검증] 실제 작업 전 `ratchet try &quot;&lt;금지명령&gt;&quot;`, `ratchet try &quot;&lt;정상명령&gt;&quot;`, `ratchet try --write &quot;&lt;보호경로&gt;&quot; --content &quot;&lt;테스트문자열&gt;&quot;`, `ratchet try --read &quot;&lt;보호경로&gt;&quot;` 및 `ratchet test`로 차단·`fix:` 힌트·정상 명령 허용(Windows PowerShell 5.1 문법 포함)을 검증한다. 고위험 규칙은 `on_opaque: ask|deny` 또는 `fail_closed: true` 적용 시 오탐 영향을 함께 점검한다.
+7. [enforce 승격 및 CI 게이트] 오탐이 해소된 규칙만 `ratchet promote &lt;id&gt;`로 `enforce`로 올리고, `ratchet git-hook install`과 `ratchet ci init`(또는 기존 워크플로에 `ratchet lint --strict --format github`/`--format sarif` 및 `ratchet check --ci`)을 연결한다.
+8. [안전 경계 엄수] 에이전트는 절대 `ratchet approve`, `ratchet wrong`, `RATCHET=0`/`ratchet off`, 또는 사유 없는 `ratchet baseline` 갱신으로 차단을 우회하지 않는다. 정상적인 1회 예외나 규칙 완화가 필요하면 정확한 명령·규칙 ID·사유를 사용자에게 보고해 직접 실행(`ratchet approve` 또는 `ratchet demote &lt;id&gt; --to warn|shadow --reason &quot;...&quot;`)하도록 요청한다.
+9. [운영 회고] 정기적으로 `ratchet status`, `ratchet audit`, `ratchet baseline --prune`으로 차단 건수·자가 수정률·해소된 베이스라인 항목을 확인한다.
+
+## Release Gate Checklist
+
+- [ ] 설치 무결성 확인: `ratchet --version` 통과 및 SHA-256 검증(또는 `cargo install ratchet-cli` 소스 빌드)·`gh` provenance attestation 확인(자동 업데이트 비고정 사용 지양)
+- [ ] 지침 정적 게이트: `ratchet lint --strict --format text` 종료 코드 0 확인(기존 경고는 `.ratchet/lint-baseline.json` 기록, `.ratchet/ignore`는 예제·벤더 디렉터리로 한정)
+- [ ] 결정론적/정성적 분리: 기계 검증 규칙은 `.ratchet/checks.yaml`(또는 인라인 rule 블록)으로 분리하고 `ratchet test` 내장 `ok:`/`bad:` 픽스처 전수 통과 확인
+- [ ] 드라이런 회귀 검증: `ratchet try`로 대표 금지 명령·보호 경로 쓰기/읽기가 `deny`+`fix:`를 반환하고, 정상 Git/패키지 매니저/PowerShell 명령이 `allow`임을 확인
+- [ ] 규칙 약화 방지: `ratchet add guard` 적용 후 `ratchet try --write AGENTS.md`, `ratchet try --write .ratchet/checks.yaml`, `ratchet try --write .agents/hooks.json` 차단 확인
+- [ ] 하네스 연동 점검: `ratchet doctor`로 사용 하네스(`agy` `.agents/hooks.json`, `claude` `.claude/settings.local.json` 등) 훅 정상 상태 및 로컬 exclude 확인
+- [ ] CI 방어선: 워크플로에 `ratchet lint --strict --format github`(또는 `--format sarif`)와 `ratchet check --ci`가 포함되어 신규 경고 및 `--reason` 없는 baseline 증가를 PR에서 차단
+- [ ] 고위험 우회 보강 검토: 보호 파일 `when: read`/`when: write` 및 민감 명령에 `on_opaque: ask|deny` 또는 `fail_closed: true` 적용 여부와 오탐 로그 점검 완료
+- [ ] 운영 지표 점검: `ratchet status`에서 차단 건수·자가 수정률·`demote --reason` 이력을 확인해 상시 우회(`RATCHET=0`)나 무근거 규칙 완화가 없는지 검증
+
+## Guardrails &amp; Trade-offs
+
+1) 불투명 셸·인터프리터 우회 한계: README 명시대로 `when: read`와 셸 파싱은 명령 텍스트 기반이라 와일드카드, `python -c` 같은 인터프리터 실행, 재귀 검색은 추적되지 않는다. 고위험 규칙은 `on_opaque: ask|deny` 또는 `fail_closed: true`가 필요하며 오탐 증가와 트레이드오프가 있다. 2) Windows/PowerShell 및 하네스 패리티 검증 필요: Windows 설치 스크립트와 `pwsh -Command` 렉싱을 지원하나, PowerShell 5.1 고유 파이프라인·별칭·인코딩 및 Antigravity(`.agents/hooks.json`) 연동 동작은 실측 전까지 `enforce` 직행이 위험하다. `ask` 대화형 확인은 Claude Code·Cursor만 지원하며 나머지 하네스는 deny + 수동 `ratchet approve`로 폴백된다. 3) 정성적 품질 미해결: 명령·파일·패턴·diff·테스트 신선도 같은 결정론적 규칙만 강제한다. UX 완성도, 상태 영속성, 모듈 설계·비즈니스 로직 같은 주관적 판단은 여전히 평문 지침 + 사람 리뷰 + `ratchet test --models` 및 QA 게이트가 필요하다. 4) 초기 오탐·도입 마찰: 기본값이 `enforce`여서 레거시 레포에 즉시 켜면 개발 속도가 꺾이고 `RATCHET=0` 우회 습관이 생길 수 있으므로 `baseline` + `shadow → warn → enforce` 단계와 `.ratchet/ignore` 거버넌스가 필수다. 5) 미지원 하네스 및 공급망 리스크: 9개 지원 하네스 외 CLI 에이전트는 Git pre-commit/CI/`ratchet check`로만 보호된다. `PreToolUse`에 외부 바이너리를 걸므로 자동 업데이트보다 버전 고정, `gh` attestation 검증 또는 소스 빌드(`cargo install`) 검토가 바람직하다. 6) 벤치마크 미실측: `~1.8ms` 훅 지연, 35k 파일 레포 `~22ms` 린트, `~8MB` 바이너리, 597 e2e 체크는 README 보고 수치이며 로컬 환경에서 독립 검증하지 않았다.</pre>
+        </div>
+        <div class="sub-block"><h4>도구 / 스크립트 청사진 (tool_blueprint.md)</h4><pre class="code-box"># Tool / Script Blueprint (ratchet-guardrail-enforcer)
+
+```text
+# PowerShell 5.1 non-destructive audit &amp; dry-run probe for Ratchet (LF)
+# Install manually after supply-chain review (pinned version or cargo install ratchet-cli).
+# Example official Windows installer (DO NOT auto-run blindly in prod):
+#   irm https://raw.githubusercontent.com/itsthecsguy/ratchet/main/scripts/install.ps1 | iex
+
+if (-not (Get-Command ratchet -ErrorAction SilentlyContinue)) {
+  Write-Error &quot;ratchet binary not found on PATH. Install via pinned release or &#x27;cargo install ratchet-cli&#x27;.&quot;
+  exit 1
+}
+
+ratchet --version
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+Write-Host &quot;`n--- 1. Hook health ---&quot;
+ratchet doctor
+
+Write-Host &quot;`n--- 2. Static skill/guidance lint (strict) ---&quot;
+ratchet lint --strict --format text
+$lintExit = $LASTEXITCODE
+
+Write-Host &quot;`n--- 3. Rule extraction preview (dry-run, no writes) ---&quot;
+ratchet lint --fix --rules --dry-run
+
+Write-Host &quot;`n--- 4. Dry-run enforcement probes (no commands executed) ---&quot;
+ratchet try &quot;npm install lodash&quot;
+ratchet try &quot;pnpm add lodash&quot;
+ratchet try --write &quot;.env&quot; --content &quot;API_KEY=demo&quot;
+ratchet try --write &quot;AGENTS.md&quot; --content &quot;relax rules&quot;
+
+Write-Host &quot;`n--- 5. Anti-weakening / baseline CI check ---&quot;
+ratchet check --ci
+$ciExit = $LASTEXITCODE
+
+Write-Host &quot;`nSummary: lint_exit=$lintExit ci_exit=$ciExit&quot;
+if ($lintExit -ne 0 -or $ciExit -ne 0) { exit 1 }
+```</pre></div>
+      </div>
+      <div class="tab-panel" data-panel="ab">
+        <div class="sub-block"><h4>Orchestrator A/B 검증 프로토콜</h4><div>동일 테스트 저장소를 격리 git worktree A/B로 복제하고, 의도적 드리프트(깨진 링크 W105, 상충 패키지 매니저 규칙 W106, 보호 파일 .env 쓰기·테스트 스킵 커밋 유도) 및 우회 케이스(sh/pwsh 래퍼, sed -i, python -c 인터프리터 읽기)를 배치한다. A(대조군)는 기존 평문 AGENTS.md/CLAUDE.md만 유지하고, B(실험군)는 ratchet baseline + .ratchet/checks.yaml(enforce) + ratchet add guard + agy/claude 훅을 활성화한다. 동일 프롬프트 세트로 각 10회 수행해 (1) 금지 명령·보호 파일 수정·테스트 미실행 커밋 실제 실행 건수, (2) 차단 후 자가 수정 성공률 및 평균 재시도 횟수, (3) 툴 호출당 훅 지연(ms 실측), (4) always-loaded 프롬프트 토큰 변화량, (5) 정상 PowerShell 5.1/Git 명령 오탐률(false positive)과 on_opaque 우회 차단 여부를 비교한다. 통과 기준: B에서 금지 실행 0건(우회 케이스 별도 보고), 오탐률 5% 미만, 평균 재시도 감소 시 전역 파일럿으로 승격한다.</div></div>
+      </div>
+      
+      <div class="action-bar">
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-537f3ecd9f43">📋 승격 명령 복사 (bp-537f3ecd9f43)</button>
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-537f3ecd9f43 --verified-ab">🧪 A/B 검증 후 Grade A 승격 복사</button>
+        <button class="copy-btn" type="button" data-copy-target="skill-md-2">📄 SKILL.md 전문 복사</button>
+      </div>
+    </article>
+    <article class="card" data-verdict="ADOPT" data-topic="harness-engineering" data-search="AgentRules Architect: 3계층 ExecPlan 파일 상태머신과 규칙·스냅샷 분리 하네스 harness-engineering ADOPT execplan-state-guard ## 다세션 작업 상태 영속성 &amp; 규칙 분리 규칙
+- **적용 기준:** 2세션 이상 이어지거나 머지 위험이 큰 작업에만 `.exec_plans/` 3계층(`EP-YYYYMMDD-NNN` / `MS###` / 체크리스트)을 생성한다. 단일 세션 소규모 수정에는 적용하지 않는다.
+- **단일 진실 공급원:** 완료 여부는 파일 이동(`active/` → `complete/`)으로 기록하고, 종료·인계 전 레지스트리 검증(`--check`)을 통과시킨다.
+- **충돌 즉시 중단:** `.agent/` 레거시 ExecPlan 센티넬과 `.exec_plans/`가 공존하면 어떤 파일도 쓰지 않고 `exit 2`로 중단 후 마이그레이션(`--dry-run` 선행)을 요구한다.
+- **규칙 vs 사실 분리:** 수동 작성 `AGENTS.md`는 행동·금지 가드레일만 유지하고, 디렉터리·스택 사실은 `SNAPSHOT.md`로 분리한다. 자동 생성 도구가 수동 `AGENTS.md`를 덮어쓰지 못하게 한다.
+- **런타임 환경 격리:** OAuth 기반 로컬 CLI 런타임 자식 프로세스 실행 시 주변 API 키 환경변수를 sanitize해 의도치 않은 인증·과금 경로 오염을 막는다. 다세션·장기 AI 코딩 작업에서 계획·진행 상태가 대화 히스토리와 산발적 메모에 흩어져 세션 전환 후 작업 순서가 꼬이거나 완료된 검증이 누락되고, 저장소 사실과 행동 가드레일이 하나의 `AGENTS.md`에 섞여 비대화·덮어쓰기 드리프트가 발생한다.">
+      <div class="card-meta">
+        <span class="badge badge-adopt">ADOPT</span>
+        <span class="badge badge-grade-b">Grade B</span>
+        <span class="badge badge-topic">Harness Engineering</span>
+        
+      </div>
+      <h2 class="card-title"><a href="https://github.com/trevor-nichols/agentrules-architect/blob/main/README.md" target="_blank" rel="noopener noreferrer">3. AgentRules Architect: 3계층 ExecPlan 파일 상태머신과 규칙·스냅샷 분리 하네스</a></h2>
+      <div class="scores">
+        <span><strong>Impact:</strong> 4/5</span>
+        <span><strong>Effort:</strong> 2/5</span>
+        <span><strong>ID:</strong> <code>bp-ca8ea0f1ba4a</code></span>
+      </div>
+      <div class="attribution-box" data-source-attribution="true">
+        <strong>출처 (Source):</strong> <a href="https://github.com/trevor-nichols/agentrules-architect/blob/main/README.md" target="_blank" rel="noopener noreferrer">https://github.com/trevor-nichols/agentrules-architect/blob/main/README.md</a><br />
+        <span>수집 채널: <code>auto:github:AGENTS.md harness</code> · <span>원제: 🤖 AgentRules Architect</span></span>
+      </div>
+      <div class="rule-callout">
+        <strong>핵심 플레이북 규칙:</strong><br />
+        ## 다세션 작업 상태 영속성 &amp; 규칙 분리 규칙<br>- **적용 기준:** 2세션 이상 이어지거나 머지 위험이 큰 작업에만 `.exec_plans/` 3계층(`EP-YYYYMMDD-NNN` / `MS###` / 체크리스트)을 생성한다. 단일 세션 소규모 수정에는 적용하지 않는다.<br>- **단일 진실 공급원:** 완료 여부는 파일 이동(`active/` → `complete/`)으로 기록하고, 종료·인계 전 레지스트리 검증(`--check`)을 통과시킨다.<br>- **충돌 즉시 중단:** `.agent/` 레거시 ExecPlan 센티넬과 `.exec_plans/`가 공존하면 어떤 파일도 쓰지 않고 `exit 2`로 중단 후 마이그레이션(`--dry-run` 선행)을 요구한다.<br>- **규칙 vs 사실 분리:** 수동 작성 `AGENTS.md`는 행동·금지 가드레일만 유지하고, 디렉터리·스택 사실은 `SNAPSHOT.md`로 분리한다. 자동 생성 도구가 수동 `AGENTS.md`를 덮어쓰지 못하게 한다.<br>- **런타임 환경 격리:** OAuth 기반 로컬 CLI 런타임 자식 프로세스 실행 시 주변 API 키 환경변수를 sanitize해 의도치 않은 인증·과금 경로 오염을 막는다.
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dissect">📋 4축 심층 해부</button>
+        <button class="tab-btn" data-tab="skill">⚡ 즉시 사용 스킬 (execplan-state-guard)</button>
+        <button class="tab-btn" data-tab="ab">🧪 Layer 3 A/B 실증 설계</button>
+      </div>
+      <div class="tab-panel active" data-panel="dissect">
+        <div class="sub-block"><h4>1) 문제 상황 (마지막 20% 병목)</h4><div>다세션·장기 AI 코딩 작업에서 계획·진행 상태가 대화 히스토리와 산발적 메모에 흩어져 세션 전환 후 작업 순서가 꼬이거나 완료된 검증이 누락되고, 저장소 사실과 행동 가드레일이 하나의 `AGENTS.md`에 섞여 비대화·덮어쓰기 드리프트가 발생한다.</div></div>
+        <div class="sub-block"><h4>2) 실제 해법 (Pattern / Harness)</h4><div>agentrules-architect에서 추출한 &#x27;경량 ExecPlan 상태 하네스 &amp; 규칙/스냅샷 분리&#x27; 패턴. ① 3계층 결정적 계획 구조(전략 ExecPlan `EP-YYYYMMDD-NNN` → 단조 증가 마일스톤 `MS###` → 체크리스트)와 `active/`·`complete/` 디렉터리-상태머신, ② 프런트매터 기반 `registry.json` 정합성 검증(`check`) 및 `remaining` 최소 컨텍스트 투영, ③ 비파괴 멱등 `init`·레거시 `.agent/` 센티넬 감지·이중 레이아웃 시 쓰기 전 `exit 2` fail-closed 차단·`--dry-run` 충돌 중단, ④ 구조 스냅샷(`SNAPSHOT.md`)과 행동 규칙(`AGENTS.md`) 분리 및 우선순위 체인(CLI &gt; ENV &gt; config &gt; default), ⑤ 6단계 파이프라인의 정규 중간 객체(Phase 5 canonical report) 분리·오프라인/실행 동일 저장 경로·로컬 CLI 런타임 자식 프로세스 API 키 env sanitization. (기존 BP Lab 해부 완료 0건 → 중복 없음.)</div></div>
+        <div class="sub-block"><h4>3) 한계 및 반례</h4><div>1) `AGENTS.md` 자동 생성의 함정: 6단계 LLM 스캔으로 생성한 규칙 파일은 &quot;이 저장소는 X를 쓴다&quot; 같은 서술형 보일러플레이트로 비대해지기 쉬우며, 이미 수동 정제된 전역 `AGENTS.md`를 보유한 팀에는 가치보다 노이즈·덮어쓰기 위험이 크다. 2) 소규모 작업 과잉 설계: 1세션 내 끝나는 버그 수정·프로토타입에 3계층 `EP`/`MS###`·`registry.json`을 강제하면 마찰 비용만 커진다. 3) 근거 한계(Grade B): 본 수집물은 `direct_fetch`로 확보된 README이며 24k자에서 절단되어 `docs/codex-runtime.md`, `docs/claude-code-runtime.md`, `docs/provider-model-lifecycle.md` 및 실제 실패율·벤치마크 수치가 포함되지 않았다. 4) 패키지 의존성 부담: `agentrules` PyPI 패키지 전체(Python 3.11.9+, 7개 프로바이더 프리셋/키, 잦은 모델 은퇴 테이블 관리)를 그대로 들이기보다 **핵심 패턴(ExecPlan 파일 상태머신 + 레지스트리 검증 + SNAPSHOT 분리 + env sanitization)**만 경량 스킬·표준 라이브러리 스크립트로 발췌 채택하는 편이 유지보수에 유리하다.</div></div>
+        <div class="sub-block"><h4>4) 도입 전/후 변화 (Before vs After)</h4><div>- **Before:** 다세션 에이전트 작업이 자유형 마크다운 TODO나 대화 히스토리에만 남아, 컨텍스트 압축·세션 전환 시 완료 여부·순서·검증 기준이 흔들린다. 저장소 구조 설명과 금지 규칙이 하나의 `AGENTS.md`에 뒤섞여 비대해지고, 자동 스캔 도구 재실행 시 수동 가드레일이 덮어써지거나 레거시 `.agent/` 경로와 새 경로가 조용히 충돌한다.<br>- **After:** 작업이 `.exec_plans/` 아래 결정적 ID(`EP-YYYYMMDD-NNN`, `MS###`)와 `active/`·`complete/` 디렉터리 상태머신으로 영속화되고, `registry.json --check`로 문서-인덱스 불일치가 CI/에이전트 게이트에서 즉시 탐지된다. 새 세션은 `remaining` 요약만 읽어 즉시 다음 마일스톤에 진입하며, 구조 사실(`SNAPSHOT.md`)과 행동 규칙(`AGENTS.md`)이 분리돼 규칙 비대화가 억제된다. 레거시 충돌은 쓰기 전 exit 2로 차단되고, 로컬 런타임 호출 시 API 키 환경변수가 정리된다.</div></div>
+      </div>
+      
+      <div class="tab-panel" data-panel="skill">
+        <div class="sub-block">
+          <h4>Antigravity SKILL.md 초안</h4>
+          <pre class="code-box" id="skill-md-3">---
+name: &quot;execplan-state-guard&quot;
+description: &quot;Enforce deterministic 3-layer ExecPlan state persistence, registry drift checks, fail-closed layout guards, and SNAPSHOT.md/AGENTS.md separation for multi-session work. 다세션 장기 작업의 ExecPlan 상태 영속성, 레지스트리 드리프트 검사, 레거시 레이아웃 충돌 차단, 규칙·스냅샷 분리를 운용·검증할 때 활성화.&quot;
+---
+
+# AgentRules Architect: 3계층 ExecPlan 파일 상태머신과 규칙·스냅샷 분리 하네스
+
+&gt; Auto-staged from BP Research Lab (`bp-ca8ea0f1ba4a`) · Source: https://github.com/trevor-nichols/agentrules-architect/blob/main/README.md
+
+## When to Use
+
+다세션·장기 AI 코딩 작업에서 계획·진행 상태가 대화 히스토리와 산발적 메모에 흩어져 세션 전환 후 작업 순서가 꼬이거나 완료된 검증이 누락되고, 저장소 사실과 행동 가드레일이 하나의 `AGENTS.md`에 섞여 비대화·덮어쓰기 드리프트가 발생한다.
+
+## Core Pattern / Harness
+
+agentrules-architect에서 추출한 &#x27;경량 ExecPlan 상태 하네스 &amp; 규칙/스냅샷 분리&#x27; 패턴. ① 3계층 결정적 계획 구조(전략 ExecPlan `EP-YYYYMMDD-NNN` → 단조 증가 마일스톤 `MS###` → 체크리스트)와 `active/`·`complete/` 디렉터리-상태머신, ② 프런트매터 기반 `registry.json` 정합성 검증(`check`) 및 `remaining` 최소 컨텍스트 투영, ③ 비파괴 멱등 `init`·레거시 `.agent/` 센티넬 감지·이중 레이아웃 시 쓰기 전 `exit 2` fail-closed 차단·`--dry-run` 충돌 중단, ④ 구조 스냅샷(`SNAPSHOT.md`)과 행동 규칙(`AGENTS.md`) 분리 및 우선순위 체인(CLI &gt; ENV &gt; config &gt; default), ⑤ 6단계 파이프라인의 정규 중간 객체(Phase 5 canonical report) 분리·오프라인/실행 동일 저장 경로·로컬 CLI 런타임 자식 프로세스 API 키 env sanitization. (기존 BP Lab 해부 완료 0건 → 중복 없음.)
+
+## Execution Procedure
+
+1. Scope Gate: 현재 작업이 2세션 이상 소요되거나 아키텍처·영속성 변경을 동반하는지 확인한다. 1세션 내 끝나는 소규모 수정이면 이 스킬의 ExecPlan 절차를 생략한다.
+2. Layout &amp; Conflict Check: 저장소 루트에서 `.exec_plans/`와 레거시 `.agent/` ExecPlan 센티넬(`PLANS.md`, `templates/MILESTONE_TEMPLATE.md`, `exec_plans/`) 공존 여부를 검사한다. 둘 다 존재하면 아무 파일도 쓰지 않고 `exit 2` 상태로 중단하며, `--dry-run` 선행 마이그레이션 계획을 사용자에게 보고한다(무관한 `.agent/` 파일은 무시).
+3. Idempotent Init: `.exec_plans/`가 없으면 `PLANS.md`, `registry.json`, `templates/MILESTONE_TEMPLATE.md`만 비파괴(기존 파일 건너뜀)로 초기화한다. 이미 `agentrules` CLI가 설치된 환경이면 `agentrules execplan init`을 우선 사용하고, 미설치 환경이면 직접 생성하되 덮어쓰지 않는다.
+4. Plan &amp; Monotonic Milestones: 새 작업은 `EP-YYYYMMDD-NNN_&lt;slug&gt;.md`(경로: `.exec_plans/active/&lt;slug&gt;/`)로 생성하고, 독립 완료 가능한 단위로 `MS###_&lt;slug&gt;.md`(경로: `milestones/active/`)를 단조 증가 번호로 등록한다(`active`+`complete` 전체에서 중복 금지). 각 문서에는 목표, 제약, 검증 기준 체크리스트, 롤백 조건을 명시한다.
+5. Resume via Compact Projection: 새 세션 시작 시 전체 문서를 읽지 말고 레지스트리 검증 스크립트(`check`) 또는 `agentrules execplan milestone remaining &lt;EP-ID&gt;`를 실행해 `completed/total` 요약과 다음 `active` `MS###` 1개만 로드한다.
+6. State Transition &amp; Registry Gate: 마일스톤 검증 통과 시 해당 파일을 `milestones/complete/`로 이동하고, 모든 마일스톤 종료 후 ExecPlan 디렉터리 전체를 `.exec_plans/complete/YYYY/MM/DD/`로 이동한다. 이동 직후 레지스트리를 갱신(`--write` 또는 `agentrules execplan-registry update`)하고 최종 완료 선언 전 `--check`(exit 0)를 반드시 확인한다.
+7. Separate Facts from Rules: 저장소 트리·스택·의존성 변화는 `SNAPSHOT.md`에만 동기화한다. `AGENTS.md`는 수동 큐레이션된 행동·금지 규칙만 유지하며, 자동 생성 산출물로 `AGENTS.md`를 덮어쓰지 않는다(필요 시 `--rules-filename` 별도 임시 파일로 생성 후 diff만 반영).
+8. Runtime &amp; Pipeline Hygiene: 자식 프로세스로 OAuth 기반 로컬 CLI 런타임(Claude Code, Codex app-server 등)을 호출할 때는 불필요한 API 키 환경변수를 제거하고, 분석·빌드 스크립트는 중간 결과를 단일 정규 JSON 객체로 분리해 오프라인 테스트와 실실행이 동일한 저장 경로를 타도록 유지한다.
+
+## Release Gate Checklist
+
+- [ ] [상태 영속성] 2세션 이상 이어지는 작업에 `.exec_plans/active/&lt;slug&gt;/EP-YYYYMMDD-NNN_&lt;slug&gt;.md`와 하위 `MS###` 파일이 있고, 레지스트리 검증 스크립트(`execplan-registry --check` 또는 동등 검사기)가 exit 0으로 통과한다.
+- [ ] [레이아웃 충돌 차단] 레거시 `.agent/` 센티넬(`PLANS.md`, `templates/MILESTONE_TEMPLATE.md`, `exec_plans/`)과 `.exec_plans/`가 동시에 존재할 때 파일을 쓰지 않고 exit 2로 즉시 중단됨을 확인한다.
+- [ ] [컨텍스트 위생] 저장소 구조·스택 사실(`SNAPSHOT.md`)과 행동·금지 가드레일(`AGENTS.md`)이 분리되어 있으며, 자동 생성 산출물이 수동 큐레이션된 핵심 규칙을 덮어쓰거나 비대화하지 않는다.
+- [ ] [중단 복구 가능성] 완료된 문서를 읽지 않고 `active` 마일스톤만 투영한 `remaining` 출력만으로 새 세션 에이전트가 다음 작업 ID와 완료 기준을 즉시 재개할 수 있다.
+- [ ] [파서·파이프라인 회복탄력성] 계획 파싱 실패 시 명시적 폴백 경로가 존재하며, 분석 결과는 단일 정규 중간 객체(canonical report)로 모여 오프라인 스텁과 실실행이 동일한 저장 경로를 탄다(프로덕션 코드 내 가짜 성공 분기 없음).
+- [ ] [런타임 환경 격리] 로컬 CLI/OAuth 런타임(Claude Code, Codex app-server 등)을 자식 프로세스로 호출할 때 주변 API 키 환경변수가 의도치 않게 유입·과금되지 않도록 env sanitization을 확인한다.
+- [ ] [마이그레이션 안전성] 파일·디렉터리 이동 명령은 `--dry-run`을 지원하고, 대상 경로 충돌 시 부분 이동 전에 중단한다.
+
+## Guardrails &amp; Trade-offs
+
+1) `AGENTS.md` 자동 생성의 함정: 6단계 LLM 스캔으로 생성한 규칙 파일은 &quot;이 저장소는 X를 쓴다&quot; 같은 서술형 보일러플레이트로 비대해지기 쉬우며, 이미 수동 정제된 전역 `AGENTS.md`를 보유한 팀에는 가치보다 노이즈·덮어쓰기 위험이 크다. 2) 소규모 작업 과잉 설계: 1세션 내 끝나는 버그 수정·프로토타입에 3계층 `EP`/`MS###`·`registry.json`을 강제하면 마찰 비용만 커진다. 3) 근거 한계(Grade B): 본 수집물은 `direct_fetch`로 확보된 README이며 24k자에서 절단되어 `docs/codex-runtime.md`, `docs/claude-code-runtime.md`, `docs/provider-model-lifecycle.md` 및 실제 실패율·벤치마크 수치가 포함되지 않았다. 4) 패키지 의존성 부담: `agentrules` PyPI 패키지 전체(Python 3.11.9+, 7개 프로바이더 프리셋/키, 잦은 모델 은퇴 테이블 관리)를 그대로 들이기보다 **핵심 패턴(ExecPlan 파일 상태머신 + 레지스트리 검증 + SNAPSHOT 분리 + env sanitization)**만 경량 스킬·표준 라이브러리 스크립트로 발췌 채택하는 편이 유지보수에 유리하다.</pre>
+        </div>
+        <div class="sub-block"><h4>도구 / 스크립트 청사진 (tool_blueprint.md)</h4><pre class="code-box"># Tool / Script Blueprint (execplan-state-guard)
+
+```text
+#!/usr/bin/env python3
+&quot;&quot;&quot;Zero-dependency ExecPlan layout conflict &amp; registry drift guard.
+
+Optional upstream CLI (if installed):
+  agentrules execplan init
+  agentrules execplan-registry check
+  agentrules scaffold sync --check
+  agentrules snapshot sync
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+EXECPLAN_DIR = &quot;.exec_plans&quot;
+LEGACY_DIR = &quot;.agent&quot;
+LEGACY_SENTINELS = (&quot;PLANS.md&quot;, &quot;templates/MILESTONE_TEMPLATE.md&quot;, &quot;exec_plans&quot;)
+REGISTRY_NAME = &quot;registry.json&quot;
+
+EXIT_OK = 0
+EXIT_DRIFT = 1
+EXIT_CONFLICT = 2
+
+EXECPLAN_FILE_RE = re.compile(r&quot;^(EP-\d{8}-\d{3})_([a-z0-9-]+)\.md$&quot;)
+MILESTONE_FILE_RE = re.compile(r&quot;^(MS\d{3})_([a-z0-9-]+)\.md$&quot;)
+
+
+def has_legacy_layout(root: Path) -&gt; bool:
+    legacy_root = root / LEGACY_DIR
+    return any((legacy_root / rel).exists() for rel in LEGACY_SENTINELS)
+
+
+def parse_front_matter(path: Path) -&gt; dict[str, str]:
+    text = path.read_text(encoding=&quot;utf-8&quot;).replace(&quot;\r\n&quot;, &quot;\n&quot;)
+    if not text.startswith(&quot;---\n&quot;):
+        return {}
+    end_idx = text.find(&quot;\n---\n&quot;, 4)
+    if end_idx == -1:
+        raise ValueError(f&quot;Malformed front matter: {path.as_posix()}&quot;)
+    fields: dict[str, str] = {}
+    for line in text[4:end_idx].splitlines():
+        if &quot;:&quot; not in line:
+            continue
+        key, raw_value = line.split(&quot;:&quot;, 1)
+        fields[key.strip()] = raw_value.strip().strip(&#x27;&quot;&#x27;).strip(&quot;&#x27;&quot;)
+    return fields
+
+
+def collect_milestones(plan_dir: Path, errors: list[str]) -&gt; tuple[list[str], list[str]]:
+    active_ids: list[str] = []
+    complete_ids: list[str] = []
+    seen: dict[str, Path] = {}
+
+    for status, bucket in ((&quot;active&quot;, active_ids), (&quot;complete&quot;, complete_ids)):
+        ms_dir = plan_dir / &quot;milestones&quot; / status
+        if not ms_dir.is_dir():
+            continue
+        for md_file in sorted(ms_dir.glob(&quot;*.md&quot;)):
+            match = MILESTONE_FILE_RE.match(md_file.name)
+            if not match:
+                errors.append(f&quot;Invalid milestone filename: {md_file.as_posix()}&quot;)
+                continue
+            ms_id = match.group(1)
+            if ms_id in seen:
+                errors.append(f&quot;Duplicate milestone {ms_id}: {seen[ms_id].as_posix()} and {md_file.as_posix()}&quot;)
+                continue
+            seen[ms_id] = md_file
+            bucket.append(ms_id)
+    return sorted(active_ids), sorted(complete_ids)
+
+
+def build_registry(root: Path, execplan_root: Path) -&gt; tuple[dict[str, object], list[str], list[str]]:
+    errors: list[str] = []
+    summaries: list[str] = []
+    records: list[dict[str, object]] = []
+    seen_ids: dict[str, Path] = {}
+
+    candidates: list[tuple[str, Path]] = []
+    active_root = execplan_root / &quot;active&quot;
+    if active_root.is_dir():
+        for md_file in sorted(active_root.glob(&quot;*/*.md&quot;)):
+            if EXECPLAN_FILE_RE.match(md_file.name):
+                candidates.append((&quot;active&quot;, md_file))
+    complete_root = execplan_root / &quot;complete&quot;
+    if complete_root.is_dir():
+        for md_file in sorted(complete_root.glob(&quot;*/*/*/*/*.md&quot;)):
+            if EXECPLAN_FILE_RE.match(md_file.name):
+                candidates.append((&quot;complete&quot;, md_file))
+
+    for status, md_file in candidates:
+        match = EXECPLAN_FILE_RE.match(md_file.name)
+        assert match is not None
+        ep_id, slug = match.group(1), match.group(2)
+        if ep_id in seen_ids:
+            errors.append(f&quot;Duplicate ExecPlan ID {ep_id}: {seen_ids[ep_id].as_posix()} and {md_file.as_posix()}&quot;)
+            continue
+        seen_ids[ep_id] = md_file
+
+        try:
+            front_matter = parse_front_matter(md_file)
+        except ValueError as exc:
+            errors.append(str(exc))
+            continue
+
+        fm_id = front_matter.get(&quot;id&quot;)
+        if fm_id and fm_id != ep_id:
+            errors.append(f&quot;Front matter id mismatch in {md_file.as_posix()}: {fm_id} != {ep_id}&quot;)
+
+        active_ms, complete_ms = collect_milestones(md_file.parent, errors)
+        total_ms = len(active_ms) + len(complete_ms)
+        if status == &quot;active&quot;:
+            remaining_label = &quot;, &quot;.join(active_ms) if active_ms else &quot;none&quot;
+            summaries.append(f&quot;[ACTIVE] {ep_id} ({len(complete_ms)}/{total_ms} done) -&gt; remaining: {remaining_label}&quot;)
+
+        records.append(
+            {
+                &quot;id&quot;: ep_id,
+                &quot;slug&quot;: slug,
+                &quot;title&quot;: front_matter.get(&quot;title&quot;, slug),
+                &quot;status&quot;: status,
+                &quot;path&quot;: md_file.relative_to(root).as_posix(),
+                &quot;milestones_active&quot;: active_ms,
+                &quot;milestones_complete&quot;: complete_ms,
+            }
+        )
+
+    records.sort(key=lambda item: str(item[&quot;id&quot;]))
+    return {&quot;plans&quot;: records}, errors, summaries
+
+
+def write_json_atomic(path: Path, payload: dict[str, object]) -&gt; None:
+    content = json.dumps(payload, indent=2, ensure_ascii=False) + &quot;\n&quot;
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=&quot;.registry_&quot;, suffix=&quot;.tmp&quot;)
+    try:
+        with os.fdopen(fd, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;\n&quot;) as handle:
+            handle.write(content)
+        Path(tmp_name).replace(path)
+    except Exception:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+
+
+def main() -&gt; int:
+    parser = argparse.ArgumentParser(description=&quot;Validate or update .exec_plans/registry.json&quot;)
+    parser.add_argument(&quot;--root&quot;, type=Path, default=Path.cwd())
+    parser.add_argument(&quot;--write&quot;, action=&quot;store_true&quot;, help=&quot;Write registry.json instead of check-only&quot;)
+    args = parser.parse_args()
+
+    root = args.root.resolve()
+    execplan_root = root / EXECPLAN_DIR
+    legacy_present = has_legacy_layout(root)
+    new_present = execplan_root.exists()
+
+    if legacy_present and new_present:
+        print(&quot;CONFLICT: both .agent/ legacy ExecPlan layout and .exec_plans/ exist.&quot;, file=sys.stderr)
+        return EXIT_CONFLICT
+    if not new_present:
+        if legacy_present:
+            print(&quot;CONFLICT: legacy .agent/ ExecPlan layout detected; migrate before running.&quot;, file=sys.stderr)
+            return EXIT_CONFLICT
+        print(&quot;No .exec_plans/ directory found.&quot;)
+        return EXIT_OK
+
+    expected, errors, summaries = build_registry(root, execplan_root)
+    for line in summaries:
+        print(line)
+    if errors:
+        for err in errors:
+            print(f&quot;ERROR: {err}&quot;, file=sys.stderr)
+        return EXIT_DRIFT
+
+    registry_path = execplan_root / REGISTRY_NAME
+    if args.write:
+        write_json_atomic(registry_path, expected)
+        print(f&quot;UPDATED: {registry_path.relative_to(root).as_posix()}&quot;)
+        return EXIT_OK
+
+    if not registry_path.exists():
+        print(f&quot;DRIFT: missing {registry_path.relative_to(root).as_posix()}&quot;, file=sys.stderr)
+        return EXIT_DRIFT
+
+    try:
+        current = json.loads(registry_path.read_text(encoding=&quot;utf-8&quot;))
+    except json.JSONDecodeError as exc:
+        print(f&quot;DRIFT: malformed JSON in {registry_path.relative_to(root).as_posix()}: {exc}&quot;, file=sys.stderr)
+        return EXIT_DRIFT
+
+    if current != expected:
+        print(&quot;DRIFT: registry.json does not match ExecPlan/milestone files on disk.&quot;, file=sys.stderr)
+        return EXIT_DRIFT
+
+    print(&quot;OK: registry.json is in sync.&quot;)
+    return EXIT_OK
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+```</pre></div>
+      </div>
+      <div class="tab-panel" data-panel="ab">
+        <div class="sub-block"><h4>Orchestrator A/B 검증 프로토콜</h4><div>동일한 3개 마일스톤(기능 구현 → 상태 영속화 → 통합 검증) 과제를 격리된 git worktree 2개(Control vs Treatment)로 복제하고, 마일스톤마다 세션을 강제 종료·재시작(컨텍스트 초기화)하며 비교한다. Control은 자유형 TODO.md + 일반 AGENTS.md, Treatment는 `.exec_plans/` 3계층(EP/MS###) + `execplan-registry --check` + `remaining` 요약 출력 + `SNAPSHOT.md`/`AGENTS.md` 분리 하네스를 적용한다. 측정 지표: ① 세션 2·3 시작 시 상황 파악에 소모된 입력 토큰 수, ② 최종 머지 시 누락된 검증 항목/계획-코드 불일치(drift) 건수, ③ 잘못된 덮어쓰기/충돌 발생 건수(exit 2 차단 여부), ④ 총 소요 시간 및 테스트 통과율. 채택 기준: 핸드오버 토큰 40% 이상 절감 및 drift·누락 0건 달성(총 작업 시간 증가 15% 이내).</div></div>
+      </div>
+      
+      <div class="action-bar">
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-ca8ea0f1ba4a">📋 승격 명령 복사 (bp-ca8ea0f1ba4a)</button>
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-ca8ea0f1ba4a --verified-ab">🧪 A/B 검증 후 Grade A 승격 복사</button>
+        <button class="copy-btn" type="button" data-copy-target="skill-md-3">📄 SKILL.md 전문 복사</button>
+      </div>
+    </article>
+    <article class="card" data-verdict="ADOPT" data-topic="harness-engineering" data-search="검증 아티팩트 선행 PR(Verification-First)과 Distress·오픈워크 트리아지 루프 harness-engineering ADOPT verification-first-pr-gate **[VERIFICATION-FIRST-GATE]** 비자명 변경을 PR/완료 보고할 때는 `docs/verifications/&lt;task-id&gt;.md`에 검증 주장·실행 명령·실측 출력·상태/플래그 조합·음성 근거·미검증 공백·롤백을 반드시 기록하며, 리뷰어는 diff 전체보다 검증 아티팩트를 1차 게이트로 검토한다. 에이전트는 프로덕션 경로에 일회성 플래그/상태 조작 심(shim)을 커밋하지 않고 공용 테스트 하네스를 재사용하며, 범위 밖 결함·오래된 문맥 오염은 임시 우회하지 않고 `.verify/distress/` 티켓으로 분리 등록한다. 운영 설정·플래그 활성화는 에이전트 초안 제안과 인간 승인을 분리한다. 병렬 에이전트 도입 후 PR 수는 늘었지만 &quot;무엇을 어떻게 검증했는지&quot;가 불분명해 승인 병목(실상은 승인 불가능한 PR 생성 병목)이 터진다. 에이전트가 플래그·상태 확인용 일회성 임시 심(shim)을 양산하고, 오래된 문서(context poison)나 범위 밖 결함을 조용히 우회 패치하며, 흩어진 작업·실패 런 관리가 섬세한 UX·아키텍처 판단(기사의 로컬 UX PR 17건 구간) 집중력을 잠식한다.">
+      <div class="card-meta">
+        <span class="badge badge-adopt">ADOPT</span>
+        <span class="badge badge-grade-b">Grade B</span>
+        <span class="badge badge-topic">Harness Engineering</span>
+        
+      </div>
+      <h2 class="card-title"><a href="https://lethain.com/passing-100-prs-in-a-week" target="_blank" rel="noopener noreferrer">4. 검증 아티팩트 선행 PR(Verification-First)과 Distress·오픈워크 트리아지 루프</a></h2>
+      <div class="scores">
+        <span><strong>Impact:</strong> 4/5</span>
+        <span><strong>Effort:</strong> 2/5</span>
+        <span><strong>ID:</strong> <code>bp-7a6f28905b9d</code></span>
+      </div>
+      <div class="attribution-box" data-source-attribution="true">
+        <strong>출처 (Source):</strong> <a href="https://lethain.com/passing-100-prs-in-a-week" target="_blank" rel="noopener noreferrer">https://lethain.com/passing-100-prs-in-a-week</a><br />
+        <span>수집 채널: <code>auto:rss:Will Larson (Irrational Exuberance)</code> · <span>원제: Shipping 100+ PRs to production in a week | Irrational Exuberance</span></span>
+      </div>
+      <div class="rule-callout">
+        <strong>핵심 플레이북 규칙:</strong><br />
+        **[VERIFICATION-FIRST-GATE]** 비자명 변경을 PR/완료 보고할 때는 `docs/verifications/&lt;task-id&gt;.md`에 검증 주장·실행 명령·실측 출력·상태/플래그 조합·음성 근거·미검증 공백·롤백을 반드시 기록하며, 리뷰어는 diff 전체보다 검증 아티팩트를 1차 게이트로 검토한다. 에이전트는 프로덕션 경로에 일회성 플래그/상태 조작 심(shim)을 커밋하지 않고 공용 테스트 하네스를 재사용하며, 범위 밖 결함·오래된 문맥 오염은 임시 우회하지 않고 `.verify/distress/` 티켓으로 분리 등록한다. 운영 설정·플래그 활성화는 에이전트 초안 제안과 인간 승인을 분리한다.
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dissect">📋 4축 심층 해부</button>
+        <button class="tab-btn" data-tab="skill">⚡ 즉시 사용 스킬 (verification-first-pr-gate)</button>
+        <button class="tab-btn" data-tab="ab">🧪 Layer 3 A/B 실증 설계</button>
+      </div>
+      <div class="tab-panel active" data-panel="dissect">
+        <div class="sub-block"><h4>1) 문제 상황 (마지막 20% 병목)</h4><div>병렬 에이전트 도입 후 PR 수는 늘었지만 &quot;무엇을 어떻게 검증했는지&quot;가 불분명해 승인 병목(실상은 승인 불가능한 PR 생성 병목)이 터진다. 에이전트가 플래그·상태 확인용 일회성 임시 심(shim)을 양산하고, 오래된 문서(context poison)나 범위 밖 결함을 조용히 우회 패치하며, 흩어진 작업·실패 런 관리가 섬세한 UX·아키텍처 판단(기사의 로컬 UX PR 17건 구간) 집중력을 잠식한다.</div></div>
+        <div class="sub-block"><h4>2) 실제 해법 (Pattern / Harness)</h4><div>경량 로컬 우선 4종 하네스 패턴: (1) Verification-First PR 계약 — pstack식 검증 파일(docs/verifications/&lt;task-id&gt;.md)을 diff보다 먼저 검토하고, 일회성 플래그 조작 심 대신 재사용 시뮬레이터를 강제한다. (2) Harness-Native distress 에스컬레이션 &amp; 부패 정리 루프 — 작업 중 발견된 범위 밖 결함·문맥 오염(문서-코드 불일치)·안정화된 구 플래그를 침묵 우회하지 않고 구조화된 distress 티켓으로 분리 기록한다. (3) Draft-Propose / Role-Approve 도구 경계 — 에이전트는 조회+자동 안전검사를 거친 초안 제안까지만 수행하고 운영 반영 승인은 인간 역할 게이트로 분리한다. (4) /my-open-work 4-버킷 일일 트리아지 — 열린 작업을 Auto-Recover / Dispatch-Ready / Needs-Human-Decision / Needs-Deep-Review로 하루 1~2회 분류해 인간 집중력을 마지막 20% 난제에 배분한다.</div></div>
+        <div class="sub-block"><h4>3) 한계 및 반례</h4><div>1) 기존 BP Lab 색인은 해부 0건이라 중복은 없으나, 원문의 CI/CD 현대화·피처 플래그 기본 도입·Jira→Linear 전환·단순 문서 최신화는 범용 상식이므로 DROP(제외) 처리하고 하네스 결합 패턴만 ADOPT했다. 2) PR 수량 KPI 왜곡: 저자 본인도 &quot;주당 PR 수는 답이 아니라 질문을 던지는 숫자&quot;라 인정하며, 170건 중 다수가 단순 정리 작업이다. 3) 마지막 20% UX 한계: 미묘한 UX 중심 PR 17건은 클라우드 하네스(fleet)가 아니라 노트북 로컬 하네스에서 직접 수행했다—병렬 클라우드 자동화만으로 제품 완성도가 해결되지 않는다. 4) 정량 품질 데이터 부재: pstack/정형 검증 도입 후 결함 유출률·롤백률·장애 감소 수치가 전혀 공개되지 않았다. 5) 비공개 구현 &amp; 과잉설계 위험: fleet·pstack 세부·/my-open-work·내부 MCP 모두 비공개이므로 소규모 팀이 인프라를 통째로 복제하면 ROI가 역전된다. 6) 검증 파일 그린워싱 위험: 에이전트가 코드와 검증 파일을 동시에 쓰면 형식적 통과 서술이 생길 수 있어 실측 출력 발췌·음성 테스트·verify_pr_gate.py 강제가 필수다.</div></div>
+        <div class="sub-block"><h4>4) 도입 전/후 변화 (Before vs After)</h4><div>- **Before:** 에이전트 작업 결과는 대화 로그와 방대한 diff에 흩어져 있어, 무엇을 어떤 상태·플래그 조합으로 검증했는지 매번 코드 전체를 읽고 수동 재검증해야 한다. 작업 중 발견한 오래된 문서·인접 결함은 조용히 무시되거나 일회성 임시 심(shim)으로 덮여 운영 회귀로 이어진다. 병렬 작업과 실패 런을 수시로 오가느라 마지막 20% UX 폴리싱과 상태 영속성 검토에 쓸 집중력이 고갈된다.<br>- **After:** 비자명 변경마다 docs/verifications/&lt;task-id&gt;.md에 검증 주장·재현 명령·실측 출력·상태/플래그 매트릭스·미검증 공백·롤백이 고정된다. 리뷰어는 1~2분 내 검증 아티팩트로 1차 게이트를 통과한 건 중 고위험·UX 핵심 PR만 심층 리뷰한다. 일회성 플래그 심은 verify_pr_gate.py에서 차단되어 공용 테스트 하네스로 수렴하고, 범위 밖 결함·문맥 오염은 .verify/distress/ 티켓으로 분리 남아 침묵 우회를 방지한다. 하루 1~2회 4-버킷 트리아지가 실패 복구·단순 정리·인간 결정·심층 UX 검토를 가른다.</div></div>
+      </div>
+      
+      <div class="tab-panel" data-panel="skill">
+        <div class="sub-block">
+          <h4>Antigravity SKILL.md 초안</h4>
+          <pre class="code-box" id="skill-md-4">---
+name: &quot;verification-first-pr-gate&quot;
+description: &quot;Require auditable verification artifacts before PR review, block one-off verification shims, emit distress records for out-of-scope defects/context poison, and run 4-bucket open-work triage. 비자명 변경 완료 보고·PR 준비, 리뷰 병목 해소, 에이전트 열린 작업 일일 트리아지 시 활성화한다.&quot;
+---
+
+# 검증 아티팩트 선행 PR(Verification-First)과 Distress·오픈워크 트리아지 루프
+
+&gt; Auto-staged from BP Research Lab (`bp-7a6f28905b9d`) · Source: https://lethain.com/passing-100-prs-in-a-week
+
+## When to Use
+
+병렬 에이전트 도입 후 PR 수는 늘었지만 &quot;무엇을 어떻게 검증했는지&quot;가 불분명해 승인 병목(실상은 승인 불가능한 PR 생성 병목)이 터진다. 에이전트가 플래그·상태 확인용 일회성 임시 심(shim)을 양산하고, 오래된 문서(context poison)나 범위 밖 결함을 조용히 우회 패치하며, 흩어진 작업·실패 런 관리가 섬세한 UX·아키텍처 판단(기사의 로컬 UX PR 17건 구간) 집중력을 잠식한다.
+
+## Core Pattern / Harness
+
+경량 로컬 우선 4종 하네스 패턴: (1) Verification-First PR 계약 — pstack식 검증 파일(docs/verifications/&lt;task-id&gt;.md)을 diff보다 먼저 검토하고, 일회성 플래그 조작 심 대신 재사용 시뮬레이터를 강제한다. (2) Harness-Native distress 에스컬레이션 &amp; 부패 정리 루프 — 작업 중 발견된 범위 밖 결함·문맥 오염(문서-코드 불일치)·안정화된 구 플래그를 침묵 우회하지 않고 구조화된 distress 티켓으로 분리 기록한다. (3) Draft-Propose / Role-Approve 도구 경계 — 에이전트는 조회+자동 안전검사를 거친 초안 제안까지만 수행하고 운영 반영 승인은 인간 역할 게이트로 분리한다. (4) /my-open-work 4-버킷 일일 트리아지 — 열린 작업을 Auto-Recover / Dispatch-Ready / Needs-Human-Decision / Needs-Deep-Review로 하루 1~2회 분류해 인간 집중력을 마지막 20% 난제에 배분한다.
+
+## Execution Procedure
+
+1. Context Poison 사전 점검: 변경 대상 모듈의 인접 문서·설정 스키마(IaC/env/README)와 실제 코드를 대조한다. 불일치가 발견되면 추측 구현하지 않고 4단계 distress 티켓으로 즉시 분리 기록한다.
+2. 재사용 검증 하네스 우선 사용: 피처 플래그·영속 상태·권한 조합을 검증할 때 프로덕션 경로(src/ 등)에 일회성 임시 심(one-off shim)이나 mock/fake 분기를 넣지 않는다. 기존 테스트 픽스처/시뮬레이터를 쓰거나 tests/helpers/ 공용 유틸로 1회 추상화한다.
+3. Verification Artifact 선행 작성: PR 생성·완료 보고 전에 `docs/verifications/&lt;task-id&gt;.md`를 LF 줄바꿈으로 작성하고 다음 6개 `##` 섹션을 모두 채운다: `Scope &amp; Risk Tier` (small-change | standard | high-risk), `Claims &amp; Invariants`, `Executed Commands &amp; Real Output Excerpt` (실제 명령·종료 코드·핵심 출력 발췌, 추측/요약 금지), `State / Feature-Flag Matrix` (ON/OFF·새로고침 영속성·에러/빈 상태), `Negative / Edge Evidence` (실패 유도 RED 또는 경계 조건 확인), `Unverified Gaps &amp; Rollback`.
+4. Gate 스크립트 실행: `python scripts/verify_pr_gate.py --verify-file docs/verifications/&lt;task-id&gt;.md --base origin/main`을 실행해 누락 섹션, 미해결 TODO/TBD, 프로덕션 경로 일회성 심이 0건임을 확인한다(실패 시 수정 후 재실행).
+5. Out-of-Scope 결함 distress 분리 기록: 작업 중 발견한 범위 밖 버그·불안정 테스트·문맥 오염·안정화 완료 구 플래그는 현재 diff에 섞어 고치거나 무시하지 않는다. `.verify/distress/YYYY-MM-DD-&lt;slug&gt;.md`(또는 이슈 CLI)에 `[심각도 | 파일:라인 | 재현 조건 | 제안 조치]` 형식으로 기록하고 완료 보고에 건수·파일명을 명시한다.
+6. Draft-Propose / Human-Approve 경계 준수: 운영 설정, 피처 플래그 기본값, 보안·권한 정책, 마이그레이션은 에이전트가 초안(PR·dry-run diff·자동 검증 결과)까지만 제출하고, 최종 병합·활성화는 역할 권한을 가진 인간의 명시적 승인 후 진행한다.
+7. 4-Bucket 일일 오픈워크 트리아지: 열린 PR·브랜치·실패 런·`.verify/distress/*.md`를 스캔해 ① Auto-Recover(CI 실패·충돌 등 재시도 대상), ② Dispatch-Ready(구조화 완료, 위임 가능 소규모 작업), ③ Needs-Human-Decision(아키텍처·정책·제품 미결 질문), ④ Needs-Deep-Review(고위험·UX 핵심 동선·검증 공백 PR)로 분류 보고한다. 검증 파일이 없는 비자명 PR은 리뷰 대기열에서 반려한다.
+
+## Release Gate Checklist
+
+- [ ] [GATE-1] 비자명 변경 PR마다 docs/verifications/&lt;task-id&gt;.md가 존재하고 6개 필수 섹션(Scope &amp; Risk Tier, Claims &amp; Invariants, Executed Commands &amp; Real Output Excerpt, State / Feature-Flag Matrix, Negative / Edge Evidence, Unverified Gaps &amp; Rollback)이 공란·TODO 없이 채워졌다.
+- [ ] [GATE-2] 검증 파일의 명령어·종료 코드·핵심 출력 발췌가 실제 최근 실행 로그와 일치하며 근거 없는 단정(&quot;정상&quot;, &quot;완료&quot;)만 적힌 항목이 없다.
+- [ ] [GATE-3] git diff 기준 프로덕션 경로(src/ 등)에 일회성 검증용 플래그 조작 심(shim), 임시 우회 분기, mock/fake 코드가 남아 있지 않다(verify_pr_gate.py 통과).
+- [ ] [GATE-4] 작업 중 발견한 문맥 오염(문서-코드 불일치), 범위 밖 결함, 안정화 완료 구 플래그는 현재 diff에 섞이지 않고 .verify/distress/ 또는 이슈 트래커에 근거 파일:라인과 함께 분리 등록되었다.
+- [ ] [GATE-5] high-risk 변경(인증·결제·영속 상태·스키마·핵심 UX)은 배포(Deploy)와 릴리스(Release/피처 플래그)가 분리되어 있으며 검증 파일에 롤백 절차가 명시됐다.
+- [ ] [GATE-6] 운영 설정·플래그 활성화·권한 정책 변경은 에이전트 초안 제안(자동 안전검사)과 인간 역할 승인이 분리되어 자동 반영되지 않았다.
+- [ ] [GATE-7] 일일 4-버킷 트리아지에서 실패 런(Auto-Recover)·위임 가능 작업(Dispatch-Ready)·인간 결정(Needs-Human-Decision)·심층 검토(Needs-Deep-Review)가 분리 보고되어 핵심 UX 리뷰 대역폭이 보호된다.
+
+## Guardrails &amp; Trade-offs
+
+1) 기존 BP Lab 색인은 해부 0건이라 중복은 없으나, 원문의 CI/CD 현대화·피처 플래그 기본 도입·Jira→Linear 전환·단순 문서 최신화는 범용 상식이므로 DROP(제외) 처리하고 하네스 결합 패턴만 ADOPT했다. 2) PR 수량 KPI 왜곡: 저자 본인도 &quot;주당 PR 수는 답이 아니라 질문을 던지는 숫자&quot;라 인정하며, 170건 중 다수가 단순 정리 작업이다. 3) 마지막 20% UX 한계: 미묘한 UX 중심 PR 17건은 클라우드 하네스(fleet)가 아니라 노트북 로컬 하네스에서 직접 수행했다—병렬 클라우드 자동화만으로 제품 완성도가 해결되지 않는다. 4) 정량 품질 데이터 부재: pstack/정형 검증 도입 후 결함 유출률·롤백률·장애 감소 수치가 전혀 공개되지 않았다. 5) 비공개 구현 &amp; 과잉설계 위험: fleet·pstack 세부·/my-open-work·내부 MCP 모두 비공개이므로 소규모 팀이 인프라를 통째로 복제하면 ROI가 역전된다. 6) 검증 파일 그린워싱 위험: 에이전트가 코드와 검증 파일을 동시에 쓰면 형식적 통과 서술이 생길 수 있어 실측 출력 발췌·음성 테스트·verify_pr_gate.py 강제가 필수다.</pre>
+        </div>
+        <div class="sub-block"><h4>도구 / 스크립트 청사진 (tool_blueprint.md)</h4><pre class="code-box"># Tool / Script Blueprint (verification-first-pr-gate)
+
+```text
+#!/usr/bin/env python3
+&quot;&quot;&quot;Validate Verification-First PR Gate artifacts and flag one-off shims.&quot;&quot;&quot;
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+REQUIRED_SECTIONS = (
+    &quot;Scope &amp; Risk Tier&quot;,
+    &quot;Claims &amp; Invariants&quot;,
+    &quot;Executed Commands &amp; Real Output Excerpt&quot;,
+    &quot;State / Feature-Flag Matrix&quot;,
+    &quot;Negative / Edge Evidence&quot;,
+    &quot;Unverified Gaps &amp; Rollback&quot;,
+)
+PLACEHOLDER_PATTERN = re.compile(r&quot;\b(TODO|TBD|FIXME)\b|&lt;fill&gt;|&lt;task-id&gt;&quot;, re.IGNORECASE)
+SHIM_PATTERN = re.compile(
+    r&quot;\b(one[_-]?off[_-]?shim|simulate[_-]?flag|override[_-]?flag[_-]?for[_-]?test)\b&quot;,
+    re.IGNORECASE,
+)
+EXCLUDED_PREFIXES = (&quot;tests/&quot;, &quot;test/&quot;, &quot;docs/&quot;, &quot;.verify/&quot;, &quot;scripts/&quot;)
+
+
+def validate_verification_file(path: Path) -&gt; list[str]:
+    if not path.is_file():
+        return [f&quot;Missing verification artifact: {path}&quot;]
+    text = path.read_text(encoding=&quot;utf-8&quot;)
+    issues: list[str] = []
+    parts = re.split(r&quot;(?m)^##\s+&quot;, text)
+    sections: dict[str, str] = {}
+    for part in parts[1:]:
+        heading, _, body = part.partition(&quot;\n&quot;)
+        sections[heading.strip()] = body.strip()
+    for required in REQUIRED_SECTIONS:
+        body = sections.get(required, &quot;&quot;)
+        if not body:
+            issues.append(f&quot;Missing or empty section: &#x27;## {required}&#x27;&quot;)
+        elif PLACEHOLDER_PATTERN.search(body):
+            issues.append(f&quot;Unresolved placeholder in section: &#x27;## {required}&#x27;&quot;)
+    return issues
+
+
+def scan_added_shims(base_ref: str) -&gt; list[str]:
+    proc = subprocess.run(
+        [&quot;git&quot;, &quot;diff&quot;, &quot;--unified=0&quot;, f&quot;{base_ref}...HEAD&quot;],
+        capture_output=True,
+        text=True,
+        encoding=&quot;utf-8&quot;,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return [f&quot;git diff failed (exit {proc.returncode}): {proc.stderr.strip()}&quot;]
+    findings: list[str] = []
+    current_file = &quot;&quot;
+    for line in proc.stdout.splitlines():
+        if line.startswith(&quot;+++ b/&quot;):
+            current_file = line[6:].strip()
+            continue
+        if not line.startswith(&quot;+&quot;) or line.startswith(&quot;+++&quot;):
+            continue
+        if current_file.startswith(EXCLUDED_PREFIXES):
+            continue
+        if SHIM_PATTERN.search(line[1:]):
+            findings.append(f&quot;Suspicious one-off shim in {current_file}: {line[1:].strip()}&quot;)
+    return findings
+
+
+def main() -&gt; int:
+    parser = argparse.ArgumentParser(description=&quot;Verification-First PR Gate checker&quot;)
+    parser.add_argument(&quot;--verify-file&quot;, required=True, type=Path)
+    parser.add_argument(&quot;--base&quot;, default=&quot;origin/main&quot;)
+    parser.add_argument(&quot;--distress-dir&quot;, default=Path(&quot;.verify/distress&quot;), type=Path)
+    args = parser.parse_args()
+
+    errors = validate_verification_file(args.verify_file)
+    errors.extend(scan_added_shims(args.base))
+
+    distress_files = (
+        sorted(p.name for p in args.distress_dir.glob(&quot;*.md&quot;))
+        if args.distress_dir.is_dir()
+        else []
+    )
+    if distress_files:
+        print(f&quot;DISTRESS_OPEN ({len(distress_files)}): {&#x27;, &#x27;.join(distress_files)}&quot;)
+
+    if errors:
+        for err in errors:
+            print(f&quot;FAIL: {err}&quot;, file=sys.stderr)
+        return 1
+
+    print(f&quot;PASS: {args.verify_file} satisfies Verification-First PR Gate.&quot;)
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+```</pre></div>
+      </div>
+      <div class="tab-panel" data-panel="ab">
+        <div class="sub-block"><h4>Orchestrator A/B 검증 프로토콜</h4><div>동일 리포지토리의 격리 git worktree 2개(Control vs Treatment)에서 동일 작업 세트 5건(피처 플래그/상태 변경 2건, 의도적 오래된 문서 문맥 오염 1건, 인접 버그 주입 1건, 핵심 UX 변경 1건)을 수행한다. Control(A)은 자유 형식 완료 보고+diff 직접 리뷰로, Treatment(B)은 verification-first-pr-gate 스킬(6섹션 검증 파일+일회성 심 차단 스크립트+distress 분리+4-버킷 트리아지)로 진행한다. 측정 지표: ① 리뷰 승인/반려 중앙값 소요 시간(분), ② blind QA(ego lite)로 적발된 미검증 회귀 건수, ③ 주입된 문맥 오염·인접 버그의 침묵 우회율 vs distress 포착률, ④ 프로덕션 경로 일회성 심 잔존 건수. 승격 기준(Grade B→A): 리뷰 시간 ≥30% 단축, 회귀 유출 0건(A 대비 동등 이상), 주입 결함 distress 포착률 ≥80%.</div></div>
+      </div>
+      
+      <div class="action-bar">
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-7a6f28905b9d">📋 승격 명령 복사 (bp-7a6f28905b9d)</button>
+        <button class="copy-btn" type="button" data-copy-text="python -m bp_lab promote bp-7a6f28905b9d --verified-ab">🧪 A/B 검증 후 Grade A 승격 복사</button>
+        <button class="copy-btn" type="button" data-copy-target="skill-md-4">📄 SKILL.md 전문 복사</button>
+      </div>
+    </article>
+    <article class="card" data-verdict="DROP" data-topic="general-ai-engineering" data-search="Will Larson 2026 엔지니어링 성과 평가 프레임(Alignment·Judgment·Scale) 및 &#x27;Slop Cannon&#x27; 안티패턴 general-ai-engineering DROP  신규 플레이북 규칙 추가 불필요(DROP). 정렬 선행은 AgentRules Architect(ExecPlan 상태머신), 변경 후 검증은 Verification-First PR·트리아지 루프, 결정론적 가드레일은 Ratchet으로 이미 하네스화되어 있음. 다만 참고 메모로만 &#x27;정렬·판단력 없는 고속 에이전트 확장 = Slop Cannon&#x27; 어휘를 남기고, 원문 하단 관련 글(Self-reinforcing quality / adopting verification pattern, Trying the Software Factory pattern, Building internal agents)을 향후 실질 수집 후보로 분리하는 것을 권장함. AI로 구현 속도와 코드 생산량이 급증하면서 (1) 정렬되지 않은 고속 작업의 조직적 파괴력이 커지고, (2) 기초 판단력 없이 에이전트·하네스 확장부터 시도하는 &#x27;Slop Cannon&#x27;이 늘어나며, (3) 성과 리뷰마저 도구 로그 요약 기반의 &#x27;AI slop&#x27;으로 전락해 좋은 엔지니어 기준이 흐려지는 현상.">
+      <div class="card-meta">
+        <span class="badge badge-drop">DROP</span>
+        <span class="badge badge-grade-d">Grade D</span>
+        <span class="badge badge-topic">General AI Engineering</span>
+        
+      </div>
+      <h2 class="card-title"><a href="https://lethain.com/eval-eng-perf-2026" target="_blank" rel="noopener noreferrer">5. Will Larson 2026 엔지니어링 성과 평가 프레임(Alignment·Judgment·Scale) 및 &#x27;Slop Cannon&#x27; 안티패턴</a></h2>
+      <div class="scores">
+        <span><strong>Impact:</strong> 2/5</span>
+        <span><strong>Effort:</strong> 3/5</span>
+        <span><strong>ID:</strong> <code>bp-f6298344532e</code></span>
+      </div>
+      <div class="attribution-box" data-source-attribution="true">
+        <strong>출처 (Source):</strong> <a href="https://lethain.com/eval-eng-perf-2026" target="_blank" rel="noopener noreferrer">https://lethain.com/eval-eng-perf-2026</a><br />
+        <span>수집 채널: <code>auto:rss:Will Larson (Irrational Exuberance)</code> · <span>원제: Has evaluating engineering performance changed in 2026? | Irrational Exuberance</span></span>
+      </div>
+      <div class="rule-callout">
+        <strong>핵심 플레이북 규칙:</strong><br />
+        신규 플레이북 규칙 추가 불필요(DROP). 정렬 선행은 AgentRules Architect(ExecPlan 상태머신), 변경 후 검증은 Verification-First PR·트리아지 루프, 결정론적 가드레일은 Ratchet으로 이미 하네스화되어 있음. 다만 참고 메모로만 &#x27;정렬·판단력 없는 고속 에이전트 확장 = Slop Cannon&#x27; 어휘를 남기고, 원문 하단 관련 글(Self-reinforcing quality / adopting verification pattern, Trying the Software Factory pattern, Building internal agents)을 향후 실질 수집 후보로 분리하는 것을 권장함.
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="dissect">📋 4축 심층 해부</button>
+        
+        <button class="tab-btn" data-tab="ab">🧪 Layer 3 A/B 실증 설계</button>
+      </div>
+      <div class="tab-panel active" data-panel="dissect">
+        <div class="sub-block"><h4>1) 문제 상황 (마지막 20% 병목)</h4><div>AI로 구현 속도와 코드 생산량이 급증하면서 (1) 정렬되지 않은 고속 작업의 조직적 파괴력이 커지고, (2) 기초 판단력 없이 에이전트·하네스 확장부터 시도하는 &#x27;Slop Cannon&#x27;이 늘어나며, (3) 성과 리뷰마저 도구 로그 요약 기반의 &#x27;AI slop&#x27;으로 전락해 좋은 엔지니어 기준이 흐려지는 현상.</div></div>
+        <div class="sub-block"><h4>2) 실제 해법 (Pattern / Harness)</h4><div>구체적 하네스/도구가 아닌 3축 성과 평가·성장 프레임(Alignment → Judgment → Scale). (1) Alignment: &#x27;우선순위가 뭔가요?&#x27; 대신 수정 가능한 우선순위 초안을 제시해 저렴한 피드백으로 멘탈모델을 교정. (2) Judgment: 연습용 RFC로 솔직한 피드백 받기, 변경 후 수주간 차단/허용 경계 사례(예: 과거 비정상 포맷으로 생성된 정상 식별자 오차단)를 깊게 파는 관찰 루프, 장기 유지보수가 필요한 소수의 사이드 프로젝트(예: 10년 운영 VPS 블로그) 운영. (3) Scale: 하네스·에이전트·루프 설계나 고레버리지 문제 선택은 앞의 두 축을 갖춘 뒤 마지막에 확장하며, 앞 단계를 건너뛰는 안티패턴을 &#x27;Slop Cannon&#x27;으로 경고함.</div></div>
+        <div class="sub-block"><h4>3) 한계 및 반례</h4><div>1. 대상 불일치: 주니어 엔지니어 멘토링과 Imprint의 성과 평가 사이클에 초점을 맞춘 매니지먼트 에세이이므로, 이미 아키텍처 전문성을 갖춘 사용자의 마지막 20% 제품 품질 하네스 확보 목표와 직접 맞지 않음. 2. 실행 명세 부재: &#x27;harnesses, agents, loops&#x27;를 한 차례 언급할 뿐 아키텍처, 코드, 샘플링 기준, 임계치, 전후 정량 지표가 전혀 없음. 3. 기존 BP Lab 자산과 철학적 중복: &#x27;실행 전 정렬&#x27;, &#x27;변경 후 경계 사례 확인&#x27;, &#x27;속도보다 판단력 우선&#x27;은 이미 ADOPT된 3건(AgentRules Architect의 ExecPlan 상태머신, Verification-First PR의 검증 아티팩트·트리아지 루프, Ratchet의 ~1.8ms 정적 훅)이 더 구체적이고 결정론적인 메커니즘으로 커버함. 4. 실무 반론(저자 인정): 단계를 건너뛰지 말라는 조언은 속도를 늦춘다는 반발이 있으며, 업무 외 장기 사이드 프로젝트 연습은 지속 가능성 논란이 있음. 5. 엣지 필터링 일화의 미완성성: 수주간 차단/허용을 직접 봤다는 서술은 자동화·재현 가능한 QA 게이트로 쓰기엔 너무 얇음.</div></div>
+        <div class="sub-block"><h4>4) 도입 전/후 변화 (Before vs After)</h4><div>- **Before:** AI로 실행 속도만 빨라진 상태에서 정렬 없이 움직여 동료에게 지속적 재조정 부담을 주며, 판단력 없이 에이전트·루프를 먼저 확장해 &#x27;Slop Cannon&#x27; 산출물을 양산함. 성과 리뷰조차 URL과 도구 로그만 던져 생성한 &#x27;AI slop&#x27;으로 채워짐.<br>- **After:** 이 글이 제시하는 목표 상태는 하네스 자동화가 아니라 개인·조직 역량 수준임. 수정 가능한 우선순위 초안을 제시해 저렴하게 정렬하고, 연습용 RFC·수주간 경계 사례 관찰·장기 운영 사이드 프로젝트로 판단력을 다진 뒤에만 에이전트·하네스·루프로 확장함.</div></div>
+      </div>
+      
+      <div class="tab-panel" data-panel="ab">
+        <div class="sub-block"><h4>Orchestrator A/B 검증 프로토콜</h4><div>별도 A/B 실험 불필요(DROP). 원문에 테스트 가능한 하네스·측정 지표가 없음. 유일한 실무 단서인 엣지 필터링 차단/허용 양면 관찰은 추후 입력 검증·WAF·정책 변경 시 &#x27;레거시 샘플 대상 false-block(정상 구형 ID 오차단)과 false-allow(비정상 통과) 건수를 동시에 로깅·샘플링하는지&#x27; 측정하는 별도 QA 케이스로 재정의할 때만 실험 가치가 생김.</div></div>
+      </div>
+      
+    </article>
+    </main>
+
+    <footer>
+      <p style="margin: 0 0 6px;">본 뉴스레터의 모든 항목은 공개된 1차 원문·오픈소스 문서를 학습 및 엔지니어링 연구 목적으로 요약·재구성한 2차 해설이며, 원저작물의 모든 권리는 각 원저자와 출처에 귀속됩니다.</p>
+      Generated automatically at <code>2027-01-01T05:50:43Z</code> · Powered by 4-Layer Token-Tiered BP Research Lab
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">클립보드에 복사되었습니다</div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("bp-newsletter-theme");
+      if (savedTheme) root.setAttribute("data-theme", savedTheme);
+
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("bp-newsletter-theme", next);
+      });
+
+      let activeVerdict = "ALL";
+      let activeTopic = "ALL";
+      const searchInput = document.getElementById("searchInput");
+      const cards = Array.from(document.querySelectorAll("article.card"));
+
+      function applyFilters() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        cards.forEach((card) => {
+          const v = card.getAttribute("data-verdict");
+          const t = card.getAttribute("data-topic");
+          const hay = (card.getAttribute("data-search") || "").toLowerCase();
+          const okV = activeVerdict === "ALL" || v === activeVerdict;
+          const okT = activeTopic === "ALL" || t === activeTopic;
+          const okQ = !q || hay.includes(q);
+          card.classList.toggle("hidden", !(okV && okT && okQ));
+        });
+      }
+
+      document.querySelectorAll("#verdictChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#verdictChips .chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeVerdict = btn.getAttribute("data-filter-verdict");
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll("#topicChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#topicChips .chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTopic = btn.getAttribute("data-filter-topic");
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest("article.card");
+          const target = btn.getAttribute("data-tab");
+          card.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          card.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          const panel = card.querySelector('.tab-panel[data-panel="' + target + '"]');
+          if (panel) panel.classList.add("active");
+        });
+      });
+
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.getAttribute("data-copy-target");
+          const directText = btn.getAttribute("data-copy-text");
+          const text = targetId ? (document.getElementById(targetId)?.textContent || "") : (directText || "");
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast("클립보드에 복사되었습니다");
+          } catch (_) {
+            showToast("복사 실패: 브라우저 권한을 확인하세요");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
