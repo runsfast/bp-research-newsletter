@@ -1,7 +1,7 @@
 # ☕ 아침 3분 AI 코딩 품질 노트
 
 - **웹 뉴스레터 바로 보기 (GitHub Pages):** https://runsfast.github.io/bp-research-newsletter/
-- **최신 호:** `2026-W53` (`14`편 분석)
+- **최신 호:** `2026-W53` (`19`편 분석)
 
 ## 출처 및 권리 안내
 
