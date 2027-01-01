@@ -1,10 +1,8 @@
-# AI Engineering Best-Practice Newsletter
+# ☕ 아침 3분 AI 코딩 품질 노트
 
-- **Interactive Web Newsletter (GitHub Pages):** https://runsfast.github.io/bp-research-newsletter/
-- **Latest Issue:** `2026-W53` (`14` cases)
+- **웹 뉴스레터 바로 보기 (GitHub Pages):** https://runsfast.github.io/bp-research-newsletter/
+- **최신 호:** `2026-W53` (`14`편 분석)
 
-## About & Source Attribution
+## 출처 및 권리 안내
 
-This repository publishes weekly interactive HTML digests focused on closing the last-20% product quality gap in AI-assisted software engineering (harness engineering, automated QA, architecture guardrails, and production post-mortems).
-
-Every entry is a secondary study summary created for learning and engineering research, with explicit source URL attribution on every card. All copyrights to original works belong strictly to their respective original authors and publishers.
+본 뉴스레터의 모든 항목은 공개된 1차 원문·강연·오픈소스 문서를 학습 및 엔지니어링 연구 목적으로 쉽게 풀어 정리한 2차 해설이며, 모든 카드에 원문 출처 URL을 명시합니다. 원저작물의 모든 권리는 각 원저자와 출처에 귀속됩니다.
