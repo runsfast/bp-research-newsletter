@@ -63,6 +63,35 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
+    .top-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
     .page-shell {
       max-width: 1380px;
       margin: 0 auto;
@@ -263,7 +292,36 @@
       min-width: 0;
     }
     @media (max-width: 1080px) {
-      .page-shell {
+      .top-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .page-shell {
         grid-template-columns: 1fr;
         padding: 16px 14px 64px;
       }
@@ -526,11 +584,18 @@
   </style>
 </head>
 <body>
+  <nav class="top-nav">
+    <div class="nav-tabs">
+      <a class="nav-tab active" href="index.html">📰 오늘의 뉴스레터</a>
+      <a class="nav-tab" href="glossary.html">📚 임베디드→서버·Rust 통역 사전 (24)</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">🌙 다크</button>
+  </nav>
+
   <div class="page-shell">
     <aside class="sidebar">
       <div class="sidebar-top">
         <span class="issue-tag">☕ 2026-W53</span>
-        <button class="theme-btn" id="themeToggle" type="button">🌙 다크</button>
       </div>
       <h2 class="sidebar-title">아침 3분 AI 코딩 품질 노트</h2>
       <input class="search-input" id="searchInput" type="search" placeholder="키워드 검색 (테스트, 규칙, 유튜브)..." />
@@ -2684,7 +2749,7 @@ if __name__ == &quot;__main__&quot;:
 
       <footer>
         <p style="margin: 0 0 6px;">본 뉴스레터의 모든 항목은 공개된 1차 원문·강연·오픈소스 문서를 학습 및 엔지니어링 연구 목적으로 쉽게 풀어 정리한 2차 해설이며, 원저작물의 모든 권리는 각 원저자와 출처에 귀속됩니다.</p>
-        업데이트: <code>2027-01-01T10:47:56Z</code>
+        업데이트: <code>2027-01-01T11:03:43Z</code>
       </footer>
     </div>
   </div>
