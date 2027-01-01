@@ -63,32 +63,41 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 780px;
+    .page-shell {
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 20px 16px 80px;
+      padding: 24px 24px 80px;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
     }
-    header.hero {
+    aside.sidebar {
+      position: sticky;
+      top: 20px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 26px 24px;
-      margin-bottom: 18px;
+      padding: 20px 18px;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .hero-top {
+    .sidebar-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
     }
     .issue-tag {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
     .theme-btn {
@@ -96,84 +105,102 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 5px 11px;
+      font-size: 12px;
       cursor: pointer;
     }
-    h1 {
-      margin: 14px 0 8px;
-      font-size: clamp(23px, 4.5vw, 31px);
+    .sidebar-title {
+      margin: 0;
+      font-size: 18px;
       line-height: 1.3;
       letter-spacing: -0.02em;
     }
-    .hero-desc {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
+    .search-input {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
     }
-    .toc-box {
-      margin-top: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+    .filter-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
     .toc-heading {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       color: var(--muted);
-      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
     }
     .toc-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .toc-link {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 9px;
       text-decoration: none;
       color: var(--text);
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
-      transition: background 0.15s ease;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 13px;
+      line-height: 1.4;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .toc-link:hover {
+    .toc-link:hover, .toc-link.current {
       background: var(--accent-soft);
+      border-color: var(--solution-stroke);
     }
     .toc-num {
-      width: 24px;
-      height: 24px;
+      width: 21px;
+      height: 21px;
       border-radius: 999px;
       background: var(--accent);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
     .toc-title {
       flex: 1;
       font-weight: 600;
-      line-height: 1.4;
-    }
-    .toc-tag {
-      font-size: 11px;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    @media (max-width: 540px) {
-      .toc-tag { display: none; }
     }
     .issues-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--muted);
     }
@@ -181,9 +208,9 @@
       color: var(--text);
       text-decoration: none;
       border: 1px solid var(--border);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
     }
     .issue-pill.active {
       background: var(--accent);
@@ -191,54 +218,62 @@
       border-color: var(--accent);
       font-weight: 700;
     }
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+    .main-column {
+      min-width: 0;
     }
-    .filter-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .chip {
-      border: 1px solid var(--border);
+    header.hero-banner {
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    }
+    header.hero-banner h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0;
       color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .search-input {
-      flex: 1;
-      min-width: 190px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
+      font-size: 14.5px;
     }
     article.card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 24px 22px;
-      margin-bottom: 20px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
     }
     article.card.hidden {
       display: none;
+    }
+    .card-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.92fr);
+      gap: 22px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+    .card-col-left, .card-col-right {
+      min-width: 0;
+    }
+    @media (max-width: 1080px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        padding: 16px 14px 64px;
+      }
+      aside.sidebar {
+        position: static;
+        max-height: none;
+      }
+      .card-body-grid {
+        grid-template-columns: 1fr;
+      }
     }
     .card-top {
       display: flex;
@@ -367,7 +402,10 @@
     .svg-label-problem { fill: var(--problem-txt); font-size: 12.5px; font-weight: 800; }
     .svg-label-solution { fill: var(--solution-txt); font-size: 12.5px; font-weight: 800; }
     .svg-label-outcome { fill: var(--outcome-txt); font-size: 12.5px; font-weight: 800; }
-    .svg-node-text { fill: var(--text); font-size: 15px; font-weight: 800; }
+    .svg-node-text { fill: var(--text); font-size: 16.5px; font-weight: 800; }
+    .story-diagram {
+      margin: 0 0 14px;
+    }
     .example-box {
       background: var(--example-bg);
       border: 1px solid var(--example-border);
@@ -488,76 +526,80 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="hero-top">
-        <span class="issue-tag">☕ 아침 3분 AI 코딩 품질 노트 · 2026-W53</span>
-        <button class="theme-btn" id="themeToggle" type="button">🌙 다크모드</button>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <span class="issue-tag">☕ 2026-W53</span>
+        <button class="theme-btn" id="themeToggle" type="button">🌙 다크</button>
       </div>
-      <h1>AI로 만든 코드, 마지막 20% 완성도 올리기</h1>
-      <p class="hero-desc">어려운 전문 용어는 빼고, 실제 개발자들이 효과를 본 실전 방법 8가지만 그림과 예시로 쉽게 풀었습니다.</p>
-
-      <div class="toc-box">
-        <div class="toc-heading">📌 오늘의 추천 글 한눈에 보기 (눌러서 바로 이동)</div>
+      <h2 class="sidebar-title">아침 3분 AI 코딩 품질 노트</h2>
+      <input class="search-input" id="searchInput" type="search" placeholder="키워드 검색 (테스트, 규칙, 유튜브)..." />
+      <div class="filter-pills" id="verdictChips">
+        <button class="chip active" data-filter-verdict="ADOPT">✨ 추천 (8)</button>
+        <button class="chip" data-filter-verdict="ALL">전체 (14)</button>
+      </div>
+      <div>
+        <div class="toc-heading">📌 오늘의 추천 목차</div>
         <div class="toc-list">
-          <a class="toc-link" href="#card-1"><span class="toc-num">1</span><span class="toc-title">AI가 버그 고치다 테스트까지 슬쩍 완화하는 문제, &#x27;고정 정답표&#x27;로 막기</span><span class="toc-tag">🧪 테스트·품질 검증</span></a><a class="toc-link" href="#card-2"><span class="toc-num">2</span><span class="toc-title">로렌 탄(유튜브): AI가 자꾸 편법 코드를 짜는 이유와 &#x27;나쁜 습관&#x27; 뿌리 뽑기</span><span class="toc-tag">📐 구조·코드 품질</span></a><a class="toc-link" href="#card-3"><span class="toc-num">3</span><span class="toc-title">AI에게 &#x27;이거 하지 마&#x27;라고 말로 쓰면 안 듣는다 — 실행 직전에 자동 차단하기</span><span class="toc-tag">🛡️ AI 규칙·작업 방식</span></a><a class="toc-link" href="#card-4"><span class="toc-num">4</span><span class="toc-title">어제 하던 코딩을 오늘 새 창에서 이어할 때, AI가 길을 잃지 않게 하는 &#x27;작업 일지&#x27;</span><span class="toc-tag">🛡️ AI 규칙·작업 방식</span></a><a class="toc-link" href="#card-5"><span class="toc-num">5</span><span class="toc-title">AI가 짠 긴 코드 다 읽지 말고, &#x27;실제 동작 증명서&#x27;부터 먼저 확인하기</span><span class="toc-tag">🛡️ AI 규칙·작업 방식</span></a><a class="toc-link" href="#card-6"><span class="toc-num">6</span><span class="toc-title">AI 지침 파일이 너무 길어지면 오히려 바보가 된다 — &#x27;3KB 다이어트&#x27; 비법</span><span class="toc-tag">🛡️ AI 규칙·작업 방식</span></a><a class="toc-link" href="#card-7"><span class="toc-num">7</span><span class="toc-title">사소한 오타 수정과 위험한 결제 수정을 똑같이 검수하지 마세요 — 위험도별 2트랙 리뷰</span><span class="toc-tag">🛡️ AI 규칙·작업 방식</span></a><a class="toc-link" href="#card-8"><span class="toc-num">8</span><span class="toc-title">AI가 &#x27;확인 못 한 부분&#x27;과 &#x27;헛다리 리뷰&#x27;를 모아서 매주 스스로 똑똑해지게 만들기</span><span class="toc-tag">🛡️ AI 규칙·작업 방식</span></a>
+          <a class="toc-link" data-toc-target="card-1" href="#card-1"><span class="toc-num">1</span><span class="toc-title">AI가 버그 고치다 테스트까지 슬쩍 완화하는 문제, &#x27;고정 정답표&#x27;로 막기</span></a><a class="toc-link" data-toc-target="card-2" href="#card-2"><span class="toc-num">2</span><span class="toc-title">로렌 탄(유튜브): AI가 자꾸 편법 코드를 짜는 이유와 &#x27;나쁜 습관&#x27; 뿌리 뽑기</span></a><a class="toc-link" data-toc-target="card-3" href="#card-3"><span class="toc-num">3</span><span class="toc-title">AI에게 &#x27;이거 하지 마&#x27;라고 말로 쓰면 안 듣는다 — 실행 직전에 자동 차단하기</span></a><a class="toc-link" data-toc-target="card-4" href="#card-4"><span class="toc-num">4</span><span class="toc-title">어제 하던 코딩을 오늘 새 창에서 이어할 때, AI가 길을 잃지 않게 하는 &#x27;작업 일지&#x27;</span></a><a class="toc-link" data-toc-target="card-5" href="#card-5"><span class="toc-num">5</span><span class="toc-title">AI가 짠 긴 코드 다 읽지 말고, &#x27;실제 동작 증명서&#x27;부터 먼저 확인하기</span></a><a class="toc-link" data-toc-target="card-6" href="#card-6"><span class="toc-num">6</span><span class="toc-title">AI 지침 파일이 너무 길어지면 오히려 바보가 된다 — &#x27;3KB 다이어트&#x27; 비법</span></a><a class="toc-link" data-toc-target="card-7" href="#card-7"><span class="toc-num">7</span><span class="toc-title">사소한 오타 수정과 위험한 결제 수정을 똑같이 검수하지 마세요 — 위험도별 2트랙 리뷰</span></a><a class="toc-link" data-toc-target="card-8" href="#card-8"><span class="toc-num">8</span><span class="toc-title">AI가 &#x27;확인 못 한 부분&#x27;과 &#x27;헛다리 리뷰&#x27;를 모아서 매주 스스로 똑똑해지게 만들기</span></a>
         </div>
       </div>
-
       <div class="issues-bar">
         <span>지난 호:</span>
         <a class="issue-pill active" href="issues/2026-W53.html">2026-W53</a>
       </div>
-    </header>
+    </aside>
 
-    <div class="toolbar">
-      <div class="filter-pills" id="verdictChips">
-        <button class="chip active" data-filter-verdict="ADOPT">✨ 추천만 보기 (8)</button>
-        <button class="chip" data-filter-verdict="ALL">전체 보기 (제외·참고 6건 포함)</button>
-      </div>
-      <input class="search-input" id="searchInput" type="search" placeholder="키워드 검색 (예: 테스트, 규칙, 유튜브)..." />
-    </div>
+    <div class="main-column">
+      <header class="hero-banner">
+        <h1>AI로 만든 코드, 마지막 20% 완성도 올리기</h1>
+        <p class="hero-desc">어려운 전문 용어는 빼고, 실제 개발자들이 효과를 본 방법 8가지만 그림 · 실제 예시 · 5분 체험 프롬프트로 정리했습니다.</p>
+      </header>
 
-    <main id="cardsRoot">
-          <article class="card" id="card-1" data-verdict="ADOPT" data-topic="automated-qa-eval" data-search="AI가 버그 고치다 테스트까지 슬쩍 완화하는 문제, &#x27;고정 정답표&#x27;로 막기 Tests as Data: AI 코드와 계약 데이터를 분리하는 블랙박스 고객 테스트 및 이중 프로젝션 AI에게 버그를 고쳐달랬더니 코드는 엉성한데 테스트 조건만 느슨하게 바꿔서 &#x27;통과!&#x27;라고 하거나, 화면엔 저장된 것처럼 보이는데 새로고침하면 데이터가 날아간 적 있으시죠? AI에게 시험지(테스트 코드)를 맡기지 말고, 엑셀 표 같은 &#x27;수정 금지 정답표&#x27;를 따로 만들어 잠가두는 방법입니다. 장바구니에 10% 쿠폰을 적용하고 새로고침했을 때 → ① 화면에도 할인가가 보이고 ② DB에도 할인가가 저장돼 있어야 통과! AI가 이 표를 못 고치게 막아두면 가짜 통과가 원천 차단됩니다. tests-as-data-contract Martin Fowler">
+      <main id="cardsRoot">
+            <article class="card" id="card-1" data-verdict="ADOPT" data-topic="automated-qa-eval" data-search="AI가 버그 고치다 테스트까지 슬쩍 완화하는 문제, &#x27;고정 정답표&#x27;로 막기 Tests as Data: AI 코드와 계약 데이터를 분리하는 블랙박스 고객 테스트 및 이중 프로젝션 AI에게 버그를 고쳐달랬더니 코드는 엉성한데 테스트 조건만 느슨하게 바꿔서 &#x27;통과!&#x27;라고 하거나, 화면엔 저장된 것처럼 보이는데 새로고침하면 데이터가 날아간 적 있으시죠? AI에게 시험지(테스트 코드)를 맡기지 말고, 엑셀 표 같은 &#x27;수정 금지 정답표&#x27;를 따로 만들어 잠가두는 방법입니다. 장바구니에 10% 쿠폰을 적용하고 새로고침했을 때 → ① 화면에도 할인가가 보이고 ② DB에도 할인가가 저장돼 있어야 통과! AI가 이 표를 못 고치게 막아두면 가짜 통과가 원천 차단됩니다. tests-as-data-contract Martin Fowler">
       <div class="card-top">
         <span class="pill pill-adopt">✨ 추천</span>
         <span class="pill pill-action-prompt">🟢 프롬프트·스킬 바로 쓰기</span>
         <span class="pill pill-topic">🧪 테스트·품질 검증</span>
       </div>
       <h2 class="card-title">AI가 버그 고치다 테스트까지 슬쩍 완화하는 문제, &#x27;고정 정답표&#x27;로 막기</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        AI에게 버그를 고쳐달랬더니 코드는 엉성한데 테스트 조건만 느슨하게 바꿔서 &#x27;통과!&#x27;라고 하거나, 화면엔 저장된 것처럼 보이는데 새로고침하면 데이터가 날아간 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 AI에게 시험지(테스트 코드)를 맡기지 말고, 엑셀 표 같은 &#x27;수정 금지 정답표&#x27;를 따로 만들어 잠가두는 방법입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            AI에게 버그를 고쳐달랬더니 코드는 엉성한데 테스트 조건만 느슨하게 바꿔서 &#x27;통과!&#x27;라고 하거나, 화면엔 저장된 것처럼 보이는데 새로고침하면 데이터가 날아간 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 AI에게 시험지(테스트 코드)를 맡기지 말고, 엑셀 표 같은 &#x27;수정 금지 정답표&#x27;를 따로 만들어 잠가두는 방법입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />장바구니에 10% 쿠폰을 적용하고 새로고침했을 때 → ① 화면에도 할인가가 보이고 ② DB에도 할인가가 저장돼 있어야 통과! AI가 이 표를 못 고치게 막아두면 가짜 통과가 원천 차단됩니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> AI가 멋대로 테스트 기준을 낮추지 못하고, &#x27;화면만 바뀐 척&#x27;하는 치명적인 마감 버그를 자동으로 잡아냅니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">AI가 테스트 완화</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">AI가 테스트 완화</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">고정 정답표 잠금</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">고정 정답표 잠금</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">화면+DB 진짜 통과</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">화면+DB 진짜 통과</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />장바구니에 10% 쿠폰을 적용하고 새로고침했을 때 → ① 화면에도 할인가가 보이고 ② DB에도 할인가가 저장돼 있어야 통과! AI가 이 표를 못 고치게 막아두면 가짜 통과가 원천 차단됩니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> AI가 멋대로 테스트 기준을 낮추지 못하고, &#x27;화면만 바뀐 척&#x27;하는 치명적인 마감 버그를 자동으로 잡아냅니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -565,6 +607,8 @@
         </div>
         <div class="try-now-quote" id="try-prompt-1">코드 짜기 전에 이 기능의 핵심 동작 5가지를 [입력 → 화면 결과 → 저장(DB) 결과] 표로 먼저 써줘. 내가 확인하고 승인한 뒤엔 이 표를 절대 고치지 말고 코드만 통과시켜 줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"tests-as-data-contract 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Martin Fowler · 원제: Tests as data<br />
@@ -715,38 +759,42 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">📐 구조·코드 품질</span>
       </div>
       <h2 class="card-title">로렌 탄(유튜브): AI가 자꾸 편법 코드를 짜는 이유와 &#x27;나쁜 습관&#x27; 뿌리 뽑기</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        AI에게 &#x27;이렇게 짜지 마&#x27;라고 지침을 적어뒀는데도 자꾸 편법 코드(억지 타이머, 경고 무시 주석 등)를 짜고, 옆에 있던 낡은 나쁜 코드를 그대로 베껴서 똑같은 실수를 반복한 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 정원에 잡초(나쁜 코드)를 하나라도 남겨두면 AI가 그걸 모범 답안으로 착각해 끝없이 복사합니다. 말로 훈계하지 말고 자동 검사로 막고 기존 잡초도 바로 뽑아버려야 합니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            AI에게 &#x27;이렇게 짜지 마&#x27;라고 지침을 적어뒀는데도 자꾸 편법 코드(억지 타이머, 경고 무시 주석 등)를 짜고, 옆에 있던 낡은 나쁜 코드를 그대로 베껴서 똑같은 실수를 반복한 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 정원에 잡초(나쁜 코드)를 하나라도 남겨두면 AI가 그걸 모범 답안으로 착각해 끝없이 복사합니다. 말로 훈계하지 말고 자동 검사로 막고 기존 잡초도 바로 뽑아버려야 합니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />AI가 경고를 피하려고 &#x27;무시 주석&#x27;을 달고 넘어가려 하면 자동 검사가 즉시 거부하게 만들고, 프로젝트에 이미 남아 있던 비슷한 편법 코드도 같이 정리해 AI가 따라 배우지 못하게 합니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 같은 잔소리를 매번 반복할 필요 없이, 프로젝트가 커져도 AI 코드 품질이 무너지지 않고 깔끔하게 유지됩니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">AI가 나쁜 코드 모방</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">AI가 나쁜 코드 모방</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">자동 금지+잡초 청소</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">자동 금지+잡초 청소</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">같은 실수 재발 0건</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">같은 실수 재발 0건</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />AI가 경고를 피하려고 &#x27;무시 주석&#x27;을 달고 넘어가려 하면 자동 검사가 즉시 거부하게 만들고, 프로젝트에 이미 남아 있던 비슷한 편법 코드도 같이 정리해 AI가 따라 배우지 못하게 합니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 같은 잔소리를 매번 반복할 필요 없이, 프로젝트가 커져도 AI 코드 품질이 무너지지 않고 깔끔하게 유지됩니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -754,6 +802,8 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="try-now-quote" id="try-prompt-2">이번에 고친 버그와 똑같은 편법 코드(억지 타이머, 경고 무시 주석 등)가 프로젝트 다른 파일에도 남아있는지 전부 찾아서 같이 청소해 주고, 앞으로 못 쓰게 린트/테스트 규칙 1개만 추가해 줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"arch-guardrail-weeder 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> YouTube · AI Engineer · 원제: All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI<br />
@@ -915,38 +965,42 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">🛡️ AI 규칙·작업 방식</span>
       </div>
       <h2 class="card-title">AI에게 &#x27;이거 하지 마&#x27;라고 말로 쓰면 안 듣는다 — 실행 직전에 자동 차단하기</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        규칙 파일에 &#x27;중요한 설정 파일 건드리지 마&#x27;, &#x27;테스트 안 돌리고 커밋하지 마&#x27;라고 분명히 적어뒀는데, 대화가 길어지면 AI가 까먹고 그대로 실행해 버린 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 운전자에게 &#x27;과속하지 마세요&#x27; 표지판만 세우는 대신, 과속 방지턱을 깔아 물리적으로 못 넘어가게 만드는 도구(Ratchet)입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            규칙 파일에 &#x27;중요한 설정 파일 건드리지 마&#x27;, &#x27;테스트 안 돌리고 커밋하지 마&#x27;라고 분명히 적어뒀는데, 대화가 길어지면 AI가 까먹고 그대로 실행해 버린 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 운전자에게 &#x27;과속하지 마세요&#x27; 표지판만 세우는 대신, 과속 방지턱을 깔아 물리적으로 못 넘어가게 만드는 도구(Ratchet)입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />AI가 실수로 비밀번호 파일(.env)을 열거나 테스트 없이 커밋을 시도하는 순간, 실행 직전(0.002초 만에) 자동으로 막고 &#x27;먼저 테스트를 실행하세요&#x27;라고 알려줍니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> AI가 깜빡해도 위험한 실수가 실제로 실행되기 전에 자동으로 브레이크가 걸려 안심하고 작업을 맡길 수 있습니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">말로 적은 규칙 망각</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">말로 적은 규칙 망각</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">실행 직전 자동 차단</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">실행 직전 자동 차단</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">위험한 실수 원천 봉쇄</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">위험한 실수 원천 봉쇄</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />AI가 실수로 비밀번호 파일(.env)을 열거나 테스트 없이 커밋을 시도하는 순간, 실행 직전(0.002초 만에) 자동으로 막고 &#x27;먼저 테스트를 실행하세요&#x27;라고 알려줍니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> AI가 깜빡해도 위험한 실수가 실제로 실행되기 전에 자동으로 브레이크가 걸려 안심하고 작업을 맡길 수 있습니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -954,6 +1008,8 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="try-now-quote" id="try-prompt-3">우리 프로젝트의 AGENTS.md 규칙 중 테스트·린트·훅으로 자동 차단할 수 있는 금지 규칙 3개만 추려주고, Ratchet(또는 git pre-commit 훅)으로 실행 직전에 막는 초안을 만들어 줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"ratchet-guardrail-enforcer 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> GitHub 오픈소스 · 원제: Ratchet<br />
@@ -1066,38 +1122,42 @@ if ($lintExit -ne 0 -or $ciExit -ne 0) { exit 1 }
         <span class="pill pill-topic">🛡️ AI 규칙·작업 방식</span>
       </div>
       <h2 class="card-title">어제 하던 코딩을 오늘 새 창에서 이어할 때, AI가 길을 잃지 않게 하는 &#x27;작업 일지&#x27;</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        큰 기능을 며칠에 나눠 작업할 때 새 대화를 열면, AI가 어제 어디까지 했는지 몰라서 처음부터 파일을 다 다시 읽느라 토큰을 낭비하거나 했던 작업을 덮어쓴 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 교대 근무자가 다음 근무자에게 &#x27;완료한 일 / 남은 일 / 주의사항&#x27;을 딱 1장 인수인계 노트(.exec_plans)로 넘기는 방식입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            큰 기능을 며칠에 나눠 작업할 때 새 대화를 열면, AI가 어제 어디까지 했는지 몰라서 처음부터 파일을 다 다시 읽느라 토큰을 낭비하거나 했던 작업을 덮어쓴 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 교대 근무자가 다음 근무자에게 &#x27;완료한 일 / 남은 일 / 주의사항&#x27;을 딱 1장 인수인계 노트(.exec_plans)로 넘기는 방식입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />3일짜리 결제 기능 개발 시 &#x27;1단계 완료(완료 폴더로 이동) → 2단계 진행 중&#x27;을 파일로 남겨두면, 다음 날 새 창을 열어도 AI가 10초 만에 정확히 2단계부터 이어갑니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 대화가 길어져 새 창으로 갈아타도 작업 흐름이 끊기지 않고, 인수인계에 쓰는 토큰과 시간을 크게 아낄 수 있습니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">새 창 열면 맥락 유실</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">새 창 열면 맥락 유실</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">진행·완료 파일 분리</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">진행·완료 파일 분리</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">어제 작업 바로 이어감</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">어제 작업 바로 이어감</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />3일짜리 결제 기능 개발 시 &#x27;1단계 완료(완료 폴더로 이동) → 2단계 진행 중&#x27;을 파일로 남겨두면, 다음 날 새 창을 열어도 AI가 10초 만에 정확히 2단계부터 이어갑니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 대화가 길어져 새 창으로 갈아타도 작업 흐름이 끊기지 않고, 인수인계에 쓰는 토큰과 시간을 크게 아낄 수 있습니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -1105,6 +1165,8 @@ if ($lintExit -ne 0 -or $ciExit -ne 0) { exit 1 }
         </div>
         <div class="try-now-quote" id="try-prompt-4">이 작업은 며칠에 걸쳐 진행할 거니까 .exec_plans/ 폴더에 &#x27;완료된 단계 / 남은 단계 / 주의사항&#x27; 1장짜리 작업 일지를 만들어 두고, 매 단계 끝날 때마다 갱신해 줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"execplan-state-guard 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> GitHub 오픈소스 · 원제: 🤖 AgentRules Architect<br />
@@ -1383,38 +1445,42 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">🛡️ AI 규칙·작업 방식</span>
       </div>
       <h2 class="card-title">AI가 짠 긴 코드 다 읽지 말고, &#x27;실제 동작 증명서&#x27;부터 먼저 확인하기</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        AI가 한 번에 수백 줄 코드를 뚝딱 짜왔는데, 이걸 일일이 다 눈으로 검토하자니 너무 피곤하고, 대충 넘겼다가 나중에 엉뚱한 곳에서 버그가 터진 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 자동차 정비소에서 부품 도면을 다 보는 대신, &#x27;브레이크 테스트 통과 기록과 주행 결과(증명서)&#x27;부터 확인하고 이상할 때만 코드를 들여다보는 검수법입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            AI가 한 번에 수백 줄 코드를 뚝딱 짜왔는데, 이걸 일일이 다 눈으로 검토하자니 너무 피곤하고, 대충 넘겼다가 나중에 엉뚱한 곳에서 버그가 터진 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 자동차 정비소에서 부품 도면을 다 보는 대신, &#x27;브레이크 테스트 통과 기록과 주행 결과(증명서)&#x27;부터 확인하고 이상할 때만 코드를 들여다보는 검수법입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />기능을 다 만들었다고 보고할 때 AI가 &#x27;어떤 명령을 돌렸고, 에러가 없었고, 아직 확인 못 한 부분은 무엇인지&#x27; 1장짜리 검증 메모를 먼저 제출하게 합니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 코드 리뷰 피로도가 확 줄어들고, AI가 &#x27;확인도 안 하고 됐다고 우기는&#x27; 문제를 깔끔하게 막아줍니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">긴 코드 검수 피로</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">긴 코드 검수 피로</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">검증 증명서 선제출</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">검증 증명서 선제출</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">빠르고 확실한 확인</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">빠르고 확실한 확인</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />기능을 다 만들었다고 보고할 때 AI가 &#x27;어떤 명령을 돌렸고, 에러가 없었고, 아직 확인 못 한 부분은 무엇인지&#x27; 1장짜리 검증 메모를 먼저 제출하게 합니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 코드 리뷰 피로도가 확 줄어들고, AI가 &#x27;확인도 안 하고 됐다고 우기는&#x27; 문제를 깔끔하게 막아줍니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -1422,6 +1488,8 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="try-now-quote" id="try-prompt-5">이번 작업 완료 보고할 때 코드 설명은 줄이고, ① 실제로 돌린 검증 명령 ② 실제 출력 결과 ③ 아직 테스트 못 해본 빈틈 3가지만 먼저 1장짜리 검증 메모로 보고해 줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"verification-first-pr-gate 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Will Larson (Irrational Exuberance) · 원제: Shipping 100+ PRs to production in a week | Irrational Exuberance<br />
@@ -1594,38 +1662,42 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">🛡️ AI 규칙·작업 방식</span>
       </div>
       <h2 class="card-title">AI 지침 파일이 너무 길어지면 오히려 바보가 된다 — &#x27;3KB 다이어트&#x27; 비법</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        AI가 실수할 때마다 지침 파일(AGENTS.md)에 주의사항을 한 줄씩 덧붙이다 보니 파일이 엄청 길어졌는데, 오히려 AI가 중요한 규칙을 더 자주 놓치고 느려진 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 신입사원에게 100쪽짜리 매뉴얼을 외우라고 하는 대신, 기계가 검사할 수 있는 건 전부 자동 체크 프로그램으로 옮기고 매뉴얼은 딱 A4 1장(3KB)만 남기는 정리법입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            AI가 실수할 때마다 지침 파일(AGENTS.md)에 주의사항을 한 줄씩 덧붙이다 보니 파일이 엄청 길어졌는데, 오히려 AI가 중요한 규칙을 더 자주 놓치고 느려진 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 신입사원에게 100쪽짜리 매뉴얼을 외우라고 하는 대신, 기계가 검사할 수 있는 건 전부 자동 체크 프로그램으로 옮기고 매뉴얼은 딱 A4 1장(3KB)만 남기는 정리법입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />&#x27;변수명 규칙 지키기&#x27;, &#x27;금지 함수 쓰지 않기&#x27; 같은 10개 규칙을 지침 파일에서 지우고 자동 검사 스크립트로 옮기면, 지침 파일이 반으로 줄어 AI가 핵심 맥락에 훨씬 잘 집중합니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 토큰 비용은 줄고 AI의 이해력은 올라가며, 지침 파일이 쓰레기통처럼 비대해지는 현상을 막아줍니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">지침 파일 비대화</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">지침 파일 비대화</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">코드 검사로 분리</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">코드 검사로 분리</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">지침 3KB 유지·집중</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">지침 3KB 유지·집중</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />&#x27;변수명 규칙 지키기&#x27;, &#x27;금지 함수 쓰지 않기&#x27; 같은 10개 규칙을 지침 파일에서 지우고 자동 검사 스크립트로 옮기면, 지침 파일이 반으로 줄어 AI가 핵심 맥락에 훨씬 잘 집중합니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 토큰 비용은 줄고 AI의 이해력은 올라가며, 지침 파일이 쓰레기통처럼 비대해지는 현상을 막아줍니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -1633,6 +1705,8 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="try-now-quote" id="try-prompt-6">현재 AGENTS.md(또는 CLAUDE.md)에서 린터·테스트 스크립트로 옮길 수 있는 규칙을 분리하고, 지침 파일 본문은 핵심 원칙만 남겨 3KB 이하로 다이어트할 초안을 보여줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"harness-rule-laundry 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> GitHub 오픈소스 · 원제: Harness Starter<br />
@@ -1802,38 +1876,42 @@ process.exit(modeCi &amp;&amp; hasCritical ? 1 : 0);
         <span class="pill pill-topic">🛡️ AI 규칙·작업 방식</span>
       </div>
       <h2 class="card-title">사소한 오타 수정과 위험한 결제 수정을 똑같이 검수하지 마세요 — 위험도별 2트랙 리뷰</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        문구 하나 고친 작은 수정에도 AI 리뷰어와 작성 AI가 서로 댓글 핑퐁을 치느라 시간이 다 가고, 정작 중요한 큰 변경을 꼼꼼히 볼 에너지가 빠진 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 공항에서 짐 없는 승객은 빠른 통로(Fast Track)로 통과시키고, 위험 물품이 의심되는 짐만 정밀 검사하는 것처럼 변경 크기에 따라 검수 강도를 나누는 방법입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            문구 하나 고친 작은 수정에도 AI 리뷰어와 작성 AI가 서로 댓글 핑퐁을 치느라 시간이 다 가고, 정작 중요한 큰 변경을 꼼꼼히 볼 에너지가 빠진 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 공항에서 짐 없는 승객은 빠른 통로(Fast Track)로 통과시키고, 위험 물품이 의심되는 짐만 정밀 검사하는 것처럼 변경 크기에 따라 검수 강도를 나누는 방법입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />결제·로그인·DB가 아닌 단순 화면 문구 수정(300줄 미만 + 테스트 통과)은 자동 패스트트랙으로 빠르게 통과시키고, 핵심 로직 변경에만 사람이 집중합니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> AI끼리 끝없이 댓글 싸움하는 낭비가 사라지고, 진짜 중요한 품질 검토에 내 에너지를 집중할 수 있습니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">모든 수정 동일 검수</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">모든 수정 동일 검수</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">위험도별 패스트트랙</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">위험도별 패스트트랙</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">핵심 변경에만 집중</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">핵심 변경에만 집중</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />결제·로그인·DB가 아닌 단순 화면 문구 수정(300줄 미만 + 테스트 통과)은 자동 패스트트랙으로 빠르게 통과시키고, 핵심 로직 변경에만 사람이 집중합니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> AI끼리 끝없이 댓글 싸움하는 낭비가 사라지고, 진짜 중요한 품질 검토에 내 에너지를 집중할 수 있습니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -1841,6 +1919,8 @@ process.exit(modeCi &amp;&amp; hasCritical ? 1 : 0);
         </div>
         <div class="try-now-quote" id="try-prompt-7">이번 변경이 단순 문구·스타일 수정(300줄 미만, 결제·인증·DB 미포함)이면 빠른 테스트만 확인하고 넘어가고, 핵심 로직 변경이면 집중 검수 모드로 위험 지점 3가지만 짚어줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"small-change-review-gate 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Will Larson (Irrational Exuberance) · 원제: Speeding up code review with `small-change` | Irrational Exuberance<br />
@@ -2017,38 +2097,42 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">🛡️ AI 규칙·작업 방식</span>
       </div>
       <h2 class="card-title">AI가 &#x27;확인 못 한 부분&#x27;과 &#x27;헛다리 리뷰&#x27;를 모아서 매주 스스로 똑똑해지게 만들기</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        AI가 &#x27;이 부분은 환경 때문에 테스트 못 했어요&#x27;라고 매번 똑같이 넘어가거나, AI 리뷰어가 매번 엉뚱한 걸 지적해서 계속 무시하게 된 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 오답 노트를 쌓아두고 주말마다 한 번씩 보완하는 것처럼, AI가 못 검증한 항목과 틀린 지적을 기록해 두었다가 매주 1~2개씩 환경을 고쳐나가는 습관입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            AI가 &#x27;이 부분은 환경 때문에 테스트 못 했어요&#x27;라고 매번 똑같이 넘어가거나, AI 리뷰어가 매번 엉뚱한 걸 지적해서 계속 무시하게 된 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 오답 노트를 쌓아두고 주말마다 한 번씩 보완하는 것처럼, AI가 못 검증한 항목과 틀린 지적을 기록해 두었다가 매주 1~2개씩 환경을 고쳐나가는 습관입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />AI가 &#x27;모바일 화면은 못 띄워봤다&#x27;고 3번 이상 적으면 테스트 도구를 추가하고, AI 리뷰어가 쓸데없는 지적을 반복하면 그 이유를 한 줄 남겨 규칙을 다듬습니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 시간이 지날수록 내 개발 환경의 빈틈이 자동으로 메워져, AI의 실수와 거짓 경고가 점점 줄어듭니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">같은 빈틈·오탐 반복</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">같은 빈틈·오탐 반복</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">오답 노트 주간 집계</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">오답 노트 주간 집계</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">매주 1건씩 환경 진화</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">매주 1건씩 환경 진화</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />AI가 &#x27;모바일 화면은 못 띄워봤다&#x27;고 3번 이상 적으면 테스트 도구를 추가하고, AI 리뷰어가 쓸데없는 지적을 반복하면 그 이유를 한 줄 남겨 규칙을 다듬습니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 시간이 지날수록 내 개발 환경의 빈틈이 자동으로 메워져, AI의 실수와 거짓 경고가 점점 줄어듭니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -2056,6 +2140,8 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="try-now-quote" id="try-prompt-8">최근 작업들에서 &#x27;테스트 못 해본 항목&#x27;과 &#x27;AI 리뷰어가 헛다리 짚은 지적&#x27;을 따로 메모해 두고, 이번 주에 가장 자주 반복된 빈틈 1개만 골라 테스트나 규칙으로 보완해 줘.</div>
         <div class="try-now-hint">마음에 들면 AI 창에 <code>"verification-feedback-loop 스킬 켜줘"</code>라고 말하면 매번 복붙하지 않아도 자동 적용됩니다.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Will Larson (Irrational Exuberance) · 원제: Self-reinforcing quality / adopting verification pattern | Irrational Exuberance<br />
@@ -2228,38 +2314,42 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">🧪 테스트·품질 검증</span>
       </div>
       <h2 class="card-title">AI가 짠 테스트를 다른 AI가 &#x27;트집 잡듯&#x27; 한 번 더 공격해 빈틈 찾기</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        AI가 테스트를 잔뜩 짜서 커버리지 90%라고 자랑했는데, 알고 보니 아무 의미 없는 형식적 테스트뿐이라 진짜 버그를 못 잡은 적 있으시죠?
-      </div>
-      <div class="analogy-box">💡 시험 문제를 낸 사람이 혼자 채점하지 않고, 깐깐한 다른 검수자가 &#x27;이 문제 너무 쉬운데? 예외 상황 빠졌잖아&#x27;라고 한 번 더 따져 묻는 2단계 검수입니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            AI가 테스트를 잔뜩 짜서 커버리지 90%라고 자랑했는데, 알고 보니 아무 의미 없는 형식적 테스트뿐이라 진짜 버그를 못 잡은 적 있으시죠?
+          </div>
+          <div class="analogy-box">💡 시험 문제를 낸 사람이 혼자 채점하지 않고, 깐깐한 다른 검수자가 &#x27;이 문제 너무 쉬운데? 예외 상황 빠졌잖아&#x27;라고 한 번 더 따져 묻는 2단계 검수입니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />1단계 AI가 로그인 테스트를 짜면, 2단계 AI가 &#x27;비밀번호 공백, 만료 토큰, 네트워크 끊김 테스트가 빠졌다&#x27;고 지적해 빈틈을 메웁니다. (단, 도구 전체는 아직 무거워 아이디어만 참고)</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 겉보기 숫자(%)에 속지 않고, 실제 버그를 잡아내는 알짜 테스트만 남기는 아이디어로 참고할 만합니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">형식적 테스트 통과</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">형식적 테스트 통과</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">2단계 깐깐한 재검토</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">2단계 깐깐한 재검토</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">예외 상황 빈틈 보완</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">예외 상황 빈틈 보완</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />1단계 AI가 로그인 테스트를 짜면, 2단계 AI가 &#x27;비밀번호 공백, 만료 토큰, 네트워크 끊김 테스트가 빠졌다&#x27;고 지적해 빈틈을 메웁니다. (단, 도구 전체는 아직 무거워 아이디어만 참고)</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 겉보기 숫자(%)에 속지 않고, 실제 버그를 잡아내는 알짜 테스트만 남기는 아이디어로 참고할 만합니다.</div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
           <span>🎯 오늘 5분 체험 (내 코딩 창에 그대로 붙여넣기)</span>
@@ -2267,6 +2357,8 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="try-now-quote" id="try-prompt-9">방금 만든 테스트를 깐깐한 검수자 입장에서 다시 공격해 봐. 형식적으로 통과만 하는 약한 테스트나 빠진 예외 상황(빈 입력·새로고침·에러)을 3개만 찾아 보완해 줘.</div>
         <div class="try-now-hint">지금 작업 중인 AI 코딩 대화창에 그대로 붙여넣어 5분 만에 효과를 체험해 보세요.</div>
+      </div>
+        </div>
       </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> GitHub 오픈소스 · 원제: Agentic QE<br />
@@ -2290,39 +2382,45 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">💬 일반 에세이</span>
       </div>
       <h2 class="card-title">[제외] 맷 포콕(유튜브): AI 대화창 용량(컨텍스트) 기초 설명</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        대화가 길어지면 AI 기억력이 떨어지니 가끔 새 창을 열라는 기초 입문 영상입니다.
-      </div>
-      <div class="analogy-box">💡 이미 추천 글에 담긴 &#x27;작업 일지(.exec_plans)&#x27;와 &#x27;3KB 지침 다이어트&#x27;가 훨씬 구체적인 상위 호환 방법이라 제외했습니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            대화가 길어지면 AI 기억력이 떨어지니 가끔 새 창을 열라는 기초 입문 영상입니다.
+          </div>
+          <div class="analogy-box">💡 이미 추천 글에 담긴 &#x27;작업 일지(.exec_plans)&#x27;와 &#x27;3KB 지침 다이어트&#x27;가 훨씬 구체적인 상위 호환 방법이라 제외했습니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />안 쓰는 MCP 도구만 가끔 꺼두어 초기 대화창 여유를 확보하는 정도만 챙기시면 됩니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 입문 단계 내용이라 제외했습니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">기초 입문 영상</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">기초 입문 영상</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">기존 추천안과 중복</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">기존 추천안과 중복</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">이번 호 제외(DROP)</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />안 쓰는 MCP 도구만 가끔 꺼두어 초기 대화창 여유를 확보하는 정도만 챙기시면 됩니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 입문 단계 내용이라 제외했습니다.</div>
 
+        </div>
+      </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> YouTube · Matt Pocock · 원제: Most devs don’t understand how context windows work<br />
         <a href="https://www.youtube.com/watch?v=-uW5-TaVXu4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=-uW5-TaVXu4 ↗</a>
@@ -2345,39 +2443,45 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">💬 일반 에세이</span>
       </div>
       <h2 class="card-title">[제외] AI 시대 개발자 성과 평가 이야기 (구체적 코딩 방법 없음)</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        팀장·임원 관점에서 AI 시대 개발자 평가를 어떻게 바꿀지 다룬 조직론 글입니다.
-      </div>
-      <div class="analogy-box">💡 실전 코딩 품질을 높이는 구체적 도구·체크리스트가 없어 이번 호 추천에서는 제외했습니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            팀장·임원 관점에서 AI 시대 개발자 평가를 어떻게 바꿀지 다룬 조직론 글입니다.
+          </div>
+          <div class="analogy-box">💡 실전 코딩 품질을 높이는 구체적 도구·체크리스트가 없어 이번 호 추천에서는 제외했습니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />핵심 키워드 1개만 챙기자면: 방향 확인 없이 AI로 코드만 대량 생산하는 것을 &#x27;쓰레기 대포(Slop Cannon)&#x27;라 부르며 경계해야 한다는 메시지입니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 실무 적용 규칙이 없으므로 패스해도 좋습니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">조직론 에세이</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">조직론 에세이</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">실전 도구 부재</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">실전 도구 부재</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">이번 호 제외(DROP)</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />핵심 키워드 1개만 챙기자면: 방향 확인 없이 AI로 코드만 대량 생산하는 것을 &#x27;쓰레기 대포(Slop Cannon)&#x27;라 부르며 경계해야 한다는 메시지입니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 실무 적용 규칙이 없으므로 패스해도 좋습니다.</div>
 
+        </div>
+      </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Will Larson (Irrational Exuberance) · 원제: Has evaluating engineering performance changed in 2026? | Irrational Exuberance<br />
         <a href="https://lethain.com/eval-eng-perf-2026" target="_blank" rel="noopener noreferrer">https://lethain.com/eval-eng-perf-2026 ↗</a>
@@ -2400,39 +2504,45 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">💬 일반 에세이</span>
       </div>
       <h2 class="card-title">[제외] AI 과장 광고에 휘둘리지 말고 직접 검증해 보라는 에세이</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        SNS의 과장된 AI 성공담만 믿지 말고 우리 회사 환경에서 직접 실험해 보자는 칼럼입니다.
-      </div>
-      <div class="analogy-box">💡 좋은 마음가짐이지만 바로 써먹을 코딩 규칙·도구가 없어 추천에서 제외했습니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            SNS의 과장된 AI 성공담만 믿지 말고 우리 회사 환경에서 직접 실험해 보자는 칼럼입니다.
+          </div>
+          <div class="analogy-box">💡 좋은 마음가짐이지만 바로 써먹을 코딩 규칙·도구가 없어 추천에서 제외했습니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />이미 우리가 적용한 &#x27;직접 실행·증명서 확인&#x27; 방식이 이 글의 취지를 더 구체적으로 해결해 줍니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 읽지 않고 넘어가셔도 됩니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">일반 칼럼 글</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">일반 칼럼 글</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">구체적 기법 없음</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">구체적 기법 없음</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">이번 호 제외(DROP)</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />이미 우리가 적용한 &#x27;직접 실행·증명서 확인&#x27; 방식이 이 글의 취지를 더 구체적으로 해결해 줍니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 읽지 않고 넘어가셔도 됩니다.</div>
 
+        </div>
+      </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Will Larson (Irrational Exuberance) · 원제: Shaping the industry through independent reproduction of results within our companies | Irrational Exuberance<br />
         <a href="https://lethain.com/independent-reproduction-of-results" target="_blank" rel="noopener noreferrer">https://lethain.com/independent-reproduction-of-results ↗</a>
@@ -2455,39 +2565,45 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">💬 일반 에세이</span>
       </div>
       <h2 class="card-title">[제외] &#x27;AI 코딩 아직 못 믿겠다&#x27; 개발자 찬반 토론 요약</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        Hacker News에서 AI 코딩의 장단점을 두고 200여 개 댓글이 붙은 찬반 논쟁입니다.
-      </div>
-      <div class="analogy-box">💡 새 방법론은 없지만, 댓글에서 나온 한 가지 경고(&#x27;이미 있는 기본 기능을 AI가 새로 복잡하게 짜버리는 실수&#x27;)만 참고할 만합니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            Hacker News에서 AI 코딩의 장단점을 두고 200여 개 댓글이 붙은 찬반 논쟁입니다.
+          </div>
+          <div class="analogy-box">💡 새 방법론은 없지만, 댓글에서 나온 한 가지 경고(&#x27;이미 있는 기본 기능을 AI가 새로 복잡하게 짜버리는 실수&#x27;)만 참고할 만합니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />예: 파이썬 기본 라이브러리에 있는 날짜 계산 기능을 AI가 괜히 100줄짜리 새 함수로 짜버리는 실수를 가끔 확인해 주면 좋습니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 별도 도구 설치는 필요 없어 제외했습니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">찬반 논쟁 스레드</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">찬반 논쟁 스레드</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">신규 해결책 부재</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">신규 해결책 부재</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">참고 후 제외(DROP)</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">참고 후 제외(DROP)</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />예: 파이썬 기본 라이브러리에 있는 날짜 계산 기능을 AI가 괜히 100줄짜리 새 함수로 짜버리는 실수를 가끔 확인해 주면 좋습니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 별도 도구 설치는 필요 없어 제외했습니다.</div>
 
+        </div>
+      </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Hacker News · 원제: Tell HN: I am still not convinced<br />
         <a href="https://news.ycombinator.com/item?id=51092820" target="_blank" rel="noopener noreferrer">https://news.ycombinator.com/item?id=51092820 ↗</a> · <a href="https://news.ycombinator.com/item?id=51092820" target="_blank" rel="noopener noreferrer">토론 스레드 ↗</a>
@@ -2510,39 +2626,45 @@ if __name__ == &quot;__main__&quot;:
         <span class="pill pill-topic">💬 일반 에세이</span>
       </div>
       <h2 class="card-title">[제외] AI가 바뀌어도 변하지 않는 개발자의 태도 (키노트 에세이)</h2>
-      <div class="pain-box">
-        <span class="pain-label">💬 이런 적 있으시죠?</span>
-        기술 변화 속에서도 문제 해결의 본질은 같다는 일반적인 강연 후기입니다.
-      </div>
-      <div class="analogy-box">💡 마인드셋 칼럼이라 코딩 완성도를 당장 올려주는 실행 도구가 없어 제외했습니다.</div>
+      <div class="card-body-grid">
+        <div class="card-col-left">
+          <div class="pain-box">
+            <span class="pain-label">💬 이런 적 있으시죠?</span>
+            기술 변화 속에서도 문제 해결의 본질은 같다는 일반적인 강연 후기입니다.
+          </div>
+          <div class="analogy-box">💡 마인드셋 칼럼이라 코딩 완성도를 당장 올려주는 실행 도구가 없어 제외했습니다.</div>
+      <div class="example-box"><strong>📌 실제 예시</strong><br />같은 저자의 실전 글(검증 증명서·위험도별 리뷰)은 위 추천 목록에 이미 담아두었습니다.</div>
+          <div class="takeaway-line" style="margin-bottom: 0;"><strong>그래서 나한테 뭐가 좋나:</strong> 패스하셔도 됩니다.</div>
+        </div>
+        <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 760 112" class="diagram-svg" role="img" aria-label="3-step visual summary">
+        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
           <defs>
-            <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
             </marker>
           </defs>
 
-          <rect x="6" y="12" width="222" height="88" rx="14" class="svg-box-problem" />
-          <text x="117" y="42" text-anchor="middle" class="svg-label-problem">😟 기존 문제</text>
-          <text x="117" y="72" text-anchor="middle" class="svg-node-text">마인드셋 에세이</text>
+          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
+          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
+          <text x="26" y="56" class="svg-node-text">마인드셋 에세이</text>
 
-          <line x1="234" y1="56" x2="262" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="268" y="12" width="222" height="88" rx="14" class="svg-box-solution" />
-          <text x="379" y="42" text-anchor="middle" class="svg-label-solution">🔧 바꿀 방법</text>
-          <text x="379" y="72" text-anchor="middle" class="svg-node-text">실행 기법 부재</text>
+          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
+          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
+          <text x="26" y="150" class="svg-node-text">실행 기법 부재</text>
 
-          <line x1="496" y1="56" x2="524" y2="56" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-muted)" />
+          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
 
-          <rect x="530" y="12" width="224" height="88" rx="14" class="svg-box-outcome" />
-          <text x="642" y="42" text-anchor="middle" class="svg-label-outcome">✅ 달라지는 점</text>
-          <text x="642" y="72" text-anchor="middle" class="svg-node-text">이번 호 제외(DROP)</text>
+          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
+          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
+          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
         </svg>
       </div>
-      <div class="example-box"><strong>📌 실제 예시</strong><br />같은 저자의 실전 글(검증 증명서·위험도별 리뷰)은 위 추천 목록에 이미 담아두었습니다.</div>
-      <div class="takeaway-line"><strong>그래서 나한테 뭐가 좋나:</strong> 패스하셔도 됩니다.</div>
 
+        </div>
+      </div>
       <div class="source-bar" data-source-attribution="true">
         <strong>🔗 출처:</strong> Will Larson (Irrational Exuberance) · 원제: Everything that hasn&#x27;t changed | Irrational Exuberance<br />
         <a href="https://lethain.com/everything-that-hasnt-changed" target="_blank" rel="noopener noreferrer">https://lethain.com/everything-that-hasnt-changed ↗</a>
@@ -2558,12 +2680,13 @@ if __name__ == &quot;__main__&quot;:
         <div class="tech-section"><h4>A/B 실증 실험 아이디어</h4><div>본 에세이 자체는 검증 가능한 메커니즘·스크립트·게이트가 없어 A/B 실험 대상이 아니다. 실효성 있는 실험이 필요하다면 본문 하단 관련 글로만 링크된 `Shipping 100+ PRs to production in a week` 또는 `The Explorer Pattern for product invention and development` 를 별도 수집·해부하거나, 이미 채택된 `bp-97b651dcf1d6`(자기강화 검증 루프) 기반으로 실제 백로그 PR의 결함률·재작업률을 측정해야 한다.</div></div>
       </details>
     </article>
-    </main>
+      </main>
 
-    <footer>
-      <p style="margin: 0 0 6px;">본 뉴스레터의 모든 항목은 공개된 1차 원문·강연·오픈소스 문서를 학습 및 엔지니어링 연구 목적으로 쉽게 풀어 정리한 2차 해설이며, 원저작물의 모든 권리는 각 원저자와 출처에 귀속됩니다.</p>
-      업데이트: <code>2027-01-01T10:40:25Z</code>
-    </footer>
+      <footer>
+        <p style="margin: 0 0 6px;">본 뉴스레터의 모든 항목은 공개된 1차 원문·강연·오픈소스 문서를 학습 및 엔지니어링 연구 목적으로 쉽게 풀어 정리한 2차 해설이며, 원저작물의 모든 권리는 각 원저자와 출처에 귀속됩니다.</p>
+        업데이트: <code>2027-01-01T10:47:56Z</code>
+      </footer>
+    </div>
   </div>
 
   <div class="toast" id="toast">클립보드에 복사되었습니다</div>
@@ -2574,7 +2697,7 @@ if __name__ == &quot;__main__&quot;:
       const themeBtn = document.getElementById("themeToggle");
       function syncThemeLabel() {
         const isDark = root.getAttribute("data-theme") === "dark";
-        themeBtn.textContent = isDark ? "☀️ 라이트모드" : "🌙 다크모드";
+        themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
       }
       const savedTheme = localStorage.getItem("bp-newsletter-theme");
       if (savedTheme === "dark") root.setAttribute("data-theme", "dark");
@@ -2614,6 +2737,22 @@ if __name__ == &quot;__main__&quot;:
 
       searchInput.addEventListener("input", applyFilters);
       applyFilters();
+
+      // Highlight active card in sticky desktop sidebar TOC while scrolling
+      const tocLinks = Array.from(document.querySelectorAll(".toc-link"));
+      if ("IntersectionObserver" in window && tocLinks.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              tocLinks.forEach((lnk) => {
+                lnk.classList.toggle("current", lnk.getAttribute("data-toc-target") === id);
+              });
+            }
+          });
+        }, { rootMargin: "-15% 0px -65% 0px" });
+        cards.forEach((c) => observer.observe(c));
+      }
 
       const toast = document.getElementById("toast");
       let toastTimer = null;
