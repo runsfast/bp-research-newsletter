@@ -1,7 +1,7 @@
 # AI Engineering Best-Practice Newsletter
 
 - **Interactive Web Newsletter (GitHub Pages):** https://runsfast.github.io/bp-research-newsletter/
-- **Latest Issue:** `2026-W53` (`5` cases)
+- **Latest Issue:** `2026-W53` (`10` cases)
 
 ## About & Source Attribution
 
