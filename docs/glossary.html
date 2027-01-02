@@ -322,16 +322,63 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .diagram-svg { width: 100%; height: auto; display: block; }
-    .svg-box-emb { fill: var(--emb-bg); stroke: var(--emb-stroke); stroke-width: 1.6; }
-    .svg-box-mod { fill: var(--mod-bg); stroke: var(--mod-stroke); stroke-width: 1.6; }
-    .svg-box-diff { fill: var(--diff-bg); stroke: var(--diff-stroke); stroke-width: 1.3; }
-    .svg-label-emb { fill: var(--emb-txt); font-size: 12px; font-weight: 800; }
-    .svg-label-mod { fill: var(--mod-txt); font-size: 12px; font-weight: 800; }
-    .svg-node-text { fill: var(--text); font-size: 16px; font-weight: 800; }
-    .svg-badge-bg { fill: var(--surface); stroke: var(--mod-stroke); stroke-width: 1.2; }
-    .svg-badge-txt { fill: var(--accent); font-size: 11px; font-weight: 800; }
-    .svg-diff-txt { fill: var(--diff-txt); font-size: 12px; font-weight: 700; }
+    .bridge-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .flow-box {
+      border-radius: 14px;
+      padding: 12px 15px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .flow-box-emb {
+      background: var(--emb-bg);
+      border: 1.5px solid var(--emb-stroke);
+    }
+    .flow-box-mod {
+      background: var(--mod-bg);
+      border: 1.5px solid var(--mod-stroke);
+    }
+    .flow-box-diff {
+      background: var(--diff-bg);
+      border: 1.3px solid var(--diff-stroke);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .flow-label {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .flow-label-emb { color: var(--emb-txt); }
+    .flow-label-mod { color: var(--mod-txt); }
+    .flow-diff-label { color: var(--diff-txt); font-weight: 800; }
+    .flow-text {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .flow-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--mod-stroke);
+    }
+    .flow-pill {
+      background: var(--surface);
+      border: 1px solid var(--mod-stroke);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
     @media (max-width: 1080px) {
       .page-shell { grid-template-columns: 1fr; padding: 16px 14px 64px; }
       aside.sidebar { position: static; max-height: none; }
@@ -396,27 +443,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">Perforce Stream (단, 로컬…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Branch &amp; HEAD 포인터</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: Perforce는 브랜치 생성이 무겁지만, Git은 작은 실험·…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">Perforce Stream (단, 로컬 0.01초 생성)</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Branch &amp; HEAD 포인터</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> Perforce는 브랜치 생성이 무겁지만, Git은 작은 실험·AI 작업마다 브랜치를 새로 파는 게 기본
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -445,27 +486,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">p4 Changelist + 로컬 저장 →…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">git add → commit(로컬) →…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: Perforce는 submit=서버 반영이지만, Git은 로컬…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">p4 Changelist + 로컬 저장 → p4 submit</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">git add → commit(로컬) → push(원격)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> Perforce는 submit=서버 반영이지만, Git은 로컬 commit과 원격 push가 분리돼 수십 번 안전하게 실험 가능
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -494,27 +529,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">p4 integrate(합침) vs 패치…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Merge · Rebase · Squash</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 선택 근거: AI와 시행착오가 많은 브랜치는 Squash Mer…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">p4 integrate(합침) vs 패치 재적용 vs 1개 압축</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Merge · Rebase · Squash</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 선택 근거: AI와 시행착오가 많은 브랜치는 Squash Merge가 최선, 이미 공유된 브랜치엔 Rebase 금지
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -543,27 +572,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">p4 shelve(임시) vs 강제삭제 v…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Stash · Reset · Revert</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 선택 근거: 잠시 치워두기=Stash, 푸시 전 로컬 실험 파기…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">p4 shelve(임시) vs 강제삭제 vs 안전취소</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Stash · Reset · Revert</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 선택 근거: 잠시 치워두기=Stash, 푸시 전 로컬 실험 파기=Reset, 이미 푸시한 커밋 취소=반드시 Revert
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -592,27 +615,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">Perforce Swarm 리뷰 &amp; p4…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">PR 리뷰 &amp; Conflict 해결</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 혼자 바이브 코딩할 때도 PR 화면을 쓰면 AI가 고친 전체 D…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">Perforce Swarm 리뷰 &amp; p4 resolve</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">PR 리뷰 &amp; Conflict 해결</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 혼자 바이브 코딩할 때도 PR 화면을 쓰면 AI가 고친 전체 Diff와 GitHub Actions 통과 여부를 한눈에 검수 가능
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -641,27 +658,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">1개 Workspace 전환 vs 2번째…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Branch(순차 작업) vs Worktr…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 선택 근거: 혼자 차례로 작업=Branch / AI 2명 동시…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">1개 Workspace 전환 vs 2번째 Client Workspace</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Branch(순차 작업) vs Worktree(동시·병렬)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 선택 근거: 혼자 차례로 작업=Branch / AI 2명 동시 실행·미완성 작업 유지 중 긴급 수정·A/B 실험=Worktree
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -690,27 +701,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">이벤트 인터럽트 → 클라우드 자동 실행</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">GitHub Actions 워크플로</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 내 PC를 켜두지 않아도 코드가 올라갈 때마다 깨끗한 서버에서…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">이벤트 인터럽트 → 클라우드 자동 실행</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">GitHub Actions 워크플로</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 내 PC를 켜두지 않아도 코드가 올라갈 때마다 깨끗한 서버에서 자동 검증·Pages 배포까지 수행
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -739,27 +744,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">커밋 직전 자동 검사 인터록</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">pre-commit / pre-push 훅</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: GitHub Actions가 원격 공장 검사라면, Git Hoo…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">커밋 직전 자동 검사 인터록</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">pre-commit / pre-push 훅</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> GitHub Actions가 원격 공장 검사라면, Git Hooks는 내 PC에서 나쁜 커밋 자체가 안 만들어지게 막음
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -788,27 +787,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">출하 펌웨어 버전 도장 &amp; 배포본</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Git Tag · Release · Sem…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: Major(호환 깨짐) · Minor(기능 추가) · Patch…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">출하 펌웨어 버전 도장 &amp; 배포본</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Git Tag · Release · SemVer</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> Major(호환 깨짐) · Minor(기능 추가) · Patch(버그 수정) 숫자로 변경 위험도를 즉시 전달
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -820,7 +813,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-10" data-track="git" data-search="Pull Request (PR) &amp; Revert (병합 요청과 되돌리기) Perforce의 `p4 shelve`로 검토를 요청한 뒤 승인 시 제출하고, 장애가 나면 `p4 undo`로 역패치를 쌓아 복구하는 흐름에 해당합니다. shelve 검토 후 submit, 문… 브랜치 변경 묶음 검증 요청(PR) +… 이 변경을 별도 브랜치의 PR로 분리하고, 병합 후 문제가 생겼을 때 `git revert` 한 번으로 원복 가능한지(비가역 사이드이펙트 유무) 함께 점검해 줘. &quot;PR 열어서 통과되면 병합하고 문제 생기면 revert하자&quot; = 본류 코드를 바로 건드리지 말고 분리된 가지에서 자동 시험 뒤 합친 다음, 사고가 나면 이력을 지우지 않는 되돌리기 커밋으로 원복하자는 뜻입니다. Perforce 감각으로 본류(`main`)에 직접 밀어 넣거나, 사고가 났을 때 `git reset --hard`로 공유 이력을 날려 병행 중인 다른 AI/동료 작업까지 충돌·유실시키는 실수.">
+    <article class="card" id="term-10" data-track="git" data-search="Pull Request (PR) &amp; Revert (병합 요청과 되돌리기) Perforce의 `p4 shelve`로 검토를 요청한 뒤 승인 시 제출하고, 장애가 나면 `p4 undo`로 역패치를 쌓아 복구하는 흐름에 해당합니다. p4 shelve 검토 후 submit, 문제 시 p4 undo 브랜치 변경 묶음 검증 요청(PR) + git revert 이 변경을 별도 브랜치의 PR로 분리하고, 병합 후 문제가 생겼을 때 `git revert` 한 번으로 원복 가능한지(비가역 사이드이펙트 유무) 함께 점검해 줘. &quot;PR 열어서 통과되면 병합하고 문제 생기면 revert하자&quot; = 본류 코드를 바로 건드리지 말고 분리된 가지에서 자동 시험 뒤 합친 다음, 사고가 나면 이력을 지우지 않는 되돌리기 커밋으로 원복하자는 뜻입니다. Perforce 감각으로 본류(`main`)에 직접 밀어 넣거나, 사고가 났을 때 `git reset --hard`로 공유 이력을 날려 병행 중인 다른 AI/동료 작업까지 충돌·유실시키는 실수.">
       <div class="card-top">
         <span class="pill">🔀 Git · GitHub</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -837,27 +830,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">shelve 검토 후 submit, 문…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">브랜치 변경 묶음 검증 요청(PR) +…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: Perforce는 파일/체인지리스트 단위로 중앙 저장소에 곧장…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">p4 shelve 검토 후 submit, 문제 시 p4 undo</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">브랜치 변경 묶음 검증 요청(PR) + git revert</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> Perforce는 파일/체인지리스트 단위로 중앙 저장소에 곧장 제출하는 경우가 많지만, GitHub PR은 변경 묶음(브랜치) 전체를 자동 검증한 뒤 본류에 합치고 `git revert`로 &#x27;되돌리는 새 커밋&#x27;을 남겨 감사 이력을 보존합니다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -869,7 +856,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-11" data-track="git" data-search="Stacked Diffs (계단식 분할 PR) Perforce(P4)에서 큰 기능을 한 CL에 몰아넣지 않고, 1) 공용 헤더/드라이버 분리 2) 비활성 플래그 뒤 기능 추가 3) 최종 활성화 CL 순서로 번호를 쌓아 올리는 것과 같습니다. 작은 변경 CL을 의존성 순서대로 쪼개… 거대한 Git PR 하나를 앞선 PR… 이 작업을 하나의 큰 PR 대신 Stacked Diffs로 나눠서, 되돌리기 쉬운 변경(Two-Way Door)을 먼저 두고 DB 스키마·플래그 전환 같은 One-Way Door는 맨 마지막 PR로 분리해 줘. AI가 &#x27;Stacked PRs / stacked diffs&#x27;라고 하면 &#x27;독립적으로 검토 가능한 작은 단계별 PR 체인&#x27;을 뜻하며, 앞 단계가 머지될 때마다 다음 단계 브랜치의 기준(base)을 위로 옮겨야 합니다. C/C++ 대형 리팩터링처럼 포맷팅·모듈 분리·동작 변경을 한 커밋에 섞으면, 리뷰어는 실제 버그가 숨은 5%가 아니라 95%의 이동 코드만 보다가 지칩니다.">
+    <article class="card" id="term-11" data-track="git" data-search="Stacked Diffs (계단식 분할 PR) Perforce(P4)에서 큰 기능을 한 CL에 몰아넣지 않고, 1) 공용 헤더/드라이버 분리 2) 비활성 플래그 뒤 기능 추가 3) 최종 활성화 CL 순서로 번호를 쌓아 올리는 것과 같습니다. 작은 변경 CL을 의존성 순서대로 쪼개어 순차 제출 거대한 Git PR 하나를 앞선 PR 위에 쌓은 작은 체인 PR로 분할 이 작업을 하나의 큰 PR 대신 Stacked Diffs로 나눠서, 되돌리기 쉬운 변경(Two-Way Door)을 먼저 두고 DB 스키마·플래그 전환 같은 One-Way Door는 맨 마지막 PR로 분리해 줘. AI가 &#x27;Stacked PRs / stacked diffs&#x27;라고 하면 &#x27;독립적으로 검토 가능한 작은 단계별 PR 체인&#x27;을 뜻하며, 앞 단계가 머지될 때마다 다음 단계 브랜치의 기준(base)을 위로 옮겨야 합니다. C/C++ 대형 리팩터링처럼 포맷팅·모듈 분리·동작 변경을 한 커밋에 섞으면, 리뷰어는 실제 버그가 숨은 5%가 아니라 95%의 이동 코드만 보다가 지칩니다.">
       <div class="card-top">
         <span class="pill">🔀 Git · GitHub</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -886,27 +873,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">작은 변경 CL을 의존성 순서대로 쪼개…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">거대한 Git PR 하나를 앞선 PR…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: Perforce는 서버 중앙의 순차 CL 번호가 자연스럽게 흐름…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">작은 변경 CL을 의존성 순서대로 쪼개어 순차 제출</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">거대한 Git PR 하나를 앞선 PR 위에 쌓은 작은 체인 PR로 분할</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> Perforce는 서버 중앙의 순차 CL 번호가 자연스럽게 흐름을 만들지만, Git/GitHub 기본 PR 흐름은 브랜치 하나에 2만 줄을 쌓기 쉬워 의도적으로 체인 PR과 되돌리기 난이도(Two-Way vs One-Way Door)를 분리해야 합니다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -935,27 +916,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">C struct 정의 + 배열 + 검증 포…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Table · PK(고유ID) · FK(참…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: FK 제약조건을 걸면 존재하지 않는 부모 ID를 가리키는 &#x27;허상…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">C struct 정의 + 배열 + 검증 포인터</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Table · PK(고유ID) · FK(참조)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> FK 제약조건을 걸면 존재하지 않는 부모 ID를 가리키는 &#x27;허상 참조(고아 데이터)&#x27;를 DB가 원천 차단
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -984,27 +959,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">중복 제거(일관성) vs 요약 캐시(속도)</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">정규화(3NF) vs 선별적 비정규화</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 기본은 정규화로 데이터 꼬임을 막고, 실제 읽기 병목이 측정된…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">중복 제거(일관성) vs 요약 캐시(속도)</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">정규화(3NF) vs 선별적 비정규화</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 기본은 정규화로 데이터 꼬임을 막고, 실제 읽기 병목이 측정된 곳만 제한적으로 비정규화
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1033,27 +1002,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">선형 탐색 O(N) → B-Tree 색인…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">DB Index &amp; 복합 인덱스 순서</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 읽기(SELECT)는 수백 배 빨라지지만, 쓰기(INSERT/U…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">선형 탐색 O(N) → B-Tree 색인 O(log N)</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">DB Index &amp; 복합 인덱스 순서</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 읽기(SELECT)는 수백 배 빨라지지만, 쓰기(INSERT/UPDATE)마다 목차도 갱신해야 하므로 꼭 필요한 컬럼만 지정
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1082,27 +1045,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">DB 쿼리 프로파일러 (인덱스 vs 전수…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">EXPLAIN ANALYZE 실행 계획</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 추측으로 &#x27;느릴 것 같다&#x27;고 고치지 않고 실제 실행 비용(ms…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">DB 쿼리 프로파일러 (인덱스 vs 전수 스캔)</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">EXPLAIN ANALYZE 실행 계획</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 추측으로 &#x27;느릴 것 같다&#x27;고 고치지 않고 실제 실행 비용(ms · 스캔 행 수)을 숫자로 확인
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1131,27 +1088,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">for문 안 100회 I/O 왕복 vs 1…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">N+1 방지 (JOIN / Batch IN)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: ORM(Prisma, SQLAlchemy 등)을 쓸 때 눈에 안…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">for문 안 100회 I/O 왕복 vs 1회 일괄 조회</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">N+1 방지 (JOIN / Batch IN)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> ORM(Prisma, SQLAlchemy 등)을 쓸 때 눈에 안 보이게 숨어 있다가 데이터가 늘면 서버를 멈춤
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1180,27 +1131,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">임계구역 + 행 뮤텍스 + 교착상태</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">ACID 트랜잭션 · 격리수준 · Lock</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 재고 차감·잔액 이체에서 동시 요청 2개가 겹쳐 마이너스 재고가…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">임계구역 + 행 뮤텍스 + 교착상태</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">ACID 트랜잭션 · 격리수준 · Lock</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 재고 차감·잔액 이체에서 동시 요청 2개가 겹쳐 마이너스 재고가 되는 Race Condition을 DB 락으로 방어
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1229,27 +1174,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">EEPROM 구조체 버전 업그레이드 스크립트</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">순차 DB Migration (Alembi…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 운영 DB에서 수동으로 테이블을 고치지 않고, Git에 기록된…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">EEPROM 구조체 버전 업그레이드 스크립트</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">순차 DB Migration (Alembic · Prisma)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 운영 DB에서 수동으로 테이블을 고치지 않고, Git에 기록된 순서대로 개발·테스트·운영 DB를 똑같이 진화시킴
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1278,27 +1217,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">엄격한 구조체 DB vs 유연한 JSON/…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">관계형(SQL) vs 비관계형(NoSQL)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 대부분의 개인·제품 앱은 SQLite/PostgreSQL 하나로…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">엄격한 구조체 DB vs 유연한 JSON/해시맵</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">관계형(SQL) vs 비관계형(NoSQL)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 대부분의 개인·제품 앱은 SQLite/PostgreSQL 하나로 95% 해결(PostgreSQL은 JSONB까지 지원!)
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1327,27 +1260,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">20개씩 끊어 읽기 &amp; 삭제 플래그 마킹</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Cursor 페이지네이션 &amp; Soft De…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: OFFSET 100000은 앞 10만 행을 읽고 버려 느리지만,…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">20개씩 끊어 읽기 &amp; 삭제 플래그 마킹</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Cursor 페이지네이션 &amp; Soft Delete</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> OFFSET 100000은 앞 10만 행을 읽고 버려 느리지만, Cursor(WHERE id &lt; last_id)는 인덱스로 1ms 컷
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1359,7 +1286,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-21" data-track="database" data-search="Soft Delete (논리 삭제 / archived 플래그) 임베디드 플래시 메모리나 EEPROM 로그 슬롯을 즉시 erase 하지 않고, 유효성 비트(valid=0)나 archived 표시만 꺼서 기존 인덱스·포인터 참조가 깨지지 않게 남겨두는 방식입니다. 메모리를 지우지 않고 valid=0/a… DB 행(row)을 DELETE로 물리… 이 테이블에는 물리 삭제(hard delete)나 cascade 삭제를 쓰지 말고, archived 플래그 기반 Soft Delete로 설계해서 참조 이력이 끊기지 않게 해 줘. AI가 &#x27;soft delete with lineage preservation&#x27;이라고 하면 &#x27;행은 DB에 남겨두고 상태 값만 바꿔 UI에서 숨기면서, 파생 데이터의 원본 링크는 끝까지 살아 있게 유지한다&#x27;는 뜻입니다. 단순히 delete 플래그만 추가하고 모든 SELECT 쿼리나 고유 키(UNIQUE) 조건에서 archived 행을 걸러내지 않으면, 삭제된 데이터가 목록에 다시 뜨거나 같은 이름으로 재생성이 막힙니다.">
+    <article class="card" id="term-21" data-track="database" data-search="Soft Delete (논리 삭제 / archived 플래그) 임베디드 플래시 메모리나 EEPROM 로그 슬롯을 즉시 erase 하지 않고, 유효성 비트(valid=0)나 archived 표시만 꺼서 기존 인덱스·포인터 참조가 깨지지 않게 남겨두는 방식입니다. 메모리를 지우지 않고 valid=0 / archived 플래그만 끄기 DB 행(row)을 물리 DELETE 하지 않고 archived 플래그로 숨기기 이 테이블에는 물리 삭제(hard delete)나 cascade 삭제를 쓰지 말고, archived 플래그 기반 Soft Delete로 설계해서 참조 이력이 끊기지 않게 해 줘. AI가 &#x27;soft delete with lineage preservation&#x27;이라고 하면 &#x27;행은 DB에 남겨두고 상태 값만 바꿔 UI에서 숨기면서, 파생 데이터의 원본 링크는 끝까지 살아 있게 유지한다&#x27;는 뜻입니다. 단순히 delete 플래그만 추가하고 모든 SELECT 쿼리나 고유 키(UNIQUE) 조건에서 archived 행을 걸러내지 않으면, 삭제된 데이터가 목록에 다시 뜨거나 같은 이름으로 재생성이 막힙니다.">
       <div class="card-top">
         <span class="pill">🗄️ 데이터베이스</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -1376,27 +1303,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">메모리를 지우지 않고 valid=0/a…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">DB 행(row)을 DELETE로 물리…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 임베디드는 플래시 쓰기 수명과 주소 보존 때문이지만, DB에서는…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">메모리를 지우지 않고 valid=0 / archived 플래그만 끄기</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">DB 행(row)을 물리 DELETE 하지 않고 archived 플래그로 숨기기</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 임베디드는 플래시 쓰기 수명과 주소 보존 때문이지만, DB에서는 다른 테이블이 참조하는 출처 이력(예: started_from_snapshot)이 연쇄 삭제(cascade)로 끊어지는 일을 막으려는 목적이 큽니다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1425,27 +1346,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">unique_ptr + RWLock</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">컴파일 타임 메모리·참조 규칙</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 런타임 락 비용 없이 컴파일러가 데이터 경합·이중 해제를 차단</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">unique_ptr + RWLock</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">컴파일 타임 메모리·참조 규칙</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 런타임 락 비용 없이 컴파일러가 데이터 경합·이중 해제를 차단
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1474,27 +1389,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">스택 포인터 유효 범위</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">참조 생존 기간 보증 (&#x27;a)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 런타임 동작을 바꾸는 게 아니라 &#x27;입력보다 출력 참조가 오래 살…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">스택 포인터 유효 범위</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">참조 생존 기간 보증 (&#x27;a)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 런타임 동작을 바꾸는 게 아니라 &#x27;입력보다 출력 참조가 오래 살지 않음&#x27;을 증명
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1523,27 +1432,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">errno / NULL 체크</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">타입 강제 에러 &amp; ? 전파</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: NULL 역참조(Segfault)와 에러 무시를 언어 문법 차원…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">errno / NULL 체크</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">타입 강제 에러 &amp; ? 전파</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> NULL 역참조(Segfault)와 에러 무시를 언어 문법 차원에서 원천 봉쇄
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1572,27 +1475,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">C++ 템플릿 vs C ops_vtable</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">impl Trait vs Box&lt;dyn T…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 상속 계층 없이 필요한 동작(인터페이스)만 조합하며, 정적/동적…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">C++ 템플릿 vs C ops_vtable</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">impl Trait vs Box&lt;dyn Trait&gt;</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 상속 계층 없이 필요한 동작(인터페이스)만 조합하며, 정적/동적 비용을 명시 선택
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1621,27 +1518,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">shared_ptr + pthread_mu…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Arc&lt;Mutex&lt;T&gt;&gt; (데이터 보호 랩)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: C는 뮤텍스와 데이터를 따로 관리하지만, Rust는 뮤텍스가 데…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">shared_ptr + pthread_mutex</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Arc&lt;Mutex&lt;T&gt;&gt; (데이터 보호 랩)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> C는 뮤텍스와 데이터를 따로 관리하지만, Rust는 뮤텍스가 데이터를 감싸 락 없이 접근 불가
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1670,27 +1561,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">이벤트 루프 협력 스케줄러</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Tokio async / await 태스크</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 네트워크 I/O 대기 중엔 스레드를 양보해 1개 OS 스레드로도…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">이벤트 루프 협력 스케줄러</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Tokio async / await 태스크</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 네트워크 I/O 대기 중엔 스레드를 양보해 1개 OS 스레드로도 수만 연결을 동시 처리
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1719,27 +1604,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">태스크 간 이동/공유 안전성</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Send(이동) · Sync(공유 읽기)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 스레드 안전성을 문서 주석이 아니라 타입 시스템이 컴파일 시점에…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">태스크 간 이동/공유 안전성</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Send(이동) · Sync(공유 읽기)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 스레드 안전성을 문서 주석이 아니라 타입 시스템이 컴파일 시점에 100% 검증
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1768,27 +1647,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">단발 커맨드 vs 양방향 UART</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">REST API vs WebSocket</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: HTTP는 상태를 기억 안 하는(Stateless) 요청-응답이…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">단발 커맨드 vs 양방향 UART</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">REST API vs WebSocket</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> HTTP는 상태를 기억 안 하는(Stateless) 요청-응답이고, WebSocket은 서버가 먼저 푸시 가능
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1817,27 +1690,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">앞단 게이트웨이 MCU</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Reverse Proxy (TLS·라우팅)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 앱 코드가 직접 SSL 인증서·포트·부하분산을 떠안지 않게 앞단…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">앞단 게이트웨이 MCU</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Reverse Proxy (TLS·라우팅)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 앱 코드가 직접 SSL 인증서·포트·부하분산을 떠안지 않게 앞단에서 일괄 처리
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1866,27 +1733,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">메모리 풀 + 원자적 커밋</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">DB 커넥션 풀 &amp; 트랜잭션</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: DB 연결을 미리 10~20개 열어두고 빌려 쓰며, 관련 쓰기…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">메모리 풀 + 원자적 커밋</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">DB 커넥션 풀 &amp; 트랜잭션</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> DB 연결을 미리 10~20개 열어두고 빌려 쓰며, 관련 쓰기 여러 개를 All-or-Nothing으로 묶음
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1915,27 +1776,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">재전송 중복 패킷 필터</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">멱등성 키 (Idempotency Key)</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 네트워크 타임아웃·사용자 더블클릭으로 요청이 여러 번 와도 결제…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">재전송 중복 패킷 필터</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">멱등성 키 (Idempotency Key)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 네트워크 타임아웃·사용자 더블클릭으로 요청이 여러 번 와도 결제·생성이 딱 1번만 실행됨
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -1964,27 +1819,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">RAM 핸들 vs 서명 패킷</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Session · JWT · OAuth</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: Session은 즉시 강제 로그아웃이 쉽고, JWT는 DB 조회…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">RAM 핸들 vs 서명 패킷</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Session · JWT · OAuth</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> Session은 즉시 강제 로그아웃이 쉽고, JWT는 DB 조회 없이 서명만 검증하지만 만료 전 취소가 까다로움
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2013,27 +1862,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">고속 공유 SRAM + 만료 타이머</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Redis 캐시 &amp; TTL 정책</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 읽기 부하를 수십 배 줄여주지만, 원본 DB가 바뀔 때 캐시 무…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">고속 공유 SRAM + 만료 타이머</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Redis 캐시 &amp; TTL 정책</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 읽기 부하를 수십 배 줄여주지만, 원본 DB가 바뀔 때 캐시 무효화(Invalidation)가 핵심 난제
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2062,27 +1905,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">인터럽트 스로틀링 + 과전류 퓨즈</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Rate Limit &amp; Circuit Br…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 외부 API 지연이 내 서버 전체 스레드 고갈로 번지는 연쇄 장…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">인터럽트 스로틀링 + 과전류 퓨즈</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Rate Limit &amp; Circuit Breaker</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 외부 API 지연이 내 서버 전체 스레드 고갈로 번지는 연쇄 장애를 자동으로 차단
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2111,27 +1948,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">RAM 변수 vs Flash 저장소</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">UI State vs 영속 저장소</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 웹에서 F5(새로고침)는 보드 리셋과 동일 — 화면(RAM)만…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">RAM 변수 vs Flash 저장소</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">UI State vs 영속 저장소</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 웹에서 F5(새로고침)는 보드 리셋과 동일 — 화면(RAM)만 바꾸고 DB(Flash)에 안 쓰면 다 날아감
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2160,27 +1991,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">브라우저 통신 방화벽 규칙</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">CORS 허용 도메인 헤더</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: curl/Postman에선 잘 되는데 브라우저에서만 막히면 99…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">브라우저 통신 방화벽 규칙</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">CORS 허용 도메인 헤더</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> curl/Postman에선 잘 되는데 브라우저에서만 막히면 99% CORS 헤더 문제 (서버가 허용 헤더를 줘야 풀림)
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2209,27 +2034,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">단말 로컬 그리기 vs 서버 완성본 전송</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">CSR(React SPA) vs SSR(N…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: CSR은 대시보드·앱에 단순하고, SSR은 첫 화면 속도와 검색…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">단말 로컬 그리기 vs 서버 완성본 전송</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">CSR(React SPA) vs SSR(Next.js)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> CSR은 대시보드·앱에 단순하고, SSR은 첫 화면 속도와 검색엔진(SEO)에 유리하지만 구조가 복잡함
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2258,27 +2077,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">매 패킷 첨부 헤더 vs 로컬 KV 저장소</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">HttpOnly Cookie vs Loca…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 인증 토큰은 JS 탈취(XSS)를 막는 HttpOnly Cook…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">매 패킷 첨부 헤더 vs 로컬 KV 저장소</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">HttpOnly Cookie vs LocalStorage</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 인증 토큰은 JS 탈취(XSS)를 막는 HttpOnly Cookie에, 다크모드 같은 화면 설정은 LocalStorage에 저장
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2307,27 +2120,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">ACK 전 LED 선점등 + 실패 시 원복</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Optimistic UI &amp; Rollback</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 체감 속도가 엄청 빨라지지만, 실패 시 롤백과 에러 알림을 빼먹…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">ACK 전 LED 선점등 + 실패 시 원복</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Optimistic UI &amp; Rollback</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 체감 속도가 엄청 빨라지지만, 실패 시 롤백과 에러 알림을 빼먹으면 사용자에게 거짓 성공을 보여줌
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2356,27 +2163,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">공유 싱글턴·외부 심벌</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">호스트 제공 런타임 의존성</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 일반 dependencies는 패키지가 자기 사본을 들고 다니지…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">공유 싱글턴·외부 심벌</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">호스트 제공 런타임 의존성</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 일반 dependencies는 패키지가 자기 사본을 들고 다니지만, peerDependencies는 호스트 앱이 이미 올린 단 하나의 인스턴스를 함께 써서 버전 불일치나 전역 레지스트리 이중 생성을 막습니다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2388,7 +2189,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-42" data-track="web" data-search="Offset Pagination (1-based 페이지 쿼리 → 0-based 오프셋) 외부 통신 프로토콜의 1번부터 세는 인덱스 + 비신뢰 입력 버퍼 파싱 C 배열·링버퍼는 0-based 인덱스… 웹 API의 `?page=1&amp;limit… 목록 API는 1-based page 파라미터를 엄격히 정수·범위 검증(실패 시 HTTP 400)하고, 0-based offset 계산과 빈 결과·최신순 정렬을 경계 테스트로 고정해 줘. AI가 &#x27;페이지네이션 추가 완료&#x27;라고 해도 page=0/1/-1, ?page=abc, 총 건수 &lt; pageSize 케이스는 테스트에서 누락된 경우가 잦다. UART/CAN 프레임에서 받은 1-based 채널 번호를 그대로 배열 첨자(buf[ch * stride])로 써서 0번 슬롯(최신 데이터)을 건너뛰고 atoi()로 &#x27;abc&#x27;를 0으로 뭉개는 실수와 같다.">
+    <article class="card" id="term-42" data-track="web" data-search="Offset Pagination (1-based 페이지 쿼리 → 0-based 오프셋) 외부 통신 프로토콜의 1번부터 세는 인덱스 + 비신뢰 입력 버퍼 파싱 C 배열·링버퍼는 0-based 인덱스 (1-based 입력 시 -1 필요) 웹 API의 ?page=1&amp;limit=20 (1-based) → DB 0-based OFFSET 변환 목록 API는 1-based page 파라미터를 엄격히 정수·범위 검증(실패 시 HTTP 400)하고, 0-based offset 계산과 빈 결과·최신순 정렬을 경계 테스트로 고정해 줘. AI가 &#x27;페이지네이션 추가 완료&#x27;라고 해도 page=0/1/-1, ?page=abc, 총 건수 &lt; pageSize 케이스는 테스트에서 누락된 경우가 잦다. UART/CAN 프레임에서 받은 1-based 채널 번호를 그대로 배열 첨자(buf[ch * stride])로 써서 0번 슬롯(최신 데이터)을 건너뛰고 atoi()로 &#x27;abc&#x27;를 0으로 뭉개는 실수와 같다.">
       <div class="card-top">
         <span class="pill">🌐 웹 프론트</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -2405,27 +2206,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">C 배열·링버퍼는 0-based 인덱스…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">웹 API의 `?page=1&amp;limit…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: URL 쿼리는 항상 문자열로 들어오고 사람은 1페이지부터 세지만…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">C 배열·링버퍼는 0-based 인덱스 (1-based 입력 시 -1 필요)</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">웹 API의 ?page=1&amp;limit=20 (1-based) → DB 0-based OFFSET 변환</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> URL 쿼리는 항상 문자열로 들어오고 사람은 1페이지부터 세지만(1-based), 코드·DB 오프셋은 0부터 시작하므로 `-1` 누락이나 `?page=abc`·음수·과대값 미검증이 빈 화면·오류로 직결된다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2454,27 +2249,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">툴체인 포함 펌웨어 이미지</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">Docker 컨테이너 이미지</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: &#x27;내 PC에선 되는데 서버에선 안 돼요&#x27; 문제를 없애고, 몇 초…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">툴체인 포함 펌웨어 이미지</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">Docker 컨테이너 이미지</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> &#x27;내 PC에선 되는데 서버에선 안 돼요&#x27; 문제를 없애고, 몇 초 만에 동일 환경으로 재현·배포
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2503,27 +2292,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">보드별 보안 EEPROM 설정</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">.env 환경변수 &amp; Secret 관리</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 같은 빌드 산출물(코드)을 개발/운영 환경에 그대로 쓰되, 접속…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">보드별 보안 EEPROM 설정</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">.env 환경변수 &amp; Secret 관리</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 같은 빌드 산출물(코드)을 개발/운영 환경에 그대로 쓰되, 접속 주소·API 키만 실행 시 주입
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2552,27 +2335,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">자동 빌드·검사·출하 공장 라인</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">GitHub Actions CI/CD</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 사람이 &#x27;테스트 돌렸겠지&#x27; 믿지 않고, 모든 게이트를 통과한 코…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">자동 빌드·검사·출하 공장 라인</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">GitHub Actions CI/CD</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 사람이 &#x27;테스트 돌렸겠지&#x27; 믿지 않고, 모든 게이트를 통과한 코드만 메인 브랜치·운영에 반영
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2601,27 +2378,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">UART 로그 + 텔레메트리 + 프로파일링</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">구조화 로그 · 메트릭 · 트레이스</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 서버 운영 중엔 JTAG 디버거를 붙일 수 없으므로, 요청 ID…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">UART 로그 + 텔레메트리 + 프로파일링</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">구조화 로그 · 메트릭 · 트레이스</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 서버 운영 중엔 JTAG 디버거를 붙일 수 없으므로, 요청 ID(Request ID) 기반 로그가 유일한 눈
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2650,27 +2421,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">A/B 듀얼 뱅크 OTA &amp; 5% 선행 배포</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">무중단 전환 &amp; 카나리 롤아웃</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 배포 중 서비스 끊김을 0으로 만들고, 새 버전에 치명적 버그가…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">A/B 듀얼 뱅크 OTA &amp; 5% 선행 배포</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">무중단 전환 &amp; 카나리 롤아웃</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 배포 중 서비스 끊김을 0으로 만들고, 새 버전에 치명적 버그가 터져도 10초 만에 이전 버전으로 즉시 복구
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2682,7 +2447,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-48" data-track="devops" data-search="SEV (Severity Incident, 장애 심각도 등급) 임베디드 양산 보드에서 경미한 로그 오타 vs Watchdog Reset / 필드 리콜(RMA)을 유발하는 Critical Fault 등급 분류와 같습니다. Watchdog Reset·필드 RMA… 운영 서비스 영향 범위별 장애 심각도… 이 변경이 배포 후 실패할 경우 예상되는 장애 심각도(SEV 수준)와 사용자 영향 범위, 즉시 롤백 절차를 먼저 한 줄씩 정리해 줘. &quot;밤사이 자동 반영했다가 SEV 날까 봐 무서웠다&quot; = 단순 버그가 아니라 실제 사용자 서비스 장애·데이터 손실로 이어지는 심각도 높은 사고가 터질까 봐 긴장했다는 뜻입니다. 모든 버그를 같은 중요도로 취급해 가벼운 UI 수정까지 과도하게 막아 병목을 만들거나, 반대로 데이터 손실 위험이 있는 변경을 단순 오타와 같은 취급으로 자동 반영해 사고를 키우는 실수.">
+    <article class="card" id="term-48" data-track="devops" data-search="SEV (Severity Incident, 장애 심각도 등급) 임베디드 양산 보드에서 경미한 로그 오타 vs Watchdog Reset / 필드 리콜(RMA)을 유발하는 Critical Fault 등급 분류와 같습니다. Watchdog Reset·필드 RMA 등급 분류 운영 서비스 영향 범위별 장애 심각도 등급(SEV) 이 변경이 배포 후 실패할 경우 예상되는 장애 심각도(SEV 수준)와 사용자 영향 범위, 즉시 롤백 절차를 먼저 한 줄씩 정리해 줘. &quot;밤사이 자동 반영했다가 SEV 날까 봐 무서웠다&quot; = 단순 버그가 아니라 실제 사용자 서비스 장애·데이터 손실로 이어지는 심각도 높은 사고가 터질까 봐 긴장했다는 뜻입니다. 모든 버그를 같은 중요도로 취급해 가벼운 UI 수정까지 과도하게 막아 병목을 만들거나, 반대로 데이터 손실 위험이 있는 변경을 단순 오타와 같은 취급으로 자동 반영해 사고를 키우는 실수.">
       <div class="card-top">
         <span class="pill">🚀 배포·운영</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -2699,27 +2464,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">Watchdog Reset·필드 RMA…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">운영 서비스 영향 범위별 장애 심각도…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 임베디드는 하드웨어 수거나 현장 펌웨어 교체 비용이 커 사후 대…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">Watchdog Reset·필드 RMA 등급 분류</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">운영 서비스 영향 범위별 장애 심각도 등급(SEV)</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 임베디드는 하드웨어 수거나 현장 펌웨어 교체 비용이 커 사후 대응이 무겁지만, 서버/웹은 영향 범위(전체 중단·핵심 기능 마비·경미 불편)로 SEV 등급을 나눠 즉시 롤백·원인 분석(Postmortem) 시간을 통제합니다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2731,7 +2490,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-49" data-track="devops" data-search="Headless Mode (비대화형 무인 실행) JTAG 디버거를 떼고 현장에서 무인 에이징을 돌리는 상태 인터랙티브 디버깅 중엔 breakpoi… CI 서버나 SDK(`claude -p… 이 안전 가드와 CI 스크립트는 headless(비대화형) 모드에서도 경고만 하지 말고 즉시 exit code 1로 hard-fail되게 구성해 줘. AI가 &#x27;위험 명령 가드가 들어 있습니다&#x27;라고만 말하면 대화형 프롬프트 승인일 수 있으므로, 무인 실행 시 실제 차단(exit != 0)되는지 따로 물어야 한다. #ifdef DEBUG 안의 assert()에 안전 검사를 맡긴 채 릴리스(-DNDEBUG) 빌드에서 검사가 통째로 사라지는 실수와 같다.">
+    <article class="card" id="term-49" data-track="devops" data-search="Headless Mode (비대화형 무인 실행) JTAG 디버거를 떼고 현장에서 무인 에이징을 돌리는 상태 JTAG 디버거 없이 현장에서 무인 에이징 실행 CI 서버나 SDK(claude -p 등)에서 사람 없이 자동 실행 이 안전 가드와 CI 스크립트는 headless(비대화형) 모드에서도 경고만 하지 말고 즉시 exit code 1로 hard-fail되게 구성해 줘. AI가 &#x27;위험 명령 가드가 들어 있습니다&#x27;라고만 말하면 대화형 프롬프트 승인일 수 있으므로, 무인 실행 시 실제 차단(exit != 0)되는지 따로 물어야 한다. #ifdef DEBUG 안의 assert()에 안전 검사를 맡긴 채 릴리스(-DNDEBUG) 빌드에서 검사가 통째로 사라지는 실수와 같다.">
       <div class="card-top">
         <span class="pill">🚀 배포·운영</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -2748,27 +2507,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">인터랙티브 디버깅 중엔 breakpoi…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">CI 서버나 SDK(`claude -p…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 임베디드는 하드웨어 워치독·트랩이 기본 차단 역할을 하지만, A…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">JTAG 디버거 없이 현장에서 무인 에이징 실행</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">CI 서버나 SDK(claude -p 등)에서 사람 없이 자동 실행</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 임베디드는 하드웨어 워치독·트랩이 기본 차단 역할을 하지만, AI CLI 가드는 기본적으로 &#x27;사람이 대답할 수 있는 대화형 세션&#x27;을 가정해 무인 모드에서 경고로 격하(gstack v1.115.0.0 실측: 931건→5건 차단)되기 쉽다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2780,7 +2533,7 @@
         </div>
       </div>
     </article>
-    <article class="card" id="term-50" data-track="devops" data-search="라이선스 원장·자동 고지서 (License Manifest / Attribution Ledger) 펌웨어 출하 전 벤더 SDK·바이너리 블롭 출처와 제3자 고지서를 모으던 &#x27;BOM/릴리스 고지 체크리스트&#x27;와 같다. 펌웨어에 넣은 칩 벤더 SDK·RTOS… 코드 패키지나 이미지·음원 에셋을 추가… 외부 패키지나 에셋을 추가할 때마다 license-ledger.json에 출처·라이선스·prototype_only 여부를 함께 기록하고, 빌드 시 상용 허용 항목만 통과시키며 크레딧 문서를 자동 생성해줘. AI가 &#x27;SBOM&#x27;, &#x27;License Manifest&#x27;, &#x27;Attribution Ledger&#x27;를 언급하면 거창한 법률 시스템이 아니라 &#x27;무슨 외부 재료를 어디서 가져왔고 출시 때 써도 되는지 적은 자동 관리 장부&#x27;라는 뜻이다. 외부 오픈소스·에셋을 프로토타입 테스트용으로 대충 넣어 둔 뒤 출시 전 라이선스 원장을 안 남기면, 나중에는 무엇이 상용 불가인지 몰라 통째로 교체하거나 법적 분쟁에 걸릴 수 있다.">
+    <article class="card" id="term-50" data-track="devops" data-search="라이선스 원장·자동 고지서 (License Manifest / Attribution Ledger) 펌웨어 출하 전 벤더 SDK·바이너리 블롭 출처와 제3자 고지서를 모으던 &#x27;BOM/릴리스 고지 체크리스트&#x27;와 같다. 펌웨어 출하 전 칩 벤더 SDK·RTOS 제3자 고지 BOM 체크리스트 외부 패키지·에셋 출처와 상용 배포 허용 여부를 기록하는 자동 원장 외부 패키지나 에셋을 추가할 때마다 license-ledger.json에 출처·라이선스·prototype_only 여부를 함께 기록하고, 빌드 시 상용 허용 항목만 통과시키며 크레딧 문서를 자동 생성해줘. AI가 &#x27;SBOM&#x27;, &#x27;License Manifest&#x27;, &#x27;Attribution Ledger&#x27;를 언급하면 거창한 법률 시스템이 아니라 &#x27;무슨 외부 재료를 어디서 가져왔고 출시 때 써도 되는지 적은 자동 관리 장부&#x27;라는 뜻이다. 외부 오픈소스·에셋을 프로토타입 테스트용으로 대충 넣어 둔 뒤 출시 전 라이선스 원장을 안 남기면, 나중에는 무엇이 상용 불가인지 몰라 통째로 교체하거나 법적 분쟁에 걸릴 수 있다.">
       <div class="card-top">
         <span class="pill">🚀 배포·운영</span>
         <span class="pill pill-new">🆕 자동 추가됨</span>
@@ -2797,27 +2550,21 @@
         </div>
         <div class="card-col-right">
       <div class="bridge-diagram" data-diagram="embedded-bridge">
-        <svg viewBox="0 0 420 236" class="diagram-svg" role="img" aria-label="Embedded C/C++ to Modern Stack analogy">
-          <defs>
-            <marker id="arr-bridge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
-            </marker>
-          </defs>
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-emb" />
-          <text x="24" y="29" class="svg-label-emb">🔌 익숙한 임베디드 C/C++</text>
-          <text x="24" y="55" class="svg-node-text">펌웨어에 넣은 칩 벤더 SDK·RTOS…</text>
-
-          <line x1="210" y1="76" x2="210" y2="104" stroke="#60a5fa" stroke-width="2.2" marker-end="url(#arr-bridge)" />
-          <rect x="134" y="80" width="152" height="20" rx="10" class="svg-badge-bg" />
-          <text x="210" y="94" text-anchor="middle" class="svg-badge-txt">⇄ 1:1 개념 번역</text>
-
-          <rect x="8" y="108" width="404" height="68" rx="14" class="svg-box-mod" />
-          <text x="24" y="131" class="svg-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</text>
-          <text x="24" y="157" class="svg-node-text">코드 패키지나 이미지·음원 에셋을 추가…</text>
-
-          <rect x="8" y="186" width="404" height="42" rx="10" class="svg-box-diff" />
-          <text x="24" y="211" class="svg-diff-txt">💡 핵심 차이: 임베디드는 보통 소수 벤더 SDK만 출하 직전에 점검하지만, 웹…</text>
-        </svg>
+        <div class="flow-box flow-box-emb">
+          <div class="flow-label flow-label-emb">🔌 익숙한 임베디드 C/C++ · Perforce</div>
+          <div class="flow-text">펌웨어 출하 전 칩 벤더 SDK·RTOS 제3자 고지 BOM 체크리스트</div>
+        </div>
+        <div class="flow-connector" aria-hidden="true">
+          <span class="flow-pill">⇄ 1:1 개념 번역</span>
+          <svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="flow-box flow-box-mod">
+          <div class="flow-label flow-label-mod">🌐 현대 개발 (Git · DB · Rust · 서버 · 웹)</div>
+          <div class="flow-text">외부 패키지·에셋 출처와 상용 배포 허용 여부를 기록하는 자동 원장</div>
+        </div>
+        <div class="flow-box flow-box-diff">
+          <span class="flow-diff-label">💡 핵심 차이:</span> 임베디드는 보통 소수 벤더 SDK만 출하 직전에 점검하지만, 웹·게임·서버 앱은 수많은 외부 라이브러리·에셋이 매주 들어오기 때문에 &#x27;시제품 전용&#x27;과 &#x27;상용 배포 허용&#x27; 태그를 처음부터 기계가 읽을 수 있는 원장에 분리해 둔다.
+        </div>
       </div>
         <div class="prompt-box">
           <div class="prompt-head">
@@ -2832,7 +2579,7 @@
       </main>
 
       <footer>
-        임베디드 개발자 맞춤 AI 대화 레퍼런스 · 매일 새벽 5시 뉴스레터에서 새로 등장하는 개념이 자동 누적됩니다 · <code>2027-01-02T00:10:14Z</code>
+        임베디드 개발자 맞춤 AI 대화 레퍼런스 · 매일 새벽 5시 뉴스레터에서 새로 등장하는 개념이 자동 누적됩니다 · <code>2027-01-02T01:28:24Z</code>
       </footer>
     </div>
   </div>

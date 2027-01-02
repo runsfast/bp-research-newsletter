@@ -447,23 +447,26 @@
       margin-bottom: 16px;
     }
     .story-diagram {
-      margin: 14px 0 16px;
-    }
-    .diagram-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .svg-box-problem { fill: var(--problem-bg); stroke: var(--problem-stroke); stroke-width: 1.6; }
-    .svg-box-solution { fill: var(--solution-bg); stroke: var(--solution-stroke); stroke-width: 1.6; }
-    .svg-box-outcome { fill: var(--outcome-bg); stroke: var(--outcome-stroke); stroke-width: 1.6; }
-    .svg-label-problem { fill: var(--problem-txt); font-size: 12.5px; font-weight: 800; }
-    .svg-label-solution { fill: var(--solution-txt); font-size: 12.5px; font-weight: 800; }
-    .svg-label-outcome { fill: var(--outcome-txt); font-size: 12.5px; font-weight: 800; }
-    .svg-node-text { fill: var(--text); font-size: 16.5px; font-weight: 800; }
-    .story-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       margin: 0 0 14px;
     }
+    .step-box {
+      border-radius: 14px;
+      padding: 12px 15px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .step-box-problem { background: var(--problem-bg); border: 1.5px solid var(--problem-stroke); }
+    .step-box-solution { background: var(--solution-bg); border: 1.5px solid var(--solution-stroke); }
+    .step-box-outcome { background: var(--outcome-bg); border: 1.5px solid var(--outcome-stroke); }
+    .step-label { font-size: 12px; font-weight: 800; margin-bottom: 4px; }
+    .step-label-problem { color: var(--problem-txt); }
+    .step-label-solution { color: var(--solution-txt); }
+    .step-label-outcome { color: var(--outcome-txt); }
+    .step-text { font-size: 15.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
+    .step-arrow { display: flex; justify-content: center; color: #94a3b8; }
     .example-box {
       background: var(--example-bg);
       border: 1px solid var(--example-border);
@@ -641,29 +644,20 @@
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">AI가 테스트 완화</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">고정 정답표 잠금</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">화면+DB 진짜 통과</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">AI가 테스트 완화</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">고정 정답표 잠금</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">화면+DB 진짜 통과</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -836,29 +830,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">AI가 나쁜 코드 모방</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">자동 금지+잡초 청소</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">같은 실수 재발 0건</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">AI가 나쁜 코드 모방</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">자동 금지+잡초 청소</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">같은 실수 재발 0건</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -1042,29 +1027,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">말로 적은 규칙 망각</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">실행 직전 자동 차단</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">위험한 실수 원천 봉쇄</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">말로 적은 규칙 망각</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">실행 직전 자동 차단</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">위험한 실수 원천 봉쇄</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -1199,29 +1175,20 @@ if ($lintExit -ne 0 -or $ciExit -ne 0) { exit 1 }
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">새 창 열면 맥락 유실</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">진행·완료 파일 분리</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">어제 작업 바로 이어감</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">새 창 열면 맥락 유실</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">진행·완료 파일 분리</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">어제 작업 바로 이어감</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -1522,29 +1489,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">긴 코드 검수 피로</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">검증 증명서 선제출</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">빠르고 확실한 확인</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">긴 코드 검수 피로</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">검증 증명서 선제출</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">빠르고 확실한 확인</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -1739,29 +1697,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">지침 파일 비대화</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">코드 검사로 분리</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">지침 3KB 유지·집중</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">지침 파일 비대화</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">코드 검사로 분리</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">지침 3KB 유지·집중</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -1953,29 +1902,20 @@ process.exit(modeCi &amp;&amp; hasCritical ? 1 : 0);
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">모든 수정 동일 검수</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">위험도별 패스트트랙</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">핵심 변경에만 집중</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">모든 수정 동일 검수</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">위험도별 패스트트랙</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">핵심 변경에만 집중</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -2174,29 +2114,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">숨은 지침 과부하</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">4영역 읽기 점검표</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">충돌 찾고 군살 제거</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">숨은 지침 과부하</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">4영역 읽기 점검표</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">충돌 찾고 군살 제거</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -2553,29 +2484,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">도구 효과 미검증</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">같은 비용 맞대결</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">효과 없는 것 삭제</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">도구 효과 미검증</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">같은 비용 맞대결</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">효과 없는 것 삭제</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -2739,29 +2661,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">같은 빈틈·오탐 반복</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">오답 노트 주간 집계</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">매주 1건씩 환경 진화</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">같은 빈틈·오탐 반복</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">오답 노트 주간 집계</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">매주 1건씩 환경 진화</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -2956,29 +2869,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">건마다 사람 대기</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">되돌림 분류·표본점검</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">밤새 반영·아침 조율</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">건마다 사람 대기</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">되돌림 분류·표본점검</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">밤새 반영·아침 조율</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -3238,29 +3142,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">설계 없이 큰 코드</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">용어·시안·나눠 검토</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">핵심 검토·실수 차단</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">설계 없이 큰 코드</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">용어·시안·나눠 검토</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">핵심 검토·실수 차단</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -3427,29 +3322,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">AI가 규칙 무단수정</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">규칙 잠금·장부 분리</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">허락없는 변경 차단</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">AI가 규칙 무단수정</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">규칙 잠금·장부 분리</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">허락없는 변경 차단</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -3495,29 +3381,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">형식적 테스트 통과</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">2단계 깐깐한 재검토</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">예외 상황 빈틈 보완</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">형식적 테스트 통과</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">2단계 깐깐한 재검토</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">예외 상황 빈틈 보완</div>
+        </div>
       </div>
       <div class="try-now-box" data-try-now="true">
         <div class="try-now-header">
@@ -3563,29 +3440,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">기초 입문 영상</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">기존 추천안과 중복</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">기초 입문 영상</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">기존 추천안과 중복</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">이번 호 제외(DROP)</div>
+        </div>
       </div>
 
         </div>
@@ -3624,29 +3492,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">조직론 에세이</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">실전 도구 부재</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">조직론 에세이</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">실전 도구 부재</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">이번 호 제외(DROP)</div>
+        </div>
       </div>
 
         </div>
@@ -3685,29 +3544,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">일반 칼럼 글</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">구체적 기법 없음</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">일반 칼럼 글</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">구체적 기법 없음</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">이번 호 제외(DROP)</div>
+        </div>
       </div>
 
         </div>
@@ -3746,29 +3596,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">찬반 논쟁 스레드</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">신규 해결책 부재</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">참고 후 제외(DROP)</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">찬반 논쟁 스레드</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">신규 해결책 부재</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">참고 후 제외(DROP)</div>
+        </div>
       </div>
 
         </div>
@@ -3807,29 +3648,20 @@ sys.exit(1 if hits else 0)
         </div>
         <div class="card-col-right">
       <div class="story-diagram" data-diagram="three-step-story">
-        <svg viewBox="0 0 420 264" class="diagram-svg" role="img" aria-label="3-step visual summary">
-          <defs>
-            <marker id="arrow-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
-            </marker>
-          </defs>
-
-          <rect x="8" y="6" width="404" height="68" rx="14" class="svg-box-problem" />
-          <text x="26" y="30" class="svg-label-problem">😟 1. 기존 문제</text>
-          <text x="26" y="56" class="svg-node-text">마인드셋 에세이</text>
-
-          <line x1="210" y1="76" x2="210" y2="96" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="100" width="404" height="68" rx="14" class="svg-box-solution" />
-          <text x="26" y="124" class="svg-label-solution">🔧 2. 바꿀 방법</text>
-          <text x="26" y="150" class="svg-node-text">실행 기법 부재</text>
-
-          <line x1="210" y1="170" x2="210" y2="190" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-down)" />
-
-          <rect x="8" y="194" width="404" height="64" rx="14" class="svg-box-outcome" />
-          <text x="26" y="218" class="svg-label-outcome">✅ 3. 달라지는 점</text>
-          <text x="26" y="244" class="svg-node-text">이번 호 제외(DROP)</text>
-        </svg>
+        <div class="step-box step-box-problem">
+          <div class="step-label step-label-problem">😟 1. 기존 문제</div>
+          <div class="step-text">마인드셋 에세이</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-solution">
+          <div class="step-label step-label-solution">🔧 2. 바꿀 방법</div>
+          <div class="step-text">실행 기법 부재</div>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><svg viewBox="0 0 24 20" width="22" height="18"><path d="M12 1v14m0 0l-5-5m5 5l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="step-box step-box-outcome">
+          <div class="step-label step-label-outcome">✅ 3. 달라지는 점</div>
+          <div class="step-text">이번 호 제외(DROP)</div>
+        </div>
       </div>
 
         </div>
@@ -3853,7 +3685,7 @@ sys.exit(1 if hits else 0)
 
       <footer>
         <p style="margin: 0 0 6px;">본 뉴스레터의 모든 항목은 공개된 1차 원문·강연·오픈소스 문서를 학습 및 엔지니어링 연구 목적으로 쉽게 풀어 정리한 2차 해설이며, 원저작물의 모든 권리는 각 원저자와 출처에 귀속됩니다.</p>
-        업데이트: <code>2027-01-02T00:10:15Z</code>
+        업데이트: <code>2027-01-02T01:28:24Z</code>
       </footer>
     </div>
   </div>
